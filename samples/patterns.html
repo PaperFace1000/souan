@@ -1156,6 +1156,46 @@ textarea.input { min-height: 96px; resize: vertical; line-height: 1.7; }
   .search-stage { padding: 0; border-radius: 0; }
 }
 
+/* 項目を選ぶダイアログ（今の値つき）。上に寄せ、幅 44rem。見出しに何を選ぶのか、その下に今の値 */
+.pick-stage {
+  container-type: inline-size; container-name: pick;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 32px 16px; border-radius: 12px; background: rgb(30 25 20 / 0.45);
+}
+.pick-dialog {
+  display: flex; flex-direction: column; gap: 10px; width: min(44rem, 100%); padding: 16px 18px;
+  border: 1px solid var(--color-border); border-radius: 14px;
+  background: var(--color-base); color: var(--color-text);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.25);
+}
+.pick-dialog__head { display: flex; align-items: flex-start; gap: 8px; }
+.pick-dialog__titles { flex: 1; min-width: 0; }
+.pick-dialog__title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 17px; }
+.pick-dialog__desc { margin: 4px 0 0; font-size: 13px; color: var(--color-muted); overflow-wrap: anywhere; }
+.pick-dialog__close {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--color-muted); cursor: pointer;
+}
+.pick-dialog__close:hover { background: var(--color-surface); color: var(--color-text); }
+.pick-current { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 10px; border-radius: 8px; background: var(--color-surface); font-size: 14px; }
+.pick-current__label { font-size: 12px; color: var(--color-muted); }
+.pick-current__value { min-width: 0; overflow-wrap: anywhere; }
+.pick-search { display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid var(--color-border); border-radius: 8px; }
+.pick-search > .icon { color: var(--color-muted); }
+.pick-search input { flex: 1; min-width: 0; min-height: 36px; border: 0; background: transparent; color: var(--color-text); font: inherit; outline: none; }
+.pick-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.pick-list__head { padding: 4px 8px 0; font-size: 12px; color: var(--color-muted); }
+.pick-item { padding: 6px 8px; border-radius: 6px; font-size: 14px; overflow-wrap: anywhere; cursor: pointer; }
+.pick-item:hover, .pick-item[aria-selected="true"] { background: var(--color-surface); }
+.pick-item__ver { margin-right: 4px; font-size: 0.85em; color: var(--color-muted); white-space: nowrap; }
+.pick-item--none { color: var(--color-muted); }
+@container pick (max-width: 599px) {
+  .pick-dialog { padding: 12px; }
+}
+@container app (max-width: 599px) {
+  .pick-stage { padding: 8px; }
+}
+
 /* カード。14rem ずつのマスに並べる。なぞると枠を accent に */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .card {
@@ -1939,6 +1979,28 @@ SOFTWARE.
     </div>
   </div>
   <p class="note">上から 10vh、幅 640px（検索だけの例外）、角 14px。選んでいる行は surface の背景と左の内側の線 3px（accent-strong）。一致した語は warning-bg。下にキーの操作の説明。599px 以下は全画面にし、操作の説明を隠す。</p>
+
+  <h2 class="kit-title">項目を選ぶダイアログ（今の値つき・開いた状態の静的な見本）</h2>
+  <div class="pick-stage">
+    <div class="pick-dialog" role="dialog" aria-modal="true" aria-labelledby="js-pick-title">
+      <div class="pick-dialog__head">
+        <div class="pick-dialog__titles">
+          <h3 class="pick-dialog__title" id="js-pick-title"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-tag"/></svg>この予定に付ける案件</h3>
+          <p class="pick-dialog__desc">予定: 来週の打ち合わせの資料をまとめる</p>
+        </div>
+        <button type="button" class="pick-dialog__close" aria-label="閉じる"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="pick-current"><span class="pick-current__label">今の案件</span><span class="pick-current__value">#1234 <span class="pick-item__ver">[2026-11]</span>案件エーの見積もり</span></div>
+      <div class="pick-search"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input aria-label="案件を検索" placeholder="番号か名前で検索"></div>
+      <ul class="pick-list" role="listbox" aria-label="案件">
+        <li class="pick-item pick-item--none" role="option" aria-selected="false">案件なし</li>
+        <li class="pick-list__head" role="presentation">最近使った</li>
+        <li class="pick-item" role="option" aria-selected="true">#1234 <span class="pick-item__ver">[2026-11]</span>案件エーの見積もり</li>
+        <li class="pick-item" role="option" aria-selected="false">#1240 <span class="pick-item__ver">[2026-10]</span>案件ビーの画面の文言を、問い合わせの多かった言い回しに合わせて見直す</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">上に寄せ、幅 44rem・角 14px。見出しに「何を選ぶのか」、その下に選んでいる対象の説明と、surface の帯で今の値。候補の名前は省略せずに折り返し、版の名前などの添え物も同じ文の流れに置く。外側のクリックと Esc で閉じる。</p>
 
   <h2 class="kit-title">カード</h2>
   <h3 class="cards-heading"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>お気に入り</h3>
