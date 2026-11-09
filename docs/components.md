@@ -70,7 +70,39 @@ React Aria の `Checkbox`・`RadioGroup` と `Radio` で作る（読み上げ・
 - 文言は「押すとどうなるか」を書く（「幅を広げる」⇔「読みやすい幅に戻す」）。アイコンも次の状態を表すものにする
 - 文字は `muted` にして、主な操作より目立たせない。`title` に詳しい説明を入れる
 - 切り替えても意味のない狭い画面（899px 以下など）では出さない
-- オンとオフの設定を保存する欄（設定の画面など）には使わず、チェックボックスにする
+- オンとオフの設定には使わない。押してすぐ効く設定はスイッチ、保存のボタンで送る設定の欄はチェックボックスにする
+
+## 🎚️ スイッチ
+
+押したその場で効くオンとオフの設定（「通知を受け取る」「下書きを自動で保存」など）に使う。React Aria の `Switch` で作る。見本は `samples/ui-kit.html` の「スイッチ」。
+
+- 作り: `label` の中に、見えない `input`（React Aria が `role="switch"` を付ける）・飾りの溝（`aria-hidden`）とその中のつまみ・見える文言を置く
+- 使いどころ: 押してすぐ効くものだけ。保存のボタンで送るフォームの中のオンとオフはチェックボックス、いくつかの中から 1 つを選ぶものは選択肢のボタン（`aria-pressed` のボタンの組か `ChoiceGroup`）にする
+- 読み上げの名前は見える文言にする。状態は `role="switch"` のオンとオフで伝わるので、「入」「切」「ON」のような状態の文字を足さない。文言は状態で変えず、オンのときの意味で書く
+- **`label` に `position: relative` を付ける**。見えない `input` は `position: absolute` なので、付けないと `input` がページの先頭へ飛び、押せなくなったり、フォーカスしたときにページが先頭まで動いたりする
+- 見た目: 溝は 34×20px、角 999px、枠 `border`、背景 `surface`。つまみは 14px の丸で、オフは `muted` で左、オンは溝を `accent-strong` で塗り、つまみを `on-accent-strong` にして 14px 右へ動かす
+- 全体の高さは 32px 以上、文言は 13px で折り返さない。溝と文言の間 8px
+- フォーカスはキーボードで動かしたときだけ、溝に `accent` の輪 2px を 2px 離して出す。押せないときは `opacity: 0.55` と `cursor: not-allowed`
+- 動きは 0.15 秒。`prefers-reduced-motion: reduce` では動かさない
+- つまみの色の比（14 テーマ、2026-11-09 に計算）: オフの `muted` と `surface` は 4.6〜9.4、オンの `on-accent-strong` と `accent-strong` は 4.9〜11.8、オンの溝 `accent-strong` と `base` は 4.9〜11.8 で、どれも 3:1 を超える。オフの溝の枠（`border`）は背景との比が 1.2〜2.0 しかないので、状態はつまみの位置と色で見せ、枠に頼らない
+
+```css
+.switch { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 4px; font-size: 13px; color: var(--color-text); cursor: pointer; white-space: nowrap; }
+.switch__track { position: relative; flex: none; width: 34px; height: 20px; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); transition: background-color .15s, border-color .15s; }
+.switch__thumb { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 999px; background: var(--color-muted); transition: transform .15s, background-color .15s; }
+.switch[data-selected] .switch__track { border-color: var(--color-accent-strong); background: var(--color-accent-strong); }
+.switch[data-selected] .switch__thumb { transform: translateX(14px); background: var(--color-on-accent-strong); }
+.switch[data-focus-visible] .switch__track { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.switch[data-disabled] { opacity: .55; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .switch__track, .switch__thumb { transition: none; } }
+```
+
+```tsx
+<Switch className={styles.switch} isSelected={autoSave} onChange={setAutoSave}>
+  <span className={styles.switchTrack} aria-hidden="true"><span className={styles.switchThumb} /></span>
+  下書きを自動で保存
+</Switch>
+```
 
 ## 📏 文言が変わっても幅が変わらないボタン
 

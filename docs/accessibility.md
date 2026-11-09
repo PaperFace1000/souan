@@ -22,6 +22,7 @@
 - 失敗の帯は `role="alert"`。ダイアログで選択肢を選ぶまで閉じないものは `role="alertdialog"`
 - 欄（`section`）や一覧の行には `aria-label` で名前を付ける。画面に出さない見出しは「読み上げだけに出す」クラス（`visuallyHidden`）で残す
 - 切り替えのボタン（ピンなど）は `aria-pressed`、開け閉めは `aria-expanded`
+- 押してすぐ効くオンとオフの設定はスイッチ（`role="switch"`）。名前は見える文言にし、「入」「切」のような状態の文字で伝えない
 - ナビには `aria-label="主なページ"` のように名前を付ける
 - `<html lang="ja">`
 
