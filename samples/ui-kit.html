@@ -1262,6 +1262,78 @@ textarea.input { min-height: 96px; resize: vertical; line-height: 1.7; }
 .mark-row__main { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mark-row__meta { flex: none; color: var(--color-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .mark-rows { display: grid; gap: 4px; }
+
+/* ===== 数字の欄・値の一覧の欄・表示の形の切り替え・キー・選び直せる一覧・帯の閉じるボタン・元に戻すトースト ===== */
+
+/* 数字の欄。欄（.section）と同じ枠に、ラベル・値（22px・太さ 600）と単位・前との差を縦に並べる */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.stat { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); }
+.stat__label { margin: 0; font-size: 13px; color: var(--color-muted); }
+.stat__value { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stat__unit { margin-left: 4px; font-size: 13px; font-weight: normal; color: var(--color-muted); }
+.stat__delta { margin: 0; font-size: 12px; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.stat__delta--good { color: var(--color-success); }
+.stat__delta--bad { color: var(--color-danger); }
+
+/* 値の一覧の欄。開け閉めする欄の中の .kv を、単独で置ける欄にしたもの */
+.kv--panel { padding: 10px 14px; font-size: 14px; }
+.kv--panel .kv__row dt { font-size: 13px; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
+@container app (max-width: 599px) {
+  .kv--panel .kv__row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .kv--panel { gap: 6px; }
+}
+
+/* 表示の形の切り替え。1 つの枠の中にボタンを並べ、選んだものは surface の地と accent-strong の輪と文字 */
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 2px; max-width: 100%; padding: 2px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-base); }
+.segmented__button {
+  font: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 32px; padding: 4px 10px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--color-muted); font-size: 13px; white-space: nowrap; cursor: pointer;
+}
+.segmented__button:hover { color: var(--color-text); }
+.segmented__button[aria-pressed="true"] { background: var(--color-surface); color: var(--color-accent-strong); font-weight: 600; box-shadow: inset 0 0 0 1px var(--color-accent-strong); }
+.segmented__button:focus-visible { outline-offset: 1px; }
+.segmented--icons .segmented__button { min-width: 32px; padding: 4px; }
+.view-demo { display: grid; gap: 8px; min-width: 0; }
+.view-demo__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.view-demo__items[data-view="grid"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: 8px; }
+.view-demo__items[data-view="grid"] .row { flex-direction: column; align-items: flex-start; min-height: 4.5rem; }
+.view-demo__items[data-view="grid"] .row__main { flex: none; width: 100%; }
+
+/* キー。等幅 12px、枠は border で下だけ 2px（キーの厚み）。surface の上では地を base にする */
+.kbd {
+  display: inline-block; min-width: 1.6em; padding: 0 5px;
+  border: 1px solid var(--color-border); border-bottom-width: 2px; border-radius: 4px;
+  background: var(--color-surface); color: var(--color-text);
+  font: 12px/1.5 ui-monospace, "SF Mono", Menlo, monospace; text-align: center; white-space: nowrap;
+}
+.kbd-combo { display: inline-flex; align-items: center; gap: 4px; color: var(--color-muted); font-size: 12px; white-space: nowrap; }
+.section .kbd, .select-list__item:is(:hover, [aria-selected="true"]) .kbd { background: var(--color-base); }
+
+/* キーボードで選び直せる一覧。選んだ行は塗らず、surface の地と左の内側の 3px の線（検索のダイアログの選んだ行と同じ） */
+.select-list { display: grid; gap: 2px; margin: 0; padding: 4px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-base); list-style: none; }
+.select-list__item { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 10px; border-radius: 6px; font-size: 14px; cursor: pointer; }
+.select-list__item:hover { background: var(--color-surface); }
+.select-list__item[aria-selected="true"] { background: var(--color-surface); box-shadow: inset 3px 0 0 var(--color-accent-strong); }
+.select-list__item[aria-selected="true"] .select-list__title { font-weight: 600; }
+.select-list__item > .icon { color: var(--color-muted); }
+.select-list__main { display: grid; flex: 1 1 auto; min-width: 0; }
+.select-list__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-list__meta { font-size: 12px; color: var(--color-muted); }
+
+/* メッセージの帯の閉じるボタン（お知らせ・注意だけ。失敗の帯には付けない） */
+.band__text { flex: 1 1 auto; min-width: 0; }
+.band__close {
+  display: grid; place-items: center; flex: none; width: 28px; height: 28px; margin: -4px -4px -4px 0; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: var(--color-muted); cursor: pointer;
+}
+.band__close:hover { background: var(--color-base); color: var(--color-text); }
+
+.band-restore[hidden] { display: none; }
+
+/* トーストの操作（元に戻す）。本文の下に小さい ghost のボタンを置く */
+.toast__action { margin: 4px 0 0 -12px; }
 </style>
 
 <script>
@@ -1463,6 +1535,31 @@ SOFTWARE.
   </div>
   <p class="note">押したその場で効くオンとオフの設定に使う。名前は見える文言で、状態は role="switch" のオンとオフで伝わるので「入」「切」のような文字を足さない。保存のボタンで送るフォームの中ならチェックボックス、いくつかから 1 つを選ぶなら選択肢のボタンにする。見本は本物の input なので、押す・Tab・Space で試せる。</p>
 
+  <h2 class="kit-title">表示の形の切り替え</h2>
+  <div class="view-demo">
+    <div class="view-demo__bar">
+      <div class="segmented segmented--icons" role="group" aria-label="表示の形" data-view-target="js-view-items">
+        <button type="button" class="segmented__button" aria-pressed="true" aria-label="一覧で表示" title="一覧で表示" data-view="list"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-list"/></svg></button>
+        <button type="button" class="segmented__button" aria-pressed="false" aria-label="グリッドで表示" title="グリッドで表示" data-view="grid"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-layout-grid"/></svg></button>
+      </div>
+      <div class="segmented" role="group" aria-label="表示の形">
+        <button type="button" class="segmented__button" aria-pressed="true" data-view="list"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-list"/></svg>一覧</button>
+        <button type="button" class="segmented__button" aria-pressed="false" data-view="grid"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-layout-grid"/></svg>グリッド</button>
+      </div>
+      <div class="segmented" role="group" aria-label="期間">
+        <button type="button" class="segmented__button" aria-pressed="false">日</button>
+        <button type="button" class="segmented__button" aria-pressed="true">週</button>
+        <button type="button" class="segmented__button" aria-pressed="false">月</button>
+      </div>
+    </div>
+    <ul class="rows view-demo__items" id="js-view-items" data-view="list">
+      <li class="row"><span class="row__key">#1234</span><span class="row__main"><span class="row__title">案件エーの見積もりを送る</span><span class="row__meta">仕事・2026-10-24</span></span></li>
+      <li class="row"><span class="row__key">#1235</span><span class="row__main"><span class="row__title">週末の買い出しリストを作る</span><span class="row__meta">暮らし・2026-10-25</span></span></li>
+      <li class="row"><span class="row__key">#1236</span><span class="row__main"><span class="row__title">球根を植える</span><span class="row__meta">庭・2026-10-26</span></span></li>
+    </ul>
+  </div>
+  <p class="note">一覧・グリッド・期間など、同じ中身の見せ方を切り替える。1 つの枠の中にボタンを並べ、選んだものは surface の地に accent-strong の輪と文字・太さ 600（主ボタンのように塗らない）。フォームの値を選ぶ選択肢のボタンとは別の部品で、押したその場で表示が変わる。アイコンだけの版は aria-label と title を付ける。見本は押すと下の一覧の形が変わる。</p>
+
   <h2 class="kit-title">ダイアログ（開いた状態の静的な見本）</h2>
   <div class="demo-grid">
     <div class="dialog-stage">
@@ -1543,6 +1640,25 @@ SOFTWARE.
     </div>
   </div>
   <p class="note">見出しの先頭に中身を表すアイコン（accent-strong）。欄そのものの失敗は中身を出さずに帯だけ。更新の失敗は中身を残したまま帯を足す。一覧が空のときは薄い文字で 1 文だけ。</p>
+
+  <h2 class="kit-title">数字の欄</h2>
+  <ul class="stats" aria-label="今月のまとめ">
+    <li class="stat"><p class="stat__label">終えたやること</p><p class="stat__value">43<span class="stat__unit">件</span></p><p class="stat__delta stat__delta--good">+6 件（先月より）</p></li>
+    <li class="stat"><p class="stat__label">期日を過ぎたもの</p><p class="stat__value">2<span class="stat__unit">件</span></p><p class="stat__delta stat__delta--bad">+1 件（先週より）</p></li>
+    <li class="stat"><p class="stat__label">使った時間</p><p class="stat__value">32:15</p><p class="stat__delta">-1:40（先月より）</p></li>
+    <li class="stat"><p class="stat__label">本を読んだ日</p><p class="stat__value">12<span class="stat__unit">日 / 30 日</span></p><p class="stat__delta">±0 日（先月より）</p></li>
+  </ul>
+  <p class="note">一番伝えたい数字を、ページや欄の先頭に 2〜4 個並べる。欄と同じ枠（border・surface・角 12px）に、ラベル 13px の muted → 値 22px・太さ 600・等幅の数字と単位 13px の muted → 前との差 12px。差には +・−・± を必ず付け、良し悪しがあるときだけ success / danger の色にする（増えたか減ったかでは色を決めない）。</p>
+
+  <h2 class="kit-title">値の一覧の欄</h2>
+  <dl class="kv kv--panel" aria-label="書き出しの詳しい情報">
+    <div class="kv__row"><dt>番号</dt><dd class="mono">#1234</dd></div>
+    <div class="kv__row"><dt>作った日時</dt><dd>2026-10-23 13:20</dd></div>
+    <div class="kv__row"><dt>分類</dt><dd>仕事（案件エー）</dd></div>
+    <div class="kv__row"><dt>保存先</dt><dd class="mono">exports/2026-10/report-for-the-quarterly-review.csv</dd></div>
+    <div class="kv__row"><dt>元のページ</dt><dd><a href="https://example.com/">https://example.com/</a></dd></div>
+  </dl>
+  <p class="note">項目名と値の 2 列（dl）。開け閉めする欄の中と同じ作りで、単独で置くときは余白を 10px 14px、値を 14px にする。項目名は 13px・太さ 600・muted。長い値は折り返し、ID やパスは等幅。599px 以下では項目名の下に値を重ねる。</p>
   <h2 class="kit-title">分類の色のマスの行のカード</h2>
   <ul class="rows" id="js-keyed-rows">
     <li class="row row--keyed" data-cell-color="deep-226" aria-label="週末の買い出しリストを作る">
@@ -1589,8 +1705,11 @@ SOFTWARE.
     <p class="band" role="alert"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-circle-alert"/></svg>保存できませんでした。通信の状態を確認して、もう一度押してください</p>
     <p class="band band--warning"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>保存していない変更があります</p>
     <p class="band band--success"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>保存しました</p>
-    <p class="band band--info"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>接続の設定がまだです。設定すると、ここに一覧が出ます。</span></p>
+    <p class="band band--warning js-closable-band"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg><span class="band__text">古い版の書き出しが残っています。消すと空きが増えます</span><button type="button" class="band__close" aria-label="この注意を閉じる" title="閉じる"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></p>
+    <p class="band band--info js-closable-band"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span class="band__text">接続の設定がまだです。設定すると、ここに一覧が出ます。</span><button type="button" class="band__close" aria-label="このお知らせを閉じる" title="閉じる"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></p>
+    <p class="demo-row band-restore" id="js-band-restore" hidden><span class="field__description">閉じた帯は、次に開いたときに条件が続いていればまた出す。</span><button type="button" class="button ghost small" id="js-band-restore-button"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"/></svg>帯を出し直す</button></p>
   </div>
+  <p class="note">お知らせと注意の帯には、右端に閉じるボタン（28px 四方、X、muted）を置ける。失敗の帯は直るまで出したままにし、閉じるボタンを付けない。閉じたらフォーカスを帯の次の要素に移す。aria-label は「このお知らせを閉じる」のように何を閉じるかを書く。</p>
 
   <h2 class="kit-title">状態の印</h2>
   <div class="demo-row" style="gap: 8px 20px;">
@@ -1625,12 +1744,34 @@ SOFTWARE.
   </div>
   <div class="demo-row"><span class="chips" style="max-width: 360px;"><span class="chip">季節の行事</span><span class="chip">週末</span><span class="chip">とても長いタグの名前は省略する</span><span class="chips__rest">+2</span></span></div>
 
+  <h2 class="kit-title">キー</h2>
+  <div class="demo-row" style="gap: 8px 20px;">
+    <span class="kbd-combo"><kbd><kbd class="kbd" data-mod-key>Ctrl</kbd> + <kbd class="kbd">K</kbd></kbd>検索を開く</span>
+    <span class="kbd-combo"><kbd class="kbd">/</kbd>検索を開く</span>
+    <span class="kbd-combo"><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd>選ぶ</span>
+    <span class="kbd-combo"><kbd class="kbd">Enter</kbd>開く</span>
+    <span class="kbd-combo"><kbd class="kbd">Esc</kbd>閉じる</span>
+  </div>
+  <p class="note">キーボードの操作を示す印。等幅 12px、枠 border で下だけ 2px、角 4px、地は surface（欄や選んだ行の上では base）。組み合わせは「Ctrl + K」のように + でつなぎ、外側も kbd で包む。修飾キーは端末に合わせて Ctrl と ⌘ を出し分ける（見本も Mac では ⌘）。キーの印だけで操作を伝えず、横に何が起きるかを書く。</p>
+
   <h2 class="kit-title">メニュー</h2>
   <div class="popover" role="menu" aria-label="テーマ" style="max-width: 260px;">
     <div class="menu-item" role="menuitemradio" aria-checked="false">OS の設定に合わせる</div>
     <div class="menu-item is-focused" role="menuitemradio" aria-checked="true">白紙<svg class="icon menu-item__check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></div>
     <div class="menu-item" role="menuitemradio" aria-checked="false">夜更かし</div>
   </div>
+
+  <h2 class="kit-title">キーボードで選び直せる一覧</h2>
+  <div class="demo-grid demo-grid--start">
+    <ul class="select-list" id="js-select-list" role="listbox" aria-label="最近開いたページ" tabindex="0" aria-activedescendant="js-sel-0">
+      <li class="select-list__item" id="js-sel-0" role="option" aria-selected="true"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span class="select-list__main"><span class="select-list__title">秋の京都のメモ</span><span class="select-list__meta">旅行・2026-10-20</span></span><kbd class="kbd">Enter</kbd></li>
+      <li class="select-list__item" id="js-sel-1" role="option" aria-selected="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span class="select-list__main"><span class="select-list__title">冬の旅の持ち物</span><span class="select-list__meta">旅行・2026-10-22</span></span></li>
+      <li class="select-list__item" id="js-sel-2" role="option" aria-selected="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-folder"/></svg><span class="select-list__main"><span class="select-list__title">庭</span><span class="select-list__meta">3 ページ</span></span></li>
+      <li class="select-list__item" id="js-sel-3" role="option" aria-selected="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span class="select-list__main"><span class="select-list__title">今週の献立と買い物</span><span class="select-list__meta">暮らし・2026-10-23</span></span></li>
+    </ul>
+    <p class="field__description" aria-live="polite" id="js-select-status">選んでいる行: 秋の京都のメモ</p>
+  </div>
+  <p class="note">一覧にフォーカスを置き、↑↓ で選ぶ行を動かす（Home・End で端へ、Enter で開く）。フォーカスは一覧に置いたまま aria-activedescendant で行を指し、行に aria-selected（今開いているものなら aria-current）。選んだ行は塗りつぶさず、surface の地・左の内側の 3px の線（accent-strong）・題名の太さ 600 で示す（検索のダイアログの選んだ行と同じ）。Enter の印は選んだ行にだけ出す。</p>
   <h2 class="kit-title">セレクト（開いた状態は静的な見本）</h2>
   <div class="demo-grid demo-grid--start">
     <div class="field">
@@ -1821,6 +1962,7 @@ SOFTWARE.
   <h2 class="kit-title">トースト・画面の上の知らせ</h2>
   <div class="demo-grid demo-grid--start">
     <div class="toast-region toast-region--demo">
+      <div class="toast toast--info js-undo-toast" role="status"><svg class="icon toast__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-trash-2"/></svg><div class="toast__message"><span class="toast__title">「球根を植える」をゴミ箱に移しました</span><button type="button" class="button ghost small toast__action js-toast-undo"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"/></svg>元に戻す</button></div><button type="button" class="toast__close" aria-label="閉じる"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
       <div class="toast toast--success" role="status"><svg class="icon toast__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg><div class="toast__message"><span class="toast__title">保存しました</span></div><button type="button" class="toast__close" aria-label="閉じる"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
       <div class="toast toast--info" role="status"><svg class="icon toast__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><div class="toast__message"><span class="toast__title">買い出しリストを複製しました</span><span class="toast__detail">元のリストはそのまま残っています</span></div><button type="button" class="toast__close" aria-label="閉じる"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
       <div class="toast toast--warning" role="status"><svg class="icon toast__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg><div class="toast__message"><span class="toast__title">一部の写真を読み込めませんでした</span><span class="toast__detail">本文は保存しています</span></div><button type="button" class="toast__close" aria-label="閉じる"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
@@ -1831,6 +1973,7 @@ SOFTWARE.
       <div class="demo-row">
         <button type="button" class="button secondary small" id="js-toast-success">成功のトーストを出す</button>
         <button type="button" class="button secondary small" id="js-toast-danger">失敗のトーストを出す</button>
+        <button type="button" class="button secondary small" id="js-toast-undo">元に戻せるトーストを出す</button>
         <button type="button" class="button secondary small" id="js-top-notice">上の知らせを出す</button>
       </div>
     </div>
@@ -1838,6 +1981,7 @@ SOFTWARE.
   <div class="toast-region" id="js-toast-region" aria-live="polite"></div>
   <div class="top-notice-region" id="js-top-notice-region" role="status"></div>
   <p class="note">トーストは操作の結果を知らせる。右下に重ね、幅は 360px まで、640px 以下は左右いっぱい。失敗は role="alert" で閉じるまで残し、それ以外は 4 秒で消す。画面の上の知らせは、利用者の操作なしに画面を書き換えたことを伝えるだけの帯（押せない・閉じるボタンなし・4 秒で消す）。</p>
+  <p class="note">取り消せる操作（ゴミ箱に移す・外すなど）の結果は、トーストに「元に戻す」（ghost・small、RotateCcw）を添える。操作の付いたトーストは 8 秒にし、なぞっている間と中にフォーカスがある間は消さない。押したらトーストを閉じ、元に戻した結果を成功のトーストで知らせる。トーストの中だけに操作を置かず、ゴミ箱の一覧などからも同じことができるようにする。</p>
 
   <h2 class="kit-title">スピナー</h2>
   <div class="demo-row">
@@ -2363,5 +2507,103 @@ SOFTWARE.
     });
   })();
 </script>
+<script>
+  // 表示の形の切り替え・キー・選び直せる一覧・帯の閉じるボタン・元に戻すトーストの見本の動き（アプリでは React Aria の部品が行う）
+  (() => {
+    const UNDO_TOAST_MS = 8000;
+
+    // 表示の形の切り替え: 押したボタンだけを選んだ状態にし、data-view があれば一覧の形を変える
+    document.querySelectorAll(".segmented").forEach((group) => {
+      group.addEventListener("click", (event) => {
+        const button = event.target.closest(".segmented__button");
+        if (button === null) return;
+        group.querySelectorAll(".segmented__button").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        const view = button.dataset.view;
+        const items = document.getElementById("js-view-items");
+        if (view === undefined || items === null) return;
+        items.dataset.view = view;
+        document.querySelectorAll(".segmented__button[data-view]").forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.view === view)));
+      });
+    });
+
+    // 修飾キー: Mac では ⌘ にする
+    const is_mac = /Mac|iPhone|iPad/.test(navigator.platform);
+    if (is_mac) document.querySelectorAll("[data-mod-key]").forEach((key) => { key.textContent = "⌘"; });
+
+    // キーボードで選び直せる一覧: ↑↓ Home End で選ぶ行を動かす
+    const list = document.getElementById("js-select-list");
+    const status = document.getElementById("js-select-status");
+    if (list !== null) {
+      const items = [...list.querySelectorAll(".select-list__item")];
+      const enter_key = list.querySelector(".kbd");
+      const select = (item) => {
+        items.forEach((row) => row.setAttribute("aria-selected", String(row === item)));
+        list.setAttribute("aria-activedescendant", item.id);
+        if (enter_key !== null) item.append(enter_key);
+        item.scrollIntoView({ block: "nearest" });
+        if (status !== null) status.textContent = `選んでいる行: ${item.querySelector(".select-list__title").textContent}`;
+      };
+      list.addEventListener("click", (event) => {
+        const item = event.target.closest(".select-list__item");
+        if (item !== null) select(item);
+      });
+      list.addEventListener("keydown", (event) => {
+        const index = items.findIndex((row) => row.getAttribute("aria-selected") === "true");
+        const next = { ArrowDown: Math.min(items.length - 1, index + 1), ArrowUp: Math.max(0, index - 1), Home: 0, End: items.length - 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(items[next]);
+      });
+    }
+
+    // 帯の閉じるボタン: 閉じたらフォーカスを次の要素へ移す
+    const restore = document.getElementById("js-band-restore");
+    document.querySelectorAll(".js-closable-band").forEach((band) => {
+      band.querySelector(".band__close").addEventListener("click", () => {
+        band.hidden = true;
+        if (restore !== null) {
+          restore.hidden = false;
+          document.getElementById("js-band-restore-button").focus();
+        }
+      });
+    });
+    document.getElementById("js-band-restore-button")?.addEventListener("click", () => {
+      document.querySelectorAll(".js-closable-band").forEach((band) => { band.hidden = false; });
+      if (restore !== null) restore.hidden = true;
+    });
+
+    // 元に戻すトースト: 8 秒で消すが、なぞっている間とフォーカスがある間は止める
+    const region = document.getElementById("js-toast-region");
+    const undo_sample = document.querySelector(".toast-region--demo .js-undo-toast");
+    const success_sample = document.querySelector(".toast-region--demo .toast--success");
+    const show_with_timer = (toast, ms) => {
+      if (region === null) return;
+      region.append(toast);
+      let timer = 0;
+      const start = () => { timer = setTimeout(() => toast.remove(), ms); };
+      const stop = () => clearTimeout(timer);
+      toast.addEventListener("mouseenter", stop);
+      toast.addEventListener("mouseleave", () => { if (!toast.contains(document.activeElement)) start(); });
+      toast.addEventListener("focusin", stop);
+      toast.addEventListener("focusout", (event) => { if (!toast.contains(event.relatedTarget) && !toast.matches(":hover")) start(); });
+      start();
+    };
+    document.getElementById("js-toast-undo")?.addEventListener("click", () => {
+      if (undo_sample !== null) show_with_timer(undo_sample.cloneNode(true), UNDO_TOAST_MS);
+    });
+    document.addEventListener("click", (event) => {
+      const undo = event.target.closest(".js-toast-undo");
+      if (undo === null) return;
+      const toast = undo.closest(".toast");
+      if (toast.closest(".toast-region--demo") !== null) return;
+      toast.remove();
+      if (success_sample === null) return;
+      const done = success_sample.cloneNode(true);
+      done.querySelector(".toast__title").textContent = "「球根を植える」を元に戻しました";
+      show_with_timer(done, 4000);
+    });
+  })();
+</script>
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true"><symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol></svg>
 </body>
 </html>
