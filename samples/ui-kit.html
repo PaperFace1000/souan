@@ -1242,15 +1242,6 @@ textarea.input { min-height: 96px; resize: vertical; line-height: 1.7; }
 .pin-toggle[aria-pressed="true"]:hover { color: var(--color-accent-strong); }
 .pin-toggle[aria-pressed="true"] .icon { fill: currentColor; }
 
-/* ページ送り。今のページは塗らずに枠と文字で示す */
-.pager { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.pager__item { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: 0 8px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-base); color: var(--color-text); font-size: 14px; font-variant-numeric: tabular-nums; text-decoration: none; }
-.pager__item:hover { border-color: var(--color-accent); }
-.pager__item:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.pager__item.is-current { border-color: var(--color-accent-strong); box-shadow: inset 0 0 0 1px var(--color-accent-strong); color: var(--color-accent-strong); font-weight: 600; }
-.pager__item.is-disabled { color: var(--color-muted); opacity: 0.55; }
-.pager__gap { padding: 0 4px; color: var(--color-muted); }
-.pager__count { margin-left: auto; color: var(--color-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 
 /* 分類のベタ塗りの印 */
 .category-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--extra-fill, var(--color-accent-strong)); color: var(--extra-on-fill, var(--color-on-accent-strong)); }
@@ -2038,25 +2029,7 @@ SOFTWARE.
   <p class="note">ページの主な一覧が空のときは、破線（1px）の枠で囲んだ大きい版にし、最初の 1 件を作るボタンを 1 つ置ける。欄の中や、絞り込み・検索の結果が 0 件のときは、枠の無い小さい版（.empty）にする。</p>
 
   <h2 class="kit-title">ページ送り</h2>
-  <nav class="pager" aria-label="ページ送り">
-    <a class="pager__item" href="#" rel="prev" aria-label="前のページ"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg></a>
-    <a class="pager__item" href="#">1</a>
-    <a class="pager__item" href="#">2</a>
-    <span class="pager__item is-current" aria-current="page">3</span>
-    <a class="pager__item" href="#">4</a>
-    <span class="pager__gap" aria-hidden="true">…</span>
-    <a class="pager__item" href="#">9</a>
-    <a class="pager__item" href="#" rel="next" aria-label="次のページ"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a>
-    <span class="pager__count">21〜30 / 全 87件</span>
-  </nav>
-  <nav class="pager" aria-label="ページ送り（1 ページ目）" style="margin-top: 12px;">
-    <span class="pager__item is-disabled" aria-disabled="true" aria-label="前のページ"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg></span>
-    <span class="pager__item is-current" aria-current="page">1</span>
-    <a class="pager__item" href="#">2</a>
-    <a class="pager__item" href="#" rel="next" aria-label="次のページ"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a>
-    <span class="pager__count">1〜10 / 全 20件</span>
-  </nav>
-  <p class="note">ボタンは 36px 四方以上・角 8px・等幅の数字。今のページは枠と文字を accent-strong にして内側に 1px の輪を足し、塗らない。押せないものは消さずに aria-disabled で残す（位置が動くと押し間違える）。右端に「21〜30 / 全 87件」を必ず添える。</p>
+  <p class="note">決まりと見本は <a href="patterns.html#pager">画面の組み立ての「ページ送り」</a>に 1 つにまとめました。</p>
 
   <h2 class="kit-title">分類の印</h2>
   <div class="mark-rows">
