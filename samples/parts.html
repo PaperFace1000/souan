@@ -1,0 +1,2206 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部品の見本（続き）</title>
+<style>
+/* tokens/themes.css と同じ値（souan の値を変えたらここも同じにすること） */
+/* @tokens:themes */
+/* souan の 14 テーマ。画面では必ずこの変数を使い、色を直接書かないこと。
+   値を変えるときは tokens/palette.json と samples/*.html のインラインの値も同じにすること */
+
+/* 白紙（既定） */
+:root,
+:root[data-theme="hakushi"] {
+  color-scheme: light;
+  --color-accent: #859a93;
+  --color-accent-strong: #5e736c;
+  --color-on-accent-strong: #fffcf7;
+  --color-base: #fffcf7;
+  --color-surface: #f9f6f0;
+  --color-border: #e7e3dc;
+  --color-text: #544739;
+  --color-muted: #766959;
+  --color-success: #56704b;
+  --color-success-bg: #edf2e6;
+  --color-success-border: #b9c9ae;
+  --color-warning: #85651c;
+  --color-warning-bg: #f8f0da;
+  --color-warning-border: #dcc48a;
+  --color-danger: #a04a3e;
+  --color-danger-bg: #f8e7e2;
+  --color-danger-border: #ddaa9f;
+  --color-info: #4d6a84;
+  --color-info-bg: #e8eef3;
+  --color-info-border: #a9bccd;
+  --color-on-danger: #fffcf7;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #544739;
+  --shiki-background: #f9f6f0;
+  --shiki-token-constant: #85651c;
+  --shiki-token-string: #56704b;
+  --shiki-token-comment: #766959;
+  --shiki-token-keyword: #7b4570;
+  --shiki-token-parameter: #544739;
+  --shiki-token-function: #4d6a84;
+  --shiki-token-string-expression: #56704b;
+  --shiki-token-punctuation: #766959;
+  --shiki-token-link: #4d6a84;
+  --shiki-token-inserted: #56704b;
+  --shiki-token-deleted: #a04a3e;
+  --shiki-token-changed: #85651c;
+}
+
+/* 半紙 */
+:root[data-theme="hanshi"] {
+  color-scheme: light;
+  --color-accent: #859a93;
+  --color-accent-strong: #5b7069;
+  --color-on-accent-strong: #faf6ef;
+  --color-base: #faf6ef;
+  --color-surface: #f4f0e9;
+  --color-border: #e3ded6;
+  --color-text: #544739;
+  --color-muted: #766959;
+  --color-success: #556e4a;
+  --color-success-bg: #e8ecde;
+  --color-success-border: #b4c3a6;
+  --color-warning: #83631c;
+  --color-warning-bg: #f3ead2;
+  --color-warning-border: #d7be82;
+  --color-danger: #a04a3e;
+  --color-danger-bg: #f3e1da;
+  --color-danger-border: #d8a497;
+  --color-info: #4c6982;
+  --color-info-bg: #e3e8eb;
+  --color-info-border: #a4b6c5;
+  --color-on-danger: #faf6ef;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #544739;
+  --shiki-background: #f4f0e9;
+  --shiki-token-constant: #83631c;
+  --shiki-token-string: #556e4a;
+  --shiki-token-comment: #766959;
+  --shiki-token-keyword: #7b4570;
+  --shiki-token-parameter: #544739;
+  --shiki-token-function: #4c6982;
+  --shiki-token-string-expression: #556e4a;
+  --shiki-token-punctuation: #766959;
+  --shiki-token-link: #4c6982;
+  --shiki-token-inserted: #556e4a;
+  --shiki-token-deleted: #a04a3e;
+  --shiki-token-changed: #83631c;
+}
+
+/* 鳥の子 */
+:root[data-theme="torinoko"] {
+  color-scheme: light;
+  --color-accent: #859a93;
+  --color-accent-strong: #586d66;
+  --color-on-accent-strong: #f6f1e7;
+  --color-base: #f6f1e7;
+  --color-surface: #f0ebe1;
+  --color-border: #dfd9cf;
+  --color-text: #544739;
+  --color-muted: #746757;
+  --color-success: #546c49;
+  --color-success-bg: #e4e7d6;
+  --color-success-border: #b0be9e;
+  --color-warning: #7f5f1c;
+  --color-warning-bg: #efe5ca;
+  --color-warning-border: #d3b97a;
+  --color-danger: #9c483c;
+  --color-danger-bg: #efdcd2;
+  --color-danger-border: #d49f8f;
+  --color-info: #49667c;
+  --color-info-bg: #dfe3e3;
+  --color-info-border: #a0b1bd;
+  --color-on-danger: #f6f1e7;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #544739;
+  --shiki-background: #f0ebe1;
+  --shiki-token-constant: #7f5f1c;
+  --shiki-token-string: #546c49;
+  --shiki-token-comment: #746757;
+  --shiki-token-keyword: #7b4570;
+  --shiki-token-parameter: #544739;
+  --shiki-token-function: #49667c;
+  --shiki-token-string-expression: #546c49;
+  --shiki-token-punctuation: #746757;
+  --shiki-token-link: #49667c;
+  --shiki-token-inserted: #546c49;
+  --shiki-token-deleted: #9c483c;
+  --shiki-token-changed: #7f5f1c;
+}
+
+/* 生成り */
+:root[data-theme="kinari"] {
+  color-scheme: light;
+  --color-accent: #859a93;
+  --color-accent-strong: #556a63;
+  --color-on-accent-strong: #f1ebdf;
+  --color-base: #f1ebdf;
+  --color-surface: #ece5d9;
+  --color-border: #dbd4c8;
+  --color-text: #544739;
+  --color-muted: #706353;
+  --color-success: #526847;
+  --color-success-bg: #dfe1ce;
+  --color-success-border: #abb896;
+  --color-warning: #7b5b1c;
+  --color-warning-bg: #eadfc2;
+  --color-warning-border: #ceb372;
+  --color-danger: #964539;
+  --color-danger-bg: #ead6ca;
+  --color-danger-border: #cf9987;
+  --color-info: #466376;
+  --color-info-bg: #dadddb;
+  --color-info-border: #9babb5;
+  --color-on-danger: #f1ebdf;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #544739;
+  --shiki-background: #ece5d9;
+  --shiki-token-constant: #7b5b1c;
+  --shiki-token-string: #526847;
+  --shiki-token-comment: #706353;
+  --shiki-token-keyword: #7b4570;
+  --shiki-token-parameter: #544739;
+  --shiki-token-function: #466376;
+  --shiki-token-string-expression: #526847;
+  --shiki-token-punctuation: #706353;
+  --shiki-token-link: #466376;
+  --shiki-token-inserted: #526847;
+  --shiki-token-deleted: #964539;
+  --shiki-token-changed: #7b5b1c;
+}
+
+/* 和紙 */
+:root[data-theme="washi"] {
+  color-scheme: light;
+  --color-accent: #859a93;
+  --color-accent-strong: #51665f;
+  --color-on-accent-strong: #ece4d6;
+  --color-base: #ece4d6;
+  --color-surface: #e7dfd1;
+  --color-border: #d7cec0;
+  --color-text: #544739;
+  --color-muted: #6d6050;
+  --color-success: #4f6244;
+  --color-success-bg: #dadac5;
+  --color-success-border: #a6b18d;
+  --color-warning: #77571c;
+  --color-warning-bg: #e5d8b9;
+  --color-warning-border: #c9ac69;
+  --color-danger: #904236;
+  --color-danger-bg: #e5cfc1;
+  --color-danger-border: #ca927e;
+  --color-info: #425f6e;
+  --color-info-bg: #d5d6d2;
+  --color-info-border: #96a4ac;
+  --color-on-danger: #ece4d6;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #544739;
+  --shiki-background: #e7dfd1;
+  --shiki-token-constant: #77571c;
+  --shiki-token-string: #4f6244;
+  --shiki-token-comment: #6d6050;
+  --shiki-token-keyword: #7b4570;
+  --shiki-token-parameter: #544739;
+  --shiki-token-function: #425f6e;
+  --shiki-token-string-expression: #4f6244;
+  --shiki-token-punctuation: #6d6050;
+  --shiki-token-link: #425f6e;
+  --shiki-token-inserted: #4f6244;
+  --shiki-token-deleted: #904236;
+  --shiki-token-changed: #77571c;
+}
+
+/* 古紙 */
+:root[data-theme="koshi"] {
+  color-scheme: light;
+  --color-accent: #859a93;
+  --color-accent-strong: #4d625b;
+  --color-on-accent-strong: #e6ddcd;
+  --color-base: #e6ddcd;
+  --color-surface: #e1d8c8;
+  --color-border: #d2c8b8;
+  --color-text: #544739;
+  --color-muted: #685b4b;
+  --color-success: #4d5e42;
+  --color-success-bg: #d4d3bc;
+  --color-success-border: #a0aa84;
+  --color-warning: #73541c;
+  --color-warning-bg: #dfd1b0;
+  --color-warning-border: #c3a560;
+  --color-danger: #8a3f33;
+  --color-danger-bg: #dfc8b8;
+  --color-danger-border: #c48b75;
+  --color-info: #3e5b66;
+  --color-info-bg: #cfcfc9;
+  --color-info-border: #909da3;
+  --color-on-danger: #e6ddcd;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #544739;
+  --shiki-background: #e1d8c8;
+  --shiki-token-constant: #73541c;
+  --shiki-token-string: #4d5e42;
+  --shiki-token-comment: #685b4b;
+  --shiki-token-keyword: #7b4570;
+  --shiki-token-parameter: #544739;
+  --shiki-token-function: #3e5b66;
+  --shiki-token-string-expression: #4d5e42;
+  --shiki-token-punctuation: #685b4b;
+  --shiki-token-link: #3e5b66;
+  --shiki-token-inserted: #4d5e42;
+  --shiki-token-deleted: #8a3f33;
+  --shiki-token-changed: #73541c;
+}
+
+/* 墨 */
+:root[data-theme="sumi"] {
+  color-scheme: light;
+  --color-accent: #5f776f;
+  --color-accent-strong: #3a524a;
+  --color-on-accent-strong: #fffcf7;
+  --color-base: #fffcf7;
+  --color-surface: #f3eee5;
+  --color-border: #c8beaf;
+  --color-text: #2b241d;
+  --color-muted: #5a4e41;
+  --color-success: #3a5a2f;
+  --color-success-bg: #e6eedc;
+  --color-success-border: #93ad85;
+  --color-warning: #6a4d0d;
+  --color-warning-bg: #f5e9c8;
+  --color-warning-border: #c4a050;
+  --color-danger: #8a3125;
+  --color-danger-bg: #f6dcd4;
+  --color-danger-border: #c98678;
+  --color-info: #2f4f6b;
+  --color-info-bg: #dde7f0;
+  --color-info-border: #86a0b8;
+  --color-on-danger: #fffcf7;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #2b241d;
+  --shiki-background: #f3eee5;
+  --shiki-token-constant: #6a4d0d;
+  --shiki-token-string: #3a5a2f;
+  --shiki-token-comment: #5a4e41;
+  --shiki-token-keyword: #6a3460;
+  --shiki-token-parameter: #2b241d;
+  --shiki-token-function: #2f4f6b;
+  --shiki-token-string-expression: #3a5a2f;
+  --shiki-token-punctuation: #5a4e41;
+  --shiki-token-link: #2f4f6b;
+  --shiki-token-inserted: #3a5a2f;
+  --shiki-token-deleted: #8a3125;
+  --shiki-token-changed: #6a4d0d;
+}
+
+/* 色紙 */
+:root[data-theme="irogami"] {
+  color-scheme: light;
+  --color-accent: #3d8a76;
+  --color-accent-strong: #1d6654;
+  --color-on-accent-strong: #fffdf8;
+  --color-base: #fffdf8;
+  --color-surface: #f6f1e8;
+  --color-border: #d3c9ba;
+  --color-text: #2e261e;
+  --color-muted: #5d5143;
+  --color-success: #2d6a27;
+  --color-success-bg: #e2f0da;
+  --color-success-border: #86bd7c;
+  --color-warning: #7f5300;
+  --color-warning-bg: #fbeac0;
+  --color-warning-border: #dcac45;
+  --color-danger: #a82d1d;
+  --color-danger-bg: #fbdfd8;
+  --color-danger-border: #e48b7a;
+  --color-info: #1d5b94;
+  --color-info-bg: #dbe9f6;
+  --color-info-border: #7eaad6;
+  --color-on-danger: #fffdf8;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #2e261e;
+  --shiki-background: #f6f1e8;
+  --shiki-token-constant: #7f5300;
+  --shiki-token-string: #2d6a27;
+  --shiki-token-comment: #5d5143;
+  --shiki-token-keyword: #862c78;
+  --shiki-token-parameter: #2e261e;
+  --shiki-token-function: #1d5b94;
+  --shiki-token-string-expression: #2d6a27;
+  --shiki-token-punctuation: #5d5143;
+  --shiki-token-link: #1d5b94;
+  --shiki-token-inserted: #2d6a27;
+  --shiki-token-deleted: #a82d1d;
+  --shiki-token-changed: #7f5300;
+}
+
+/* 夜更かし */
+:root[data-theme="yofukashi"] {
+  color-scheme: dark;
+  --color-accent: #859a93;
+  --color-accent-strong: #a3b7b0;
+  --color-on-accent-strong: #221e1a;
+  --color-base: #2b2621;
+  --color-surface: #352f29;
+  --color-border: #4a423a;
+  --color-text: #e8dfd2;
+  --color-muted: #b3a696;
+  --color-success: #a8c29a;
+  --color-success-bg: #2f3829;
+  --color-success-border: #4e6045;
+  --color-warning: #d8b869;
+  --color-warning-bg: #3b3222;
+  --color-warning-border: #6a5a31;
+  --color-danger: #e49c90;
+  --color-danger-bg: #42292a;
+  --color-danger-border: #74463f;
+  --color-info: #9fb8ce;
+  --color-info-bg: #28323c;
+  --color-info-border: #475b6e;
+  --color-on-danger: #221e1a;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #e8dfd2;
+  --shiki-background: #352f29;
+  --shiki-token-constant: #d8b869;
+  --shiki-token-string: #a8c29a;
+  --shiki-token-comment: #b3a696;
+  --shiki-token-keyword: #d4a8c9;
+  --shiki-token-parameter: #e8dfd2;
+  --shiki-token-function: #9fb8ce;
+  --shiki-token-string-expression: #a8c29a;
+  --shiki-token-punctuation: #b3a696;
+  --shiki-token-link: #9fb8ce;
+  --shiki-token-inserted: #a8c29a;
+  --shiki-token-deleted: #e49c90;
+  --shiki-token-changed: #d8b869;
+}
+
+/* 漆 */
+:root[data-theme="urushi"] {
+  color-scheme: dark;
+  --color-accent: #8fb0a5;
+  --color-accent-strong: #b7d3c9;
+  --color-on-accent-strong: #17130f;
+  --color-base: #17130f;
+  --color-surface: #231e19;
+  --color-border: #51473c;
+  --color-text: #f7f1e7;
+  --color-muted: #cbbfae;
+  --color-success: #b6daa4;
+  --color-success-bg: #1f2c1a;
+  --color-success-border: #4f7043;
+  --color-warning: #f1cf75;
+  --color-warning-bg: #2f2612;
+  --color-warning-border: #7a6224;
+  --color-danger: #f4a798;
+  --color-danger-bg: #3b1b17;
+  --color-danger-border: #8a4a40;
+  --color-info: #abcdec;
+  --color-info-bg: #192735;
+  --color-info-border: #4a6a8a;
+  --color-on-danger: #17130f;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #f7f1e7;
+  --shiki-background: #231e19;
+  --shiki-token-constant: #f1cf75;
+  --shiki-token-string: #b6daa4;
+  --shiki-token-comment: #cbbfae;
+  --shiki-token-keyword: #e2b4d6;
+  --shiki-token-parameter: #f7f1e7;
+  --shiki-token-function: #abcdec;
+  --shiki-token-string-expression: #b6daa4;
+  --shiki-token-punctuation: #cbbfae;
+  --shiki-token-link: #abcdec;
+  --shiki-token-inserted: #b6daa4;
+  --shiki-token-deleted: #f4a798;
+  --shiki-token-changed: #f1cf75;
+}
+
+/* 藍 */
+:root[data-theme="ai"] {
+  color-scheme: dark;
+  --color-accent: #8fb0a5;
+  --color-accent-strong: #b7d3c9;
+  --color-on-accent-strong: #111722;
+  --color-base: #111722;
+  --color-surface: #1a2230;
+  --color-border: #3d4a5e;
+  --color-text: #f2efe8;
+  --color-muted: #bcc3cf;
+  --color-success: #b3d9a6;
+  --color-success-bg: #18291f;
+  --color-success-border: #456c4f;
+  --color-warning: #f0cf7a;
+  --color-warning-bg: #2a2618;
+  --color-warning-border: #76632c;
+  --color-danger: #f5a99c;
+  --color-danger-bg: #33191d;
+  --color-danger-border: #874a4b;
+  --color-info: #a9cdf0;
+  --color-info-bg: #16263b;
+  --color-info-border: #46699a;
+  --color-on-danger: #111722;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #f2efe8;
+  --shiki-background: #1a2230;
+  --shiki-token-constant: #f0cf7a;
+  --shiki-token-string: #b3d9a6;
+  --shiki-token-comment: #bcc3cf;
+  --shiki-token-keyword: #dcb6e0;
+  --shiki-token-parameter: #f2efe8;
+  --shiki-token-function: #a9cdf0;
+  --shiki-token-string-expression: #b3d9a6;
+  --shiki-token-punctuation: #bcc3cf;
+  --shiki-token-link: #a9cdf0;
+  --shiki-token-inserted: #b3d9a6;
+  --shiki-token-deleted: #f5a99c;
+  --shiki-token-changed: #f0cf7a;
+}
+
+/* 深緑 */
+:root[data-theme="fukamidori"] {
+  color-scheme: dark;
+  --color-accent: #93b5a8;
+  --color-accent-strong: #bbd8cc;
+  --color-on-accent-strong: #101914;
+  --color-base: #101914;
+  --color-surface: #18231d;
+  --color-border: #3b4d42;
+  --color-text: #f1f0e6;
+  --color-muted: #bfc8bd;
+  --color-success: #b8dca2;
+  --color-success-bg: #1a2c18;
+  --color-success-border: #4b7243;
+  --color-warning: #f0cf73;
+  --color-warning-bg: #29270f;
+  --color-warning-border: #756424;
+  --color-danger: #f5a898;
+  --color-danger-bg: #331b16;
+  --color-danger-border: #874b40;
+  --color-info: #a8cdea;
+  --color-info-bg: #14252e;
+  --color-info-border: #456a80;
+  --color-on-danger: #101914;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #f1f0e6;
+  --shiki-background: #18231d;
+  --shiki-token-constant: #f0cf73;
+  --shiki-token-string: #b8dca2;
+  --shiki-token-comment: #bfc8bd;
+  --shiki-token-keyword: #e0b4d4;
+  --shiki-token-parameter: #f1f0e6;
+  --shiki-token-function: #a8cdea;
+  --shiki-token-string-expression: #b8dca2;
+  --shiki-token-punctuation: #bfc8bd;
+  --shiki-token-link: #a8cdea;
+  --shiki-token-inserted: #b8dca2;
+  --shiki-token-deleted: #f5a898;
+  --shiki-token-changed: #f0cf73;
+}
+
+/* 消し炭 */
+:root[data-theme="keshizumi"] {
+  color-scheme: dark;
+  --color-accent: #8fb0a5;
+  --color-accent-strong: #b7d3c9;
+  --color-on-accent-strong: #171717;
+  --color-base: #171717;
+  --color-surface: #222221;
+  --color-border: #4a4946;
+  --color-text: #f5f3ee;
+  --color-muted: #c4c1ba;
+  --color-success: #b6daa4;
+  --color-success-bg: #1e2a1a;
+  --color-success-border: #4d6c43;
+  --color-warning: #f1cf75;
+  --color-warning-bg: #2c2614;
+  --color-warning-border: #776226;
+  --color-danger: #f4a798;
+  --color-danger-bg: #361c19;
+  --color-danger-border: #874b42;
+  --color-info: #abcdec;
+  --color-info-bg: #18242f;
+  --color-info-border: #486886;
+  --color-on-danger: #171717;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #f5f3ee;
+  --shiki-background: #222221;
+  --shiki-token-constant: #f1cf75;
+  --shiki-token-string: #b6daa4;
+  --shiki-token-comment: #c4c1ba;
+  --shiki-token-keyword: #e2b4d6;
+  --shiki-token-parameter: #f5f3ee;
+  --shiki-token-function: #abcdec;
+  --shiki-token-string-expression: #b6daa4;
+  --shiki-token-punctuation: #c4c1ba;
+  --shiki-token-link: #abcdec;
+  --shiki-token-inserted: #b6daa4;
+  --shiki-token-deleted: #f4a798;
+  --shiki-token-changed: #f1cf75;
+}
+
+/* 葡萄 */
+:root[data-theme="budou"] {
+  color-scheme: dark;
+  --color-accent: #8fb0a5;
+  --color-accent-strong: #b7d3c9;
+  --color-on-accent-strong: #1b1219;
+  --color-base: #1b1219;
+  --color-surface: #261b24;
+  --color-border: #54434f;
+  --color-text: #f6efea;
+  --color-muted: #cdbec8;
+  --color-success: #b6daa4;
+  --color-success-bg: #1f2a1b;
+  --color-success-border: #4f6d45;
+  --color-warning: #f1cf75;
+  --color-warning-bg: #2f2514;
+  --color-warning-border: #7a6127;
+  --color-danger: #f6a99b;
+  --color-danger-bg: #3a1a1c;
+  --color-danger-border: #8c4a4a;
+  --color-info: #b0cbec;
+  --color-info-bg: #1d2234;
+  --color-info-border: #4e6489;
+  --color-on-danger: #1b1219;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #f6efea;
+  --shiki-background: #261b24;
+  --shiki-token-constant: #f1cf75;
+  --shiki-token-string: #b6daa4;
+  --shiki-token-comment: #cdbec8;
+  --shiki-token-keyword: #ecbbe0;
+  --shiki-token-parameter: #f6efea;
+  --shiki-token-function: #b0cbec;
+  --shiki-token-string-expression: #b6daa4;
+  --shiki-token-punctuation: #cdbec8;
+  --shiki-token-link: #b0cbec;
+  --shiki-token-inserted: #b6daa4;
+  --shiki-token-deleted: #f6a99b;
+  --shiki-token-changed: #f1cf75;
+}
+
+/* テーマを選んでいないときは OS の設定に合わせる */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-accent: #859a93;
+    --color-accent-strong: #a3b7b0;
+    --color-on-accent-strong: #221e1a;
+    --color-base: #2b2621;
+    --color-surface: #352f29;
+    --color-border: #4a423a;
+    --color-text: #e8dfd2;
+    --color-muted: #b3a696;
+    --color-success: #a8c29a;
+    --color-success-bg: #2f3829;
+    --color-success-border: #4e6045;
+    --color-warning: #d8b869;
+    --color-warning-bg: #3b3222;
+    --color-warning-border: #6a5a31;
+    --color-danger: #e49c90;
+    --color-danger-bg: #42292a;
+    --color-danger-border: #74463f;
+    --color-info: #9fb8ce;
+    --color-info-bg: #28323c;
+    --color-info-border: #475b6e;
+    --color-on-danger: #221e1a;
+    /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+    --shiki-foreground: #e8dfd2;
+    --shiki-background: #352f29;
+    --shiki-token-constant: #d8b869;
+    --shiki-token-string: #a8c29a;
+    --shiki-token-comment: #b3a696;
+    --shiki-token-keyword: #d4a8c9;
+    --shiki-token-parameter: #e8dfd2;
+    --shiki-token-function: #9fb8ce;
+    --shiki-token-string-expression: #a8c29a;
+    --shiki-token-punctuation: #b3a696;
+    --shiki-token-link: #9fb8ce;
+    --shiki-token-inserted: #a8c29a;
+    --shiki-token-deleted: #e49c90;
+    --shiki-token-changed: #d8b869;
+  }
+}
+/* @end:themes */
+/* @tokens:extra-colors */
+/* その他の配色（30 色）。要素に data-extra-color="<key>" を付けると --extra-bg / --extra-border / --extra-text / --extra-dot / --extra-fill / --extra-on-fill が決まる。
+   暗いテーマ（夜更かし・漆・藍・深緑・消し炭・葡萄。テーマを選ばずに OS がダークのときも）では dark の組に切り替わる。tokens/themes.css と一緒に読み込むこと */
+
+[data-extra-color="deep-002"] { --extra-bg: #f6d6de; --extra-border: #d199a7; --extra-text: #743649; --extra-dot: #7f3d51; --extra-fill: #7f3d51; --extra-on-fill: #fffcf7; } /* 小豆鼠 */
+[data-extra-color="mid-002"] { --extra-bg: #ffe0e7; --extra-border: #e3acba; --extra-text: #723849; --extra-dot: #ac697c; --extra-fill: #a46174; --extra-on-fill: #fffcf7; } /* 梅鼠 */
+[data-extra-color="pale-002"] { --extra-bg: #ffe8f0; --extra-border: #fbbdcd; --extra-text: #753549; --extra-dot: #df90a6; --extra-fill: #df90a6; --extra-on-fill: #2b2621; } /* 桜鼠 */
+[data-extra-color="deep-055"] { --extra-bg: #f8d9c4; --extra-border: #d49d78; --extra-text: #773a00; --extra-dot: #824102; --extra-fill: #824102; --extra-on-fill: #fffcf7; } /* 樺茶 */
+[data-extra-color="mid-055"] { --extra-bg: #ffe3d0; --extra-border: #e6b18d; --extra-text: #753b07; --extra-dot: #b06e3e; --extra-fill: #a76535; --extra-on-fill: #fffcf7; } /* 胡桃 */
+[data-extra-color="pale-055"] { --extra-bg: #ffebd6; --extra-border: #fec29a; --extra-text: #793900; --extra-dot: #e39660; --extra-fill: #e39660; --extra-on-fill: #2b2621; } /* 洗柿 */
+[data-extra-color="deep-108"] { --extra-bg: #e2e2c3; --extra-border: #afaf76; --extra-text: #535000; --extra-dot: #5b5900; --extra-fill: #5b5900; --extra-on-fill: #fffcf7; } /* 鶯茶 */
+[data-extra-color="mid-108"] { --extra-bg: #ebeccf; --extra-border: #c2c28b; --extra-text: #525000; --extra-dot: #86843a; --extra-fill: #7a782d; --extra-on-fill: #fffcf7; } /* 柳茶 */
+[data-extra-color="pale-108"] { --extra-bg: #f5f5d4; --extra-border: #d6d698; --extra-text: #535000; --extra-dot: #b1b05c; --extra-fill: #b1b05c; --extra-on-fill: #2b2621; } /* 裏柳 */
+[data-extra-color="deep-158"] { --extra-bg: #cde7d7; --extra-border: #88b89b; --extra-text: #1a5b3b; --extra-dot: #1f6442; --extra-fill: #1f6442; --extra-on-fill: #fffcf7; } /* 常磐 */
+[data-extra-color="mid-158"] { --extra-bg: #d8f1e1; --extra-border: #9ccbae; --extra-text: #1e5a3c; --extra-dot: #52906d; --extra-fill: #5b9a76; --extra-on-fill: #2b2621; } /* 青竹 */
+[data-extra-color="pale-158"] { --extra-bg: #dffbe9; --extra-border: #abdfc0; --extra-text: #145b3a; --extra-dot: #76bd94; --extra-fill: #76bd94; --extra-on-fill: #2b2621; } /* 白緑 */
+[data-extra-color="deep-190"] { --extra-bg: #c6e8e5; --extra-border: #78b9b4; --extra-text: #005b57; --extra-dot: #006460; --extra-fill: #006460; --extra-on-fill: #fffcf7; } /* 錆納戸 */
+[data-extra-color="mid-190"] { --extra-bg: #d1f1ee; --extra-border: #8ecbc7; --extra-text: #005a57; --extra-dot: #37908b; --extra-fill: #439b96; --extra-on-fill: #2b2621; } /* 錆浅葱 */
+[data-extra-color="pale-190"] { --extra-bg: #d7fbf8; --extra-border: #9be0db; --extra-text: #005c58; --extra-dot: #5cbeb8; --extra-fill: #5cbeb8; --extra-on-fill: #2b2621; } /* 水浅葱 */
+[data-extra-color="deep-226"] { --extra-bg: #c9e5f1; --extra-border: #7fb4ca; --extra-text: #00556f; --extra-dot: #035e79; --extra-fill: #035e79; --extra-on-fill: #fffcf7; } /* 藍鼠 */
+[data-extra-color="mid-226"] { --extra-bg: #d4effa; --extra-border: #94c6dc; --extra-text: #0a556d; --extra-dot: #458aa5; --extra-fill: #5196b1; --extra-on-fill: #2b2621; } /* 湊鼠 */
+[data-extra-color="pale-226"] { --extra-bg: #daf8ff; --extra-border: #a2dbf3; --extra-text: #005670; --extra-dot: #69b7d6; --extra-fill: #69b7d6; --extra-on-fill: #2b2621; } /* 白藍 */
+[data-extra-color="deep-272"] { --extra-bg: #d7dff9; --extra-border: #9ba9d8; --extra-text: #3c497d; --extra-dot: #435189; --extra-fill: #435189; --extra-on-fill: #fffcf7; } /* 紺桔梗 */
+[data-extra-color="mid-272"] { --extra-bg: #e1e9ff; --extra-border: #aebcea; --extra-text: #3d497b; --extra-dot: #6e7db6; --extra-fill: #6472aa; --extra-on-fill: #fffcf7; } /* 桔梗鼠 */
+[data-extra-color="pale-272"] { --extra-bg: #e9f2ff; --extra-border: #c0cfff; --extra-text: #3c4880; --extra-dot: #95a7e9; --extra-fill: #95a7e9; --extra-on-fill: #2b2621; } /* 紅掛空 */
+[data-extra-color="deep-298"] { --extra-bg: #e2dbf6; --extra-border: #b0a2d2; --extra-text: #534177; --extra-dot: #5c4982; --extra-fill: #5c4982; --extra-on-fill: #fffcf7; } /* 古代紫 */
+[data-extra-color="mid-298"] { --extra-bg: #ece5ff; --extra-border: #c2b5e4; --extra-text: #534275; --extra-dot: #8774af; --extra-fill: #7e6ba6; --extra-on-fill: #fffcf7; } /* 鳩羽 */
+[data-extra-color="pale-298"] { --extra-bg: #f5edff; --extra-border: #d6c7fc; --extra-text: #544079; --extra-dot: #b29de1; --extra-fill: #b29de1; --extra-on-fill: #2b2621; } /* 藤鼠 */
+[data-extra-color="deep-060"] { --extra-bg: #e5ded9; --extra-border: #b4a89f; --extra-text: #5f4835; --extra-dot: #605247; --extra-fill: #605247; --extra-on-fill: #fffcf7; } /* 鈍色 */
+[data-extra-color="mid-060"] { --extra-bg: #efe8e3; --extra-border: #c7bbb2; --extra-text: #5f4835; --extra-dot: #8c7d72; --extra-fill: #817268; --extra-on-fill: #fffcf7; } /* 灰汁色 */
+[data-extra-color="pale-060"] { --extra-bg: #f8f1eb; --extra-border: #dbcec4; --extra-text: #5f4835; --extra-dot: #b8a79a; --extra-fill: #b8a79a; --extra-on-fill: #2b2621; } /* 白鼠 */
+[data-extra-color="deep-076"] { --extra-bg: #edddc7; --extra-border: #c2a67e; --extra-text: #66460e; --extra-dot: #704e13; --extra-fill: #704e13; --extra-on-fill: #fffcf7; } /* 丁子茶 */
+[data-extra-color="mid-076"] { --extra-bg: #f6e7d2; --extra-border: #d5b992; --extra-text: #654714; --extra-dot: #9c7a46; --extra-fill: #916f3b; --extra-on-fill: #fffcf7; } /* 香色 */
+[data-extra-color="pale-076"] { --extra-bg: #fff0d9; --extra-border: #ebcca0; --extra-text: #674607; --extra-dot: #cba369; --extra-fill: #cba369; --extra-on-fill: #2b2621; } /* 赤白橡 */
+
+/* 暗いテーマ */
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-002"] { --extra-bg: #4a2f36; --extra-border: #8b5866; --extra-text: #fac3d1; --extra-dot: #b17082; --extra-fill: #bd7b8d; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-002"] { --extra-bg: #41282f; --extra-border: #7a4b58; --extra-text: #f9c4d1; --extra-dot: #cf90a1; --extra-fill: #cf90a1; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-002"] { --extra-bg: #3b1f27; --extra-border: #6e3b4a; --extra-text: #fcc2d1; --extra-dot: #f5acc0; --extra-fill: #f5acc0; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-055"] { --extra-bg: #4c311e; --extra-border: #8e5b38; --extra-text: #fdc7a4; --extra-dot: #b47549; --extra-fill: #be7f53; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-055"] { --extra-bg: #432a18; --extra-border: #7d4e2d; --extra-text: #fbc8a7; --extra-dot: #d3956a; --extra-fill: #d3956a; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-055"] { --extra-bg: #3c210d; --extra-border: #713f18; --extra-text: #ffc7a1; --extra-dot: #f9b282; --extra-fill: #f9b282; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-108"] { --extra-bg: #3a3a1d; --extra-border: #6d6c35; --extra-text: #d8d8a2; --extra-dot: #8b8a45; --extra-fill: #92914c; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-108"] { --extra-bg: #323217; --extra-border: #5f5e2a; --extra-text: #d8d8a5; --extra-dot: #aaa967; --extra-fill: #aaa967; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-108"] { --extra-bg: #2b2b0b; --extra-border: #515012; --extra-text: #d8d99f; --extra-dot: #cac97e; --extra-fill: #cac97e; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-158"] { --extra-bg: #263e30; --extra-border: #46755a; --extra-text: #b3e1c5; --extra-dot: #5b9574; --extra-fill: #5f9978; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-158"] { --extra-bg: #1f3629; --extra-border: #3a664d; --extra-text: #b5e1c6; --extra-dot: #7cb393; --extra-fill: #7cb393; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-158"] { --extra-bg: #152f21; --extra-border: #27593e; --extra-text: #b1e2c4; --extra-dot: #96d5b0; --extra-fill: #96d5b0; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-190"] { --extra-bg: #1d3f3c; --extra-border: #357571; --extra-text: #a5e2dd; --extra-dot: #449691; --extra-fill: #489a95; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-190"] { --extra-bg: #173634; --extra-border: #296663; --extra-text: #a8e1dd; --extra-dot: #69b4af; --extra-fill: #69b4af; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-190"] { --extra-bg: #092f2d; --extra-border: #095955; --extra-text: #a2e3de; --extra-dot: #81d6d0; --extra-fill: #81d6d0; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-226"] { --extra-bg: #213c47; --extra-border: #3d7185; --extra-text: #abddf2; --extra-dot: #4f90a9; --extra-fill: #5596af; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-226"] { --extra-bg: #1b343e; --extra-border: #326275; --extra-text: #adddf1; --extra-dot: #72aec8; --extra-fill: #72aec8; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-226"] { --extra-bg: #102d38; --extra-border: #1c5469; --extra-text: #a9ddf4; --extra-dot: #8acfec; --extra-fill: #8acfec; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-272"] { --extra-bg: #30374e; --extra-border: #5b6692; --extra-text: #c5d2ff; --extra-dot: #7483b9; --extra-fill: #7c8bc1; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-272"] { --extra-bg: #292f45; --extra-border: #4e5881; --extra-text: #c6d3fe; --extra-dot: #93a2d7; --extra-fill: #93a2d7; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-272"] { --extra-bg: #21273f; --extra-border: #3f4a75; --extra-text: #c4d2ff; --extra-dot: #b0c1fe; --extra-fill: #b0c1fe; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-298"] { --extra-bg: #3a334b; --extra-border: #6e608c; --extra-text: #d9ccfa; --extra-dot: #8c7bb3; --extra-fill: #9584bd; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-298"] { --extra-bg: #332c42; --extra-border: #5f537c; --extra-text: #d9ccf9; --extra-dot: #aa9ad1; --extra-fill: #aa9ad1; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-298"] { --extra-bg: #2b243c; --extra-border: #524470; --extra-text: #d9cbfc; --extra-dot: #cbb8f7; --extra-fill: #cbb8f7; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-060"] { --extra-bg: #3d3732; --extra-border: #72675e; --extra-text: #ddd2c9; --extra-dot: #918379; --extra-fill: #998b81; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-060"] { --extra-bg: #352f2b; --extra-border: #635951; --extra-text: #ddd2c9; --extra-dot: #afa297; --extra-fill: #afa297; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-060"] { --extra-bg: #2e2823; --extra-border: #564b42; --extra-text: #ded2c8; --extra-dot: #d0c1b5; --extra-fill: #d0c1b5; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-076"] { --extra-bg: #433521; --extra-border: #7e643e; --extra-text: #ebd0a9; --extra-dot: #a18050; --extra-fill: #a98857; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-076"] { --extra-bg: #3b2e1b; --extra-border: #6e5632; --extra-text: #ead0ab; --extra-dot: #bf9f71; --extra-fill: #bf9f71; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-076"] { --extra-bg: #342611; --extra-border: #62481f; --extra-text: #eccfa7; --extra-dot: #e2be89; --extra-fill: #e2be89; --extra-on-fill: #2b2621; }
+
+/* テーマを選んでいないときは OS の設定に合わせる */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) [data-extra-color="deep-002"] { --extra-bg: #4a2f36; --extra-border: #8b5866; --extra-text: #fac3d1; --extra-dot: #b17082; --extra-fill: #bd7b8d; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-002"] { --extra-bg: #41282f; --extra-border: #7a4b58; --extra-text: #f9c4d1; --extra-dot: #cf90a1; --extra-fill: #cf90a1; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-002"] { --extra-bg: #3b1f27; --extra-border: #6e3b4a; --extra-text: #fcc2d1; --extra-dot: #f5acc0; --extra-fill: #f5acc0; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-055"] { --extra-bg: #4c311e; --extra-border: #8e5b38; --extra-text: #fdc7a4; --extra-dot: #b47549; --extra-fill: #be7f53; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-055"] { --extra-bg: #432a18; --extra-border: #7d4e2d; --extra-text: #fbc8a7; --extra-dot: #d3956a; --extra-fill: #d3956a; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-055"] { --extra-bg: #3c210d; --extra-border: #713f18; --extra-text: #ffc7a1; --extra-dot: #f9b282; --extra-fill: #f9b282; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-108"] { --extra-bg: #3a3a1d; --extra-border: #6d6c35; --extra-text: #d8d8a2; --extra-dot: #8b8a45; --extra-fill: #92914c; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-108"] { --extra-bg: #323217; --extra-border: #5f5e2a; --extra-text: #d8d8a5; --extra-dot: #aaa967; --extra-fill: #aaa967; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-108"] { --extra-bg: #2b2b0b; --extra-border: #515012; --extra-text: #d8d99f; --extra-dot: #cac97e; --extra-fill: #cac97e; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-158"] { --extra-bg: #263e30; --extra-border: #46755a; --extra-text: #b3e1c5; --extra-dot: #5b9574; --extra-fill: #5f9978; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-158"] { --extra-bg: #1f3629; --extra-border: #3a664d; --extra-text: #b5e1c6; --extra-dot: #7cb393; --extra-fill: #7cb393; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-158"] { --extra-bg: #152f21; --extra-border: #27593e; --extra-text: #b1e2c4; --extra-dot: #96d5b0; --extra-fill: #96d5b0; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-190"] { --extra-bg: #1d3f3c; --extra-border: #357571; --extra-text: #a5e2dd; --extra-dot: #449691; --extra-fill: #489a95; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-190"] { --extra-bg: #173634; --extra-border: #296663; --extra-text: #a8e1dd; --extra-dot: #69b4af; --extra-fill: #69b4af; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-190"] { --extra-bg: #092f2d; --extra-border: #095955; --extra-text: #a2e3de; --extra-dot: #81d6d0; --extra-fill: #81d6d0; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-226"] { --extra-bg: #213c47; --extra-border: #3d7185; --extra-text: #abddf2; --extra-dot: #4f90a9; --extra-fill: #5596af; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-226"] { --extra-bg: #1b343e; --extra-border: #326275; --extra-text: #adddf1; --extra-dot: #72aec8; --extra-fill: #72aec8; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-226"] { --extra-bg: #102d38; --extra-border: #1c5469; --extra-text: #a9ddf4; --extra-dot: #8acfec; --extra-fill: #8acfec; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-272"] { --extra-bg: #30374e; --extra-border: #5b6692; --extra-text: #c5d2ff; --extra-dot: #7483b9; --extra-fill: #7c8bc1; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-272"] { --extra-bg: #292f45; --extra-border: #4e5881; --extra-text: #c6d3fe; --extra-dot: #93a2d7; --extra-fill: #93a2d7; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-272"] { --extra-bg: #21273f; --extra-border: #3f4a75; --extra-text: #c4d2ff; --extra-dot: #b0c1fe; --extra-fill: #b0c1fe; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-298"] { --extra-bg: #3a334b; --extra-border: #6e608c; --extra-text: #d9ccfa; --extra-dot: #8c7bb3; --extra-fill: #9584bd; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-298"] { --extra-bg: #332c42; --extra-border: #5f537c; --extra-text: #d9ccf9; --extra-dot: #aa9ad1; --extra-fill: #aa9ad1; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-298"] { --extra-bg: #2b243c; --extra-border: #524470; --extra-text: #d9cbfc; --extra-dot: #cbb8f7; --extra-fill: #cbb8f7; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-060"] { --extra-bg: #3d3732; --extra-border: #72675e; --extra-text: #ddd2c9; --extra-dot: #918379; --extra-fill: #998b81; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-060"] { --extra-bg: #352f2b; --extra-border: #635951; --extra-text: #ddd2c9; --extra-dot: #afa297; --extra-fill: #afa297; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-060"] { --extra-bg: #2e2823; --extra-border: #564b42; --extra-text: #ded2c8; --extra-dot: #d0c1b5; --extra-fill: #d0c1b5; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-076"] { --extra-bg: #433521; --extra-border: #7e643e; --extra-text: #ebd0a9; --extra-dot: #a18050; --extra-fill: #a98857; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-076"] { --extra-bg: #3b2e1b; --extra-border: #6e5632; --extra-text: #ead0ab; --extra-dot: #bf9f71; --extra-fill: #bf9f71; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-076"] { --extra-bg: #342611; --extra-border: #62481f; --extra-text: #eccfa7; --extra-dot: #e2be89; --extra-fill: #e2be89; --extra-on-fill: #2b2621; }
+}
+/* @end:extra-colors */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-base);
+  color: var(--color-text);
+  font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+a { color: var(--color-accent-strong); }
+:root { --scrollbar-thumb: color-mix(in srgb, var(--color-muted) 45%, transparent); }
+* { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; }
+.icon { flex: none; }
+
+/* 見本のページの上の、テーマを切り替える帯（アプリの部品ではない） */
+.theme-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
+  padding: 8px 16px; border-bottom: 1px dashed var(--color-border);
+  background: var(--color-base); font-size: 13px;
+}
+.theme-bar__label { color: var(--color-muted); margin-right: 4px; display: inline-flex; align-items: center; gap: 6px; }
+.theme-bar__back { margin-left: auto; font-size: 13px; }
+.theme-bar button {
+  font: inherit; font-size: 12px; min-height: 30px; padding: 2px 10px;
+  border: 1px solid var(--color-border); border-radius: 999px;
+  background: var(--color-base); color: var(--color-text); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.theme-bar button[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-surface); font-weight: 600; }
+.theme-bar__swatch { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--color-muted); }
+
+.doc { max-width: 76rem; margin: 0 auto; padding: 28px 32px 80px; }
+@media (max-width: 899px) { .doc { padding: 20px 16px 64px; } }
+.doc > h1 { font-size: 22px; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+.lead { margin: 0 0 24px; color: var(--color-muted); font-size: 14px; }
+.doc h2.kit-title { font-size: 18px; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--color-border); }
+.doc h3.kit-sub { font-size: 14px; margin: 16px 0 8px; color: var(--color-muted); font-weight: 600; }
+.note { margin: 8px 0 0; font-size: 12px; color: var(--color-muted); }
+
+/* ===== 部品（各アプリの CSS Modules と同じ値） ===== */
+.button {
+  font: inherit; font-size: 14px; line-height: 1.4;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 8px 16px; border-radius: 8px; border: 1px solid transparent;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.button:disabled { opacity: 0.55; cursor: not-allowed; }
+.primary { background: var(--color-accent-strong); color: var(--color-on-accent-strong); }
+.secondary { background: var(--color-base); color: var(--color-text); border-color: var(--color-accent); }
+.ghost { background: transparent; color: var(--color-accent-strong); }
+.ghost:hover:not(:disabled) { background: var(--color-surface); }
+.danger { background: var(--color-danger); color: var(--color-on-danger); }
+.small { min-height: 32px; padding: 4px 12px; font-size: 13px; }
+.block { width: 100%; }
+.spinner {
+  display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: spin 0.8s linear infinite; flex: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+
+.field { display: grid; gap: 4px; }
+.field__row { display: flex; align-items: stretch; gap: 8px; }
+.field__row > :last-child { flex-shrink: 0; }
+.field__label { font-size: 13px; }
+.input {
+  font: inherit; width: 100%; padding: 8px 10px; min-height: 40px;
+  border: 1px solid var(--color-border); border-radius: 8px;
+  background: var(--color-base); color: var(--color-text);
+}
+.input::placeholder { color: var(--color-muted); }
+.input:focus, .input.is-focused { outline: 2px solid var(--color-accent); outline-offset: 0; border-color: var(--color-accent); }
+.input.is-invalid { border-color: var(--color-danger); }
+.field__description { font-size: 12px; color: var(--color-muted); overflow-wrap: anywhere; }
+.field__error { font-size: 12px; color: var(--color-danger); }
+textarea.input { min-height: 96px; resize: vertical; line-height: 1.7; }
+
+.dialog-stage {
+  position: relative; display: grid; place-items: center; padding: 32px 16px;
+  border-radius: 12px; background: rgb(30 25 20 / 0.45);
+}
+.modal {
+  display: flex; flex-direction: column; width: min(440px, 100%);
+  border: 1px solid var(--color-border); border-radius: 14px;
+  background: var(--color-base); color: var(--color-text);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.25);
+}
+.modal--wide { width: min(880px, 100%); }
+.modal__body { padding: 18px 20px 16px; }
+.modal__heading { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 17px; }
+.modal__form { display: grid; gap: 12px; }
+.modal__text { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.modal__actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.modal__danger-action { margin-right: auto; color: var(--color-danger); }
+
+.section {
+  display: grid; gap: 8px; min-width: 0; padding: 14px 16px;
+  border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface);
+}
+.section__header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.section__heading { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; }
+.count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 22px; padding: 0 6px;
+  border: 1px solid var(--color-accent); border-radius: 999px;
+  color: var(--color-accent-strong); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.section__updated { margin-left: auto; font-size: 12px; color: var(--color-muted); white-space: nowrap; }
+.section__note { margin: 0; font-size: 14px; color: var(--color-muted); }
+.section__body { display: grid; gap: 8px; min-width: 0; }
+
+.band {
+  display: flex; align-items: center; gap: 8px; margin: 0; padding: 6px 10px;
+  border: 1px solid var(--color-danger-border); border-left-width: 4px; border-radius: 8px;
+  background: var(--color-danger-bg); color: var(--color-danger); font-size: 13px;
+}
+.band--warning { border-color: var(--color-warning-border); background: var(--color-warning-bg); color: var(--color-warning); }
+.band--info { border-color: var(--color-info-border); background: var(--color-info-bg); color: var(--color-text); padding: 10px 14px; border-radius: 10px; font-size: 14px; align-items: flex-start; }
+.band--info .icon { color: var(--color-info); margin-top: 3px; }
+.band--success { border-color: var(--color-success-border); background: var(--color-success-bg); color: var(--color-success); }
+
+.rows { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 6px 10px;
+  border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-base); font-size: 14px;
+  position: relative;
+}
+.row--draft { border-style: dashed; color: var(--color-muted); }
+.row--banded { padding-left: 16px; overflow: hidden; }
+.row__band { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--extra-dot, var(--color-border)); }
+.row__key { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row__main { display: grid; gap: 1px; flex: 1 1 12rem; min-width: 0; }
+.row__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 12px; color: var(--color-muted); }
+.row__cell { flex: none; font-size: 13px; color: var(--color-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row__hours { flex: none; min-width: 3.4rem; text-align: right; font-variant-numeric: tabular-nums; }
+.row__actions { display: flex; flex: none; align-items: center; gap: 2px; margin-left: auto; }
+.due-today { color: var(--color-warning); font-weight: 600; }
+.overdue { color: var(--color-danger); font-weight: 600; }
+.menu-button {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px;
+  background: transparent; color: var(--color-muted); cursor: pointer;
+}
+.menu-button:hover { background: var(--color-surface); color: var(--color-text); }
+
+.tag { padding: 0 6px; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); font-size: 11px; white-space: nowrap; }
+.badge {
+  display: inline-flex; align-items: center; gap: 3px; font-size: 12px; padding: 0 9px;
+  border-radius: 999px; border: 1px solid; line-height: 1.8; white-space: nowrap;
+}
+.badge--success { color: var(--color-success); background: var(--color-success-bg); border-color: var(--color-success-border); }
+.badge--warning { color: var(--color-warning); background: var(--color-warning-bg); border-color: var(--color-warning-border); }
+.badge--danger { color: var(--color-danger); background: var(--color-danger-bg); border-color: var(--color-danger-border); }
+.badge--info { color: var(--color-info); background: var(--color-info-bg); border-color: var(--color-info-border); }
+.badge--muted { color: var(--color-muted); background: var(--color-surface); border-color: var(--color-border); }
+.chips { display: flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; }
+.chip {
+  flex-shrink: 0; max-width: 10em; padding: 0 8px; border: 1px solid var(--color-border);
+  border-radius: 999px; font-size: 12px; line-height: 1.7; color: var(--color-text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.chips__rest { flex-shrink: 0; font-size: 12px; color: var(--color-muted); }
+.extra-badge {
+  display: inline-block; max-width: 14rem; padding: 0 7px;
+  border: 1px solid var(--extra-border, var(--color-border)); border-radius: 6px;
+  background: var(--extra-bg, transparent); color: var(--extra-text, var(--color-muted));
+  font-size: 12px; line-height: 18px; vertical-align: middle;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: none;
+}
+.mark { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mark--danger { color: var(--color-danger); }
+.mark--warning { color: var(--color-warning); }
+.mark--success { color: var(--color-success); }
+.mark--muted { color: var(--color-muted); }
+/* 期日の印（docs/components.md）。どの行も 2 段にして、列の幅と行の高さをそろえる */
+.due {
+  display: inline-grid; justify-items: start; min-width: 6.6em;
+  font-size: 13px; line-height: 1.35; color: var(--color-muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.due__date { display: inline-flex; align-items: center; gap: 4px; }
+.due__note { font-size: 12px; }
+.due--overdue { color: var(--color-danger); font-weight: 600; }
+.due--today { color: var(--color-warning); font-weight: 600; }
+.extra-badge .icon { vertical-align: -2px; margin-right: 4px; }
+.extra-dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; vertical-align: 1px; background: var(--extra-dot); }
+
+.empty { display: grid; justify-items: center; gap: 6px; padding: 24px 16px; color: var(--color-muted); font-size: 14px; text-align: center; }
+.empty .icon { color: var(--color-accent); }
+
+.popover {
+  min-width: 220px; padding: 4px; background: var(--color-base);
+  border: 1px solid var(--color-border); border-radius: 10px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+}
+.menu-item { font-size: 14px; padding: 8px 10px; border-radius: 6px; display: flex; align-items: center; gap: 10px; color: var(--color-text); }
+.menu-item.is-focused { background: var(--color-surface); }
+.menu-item__check { margin-left: auto; color: var(--color-accent-strong); }
+
+/* ヘッダー */
+.app-header {
+  display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px;
+  background: var(--color-surface); border-bottom: 1px solid var(--color-border);
+}
+.logo { display: inline-flex; align-items: center; gap: 0.3em; line-height: 1; color: var(--color-text); white-space: nowrap; font-size: 18px; text-decoration: none; min-height: 40px; }
+.logo-mark { width: 1.3em; height: 1.3em; flex: none; }
+.logo-type { font-family: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: 0.02em; font-variation-settings: "SOFT" 50; }
+.nav { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.nav-link, .icon-button {
+  font: inherit; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 40px; min-height: 40px; padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+}
+.nav-link { color: var(--color-muted); text-decoration: none; }
+.nav-link:hover { background: var(--color-base); color: var(--color-text); }
+.nav-link--active { color: var(--color-text); font-weight: 600; }
+.icon-button { border: 1px solid transparent; background: transparent; color: var(--color-text); cursor: pointer; }
+.icon-button:hover { background: var(--color-base); }
+.header-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* 見本では、画面の幅の代わりに枠の幅で崩す（コンテナクエリ）。アプリでは同じ値を @media で書く */
+.app { container-type: inline-size; container-name: app; }
+@container app (max-width: 599px) {
+  .button-text { display: none; }
+  .app-header { gap: 4px; padding: 0 8px; }
+  .header-actions, .nav { gap: 0; }
+  .icon-button, .nav-link { min-width: 36px; padding: 6px 8px; }
+    .row__main { flex-basis: calc(100% - 6rem); }
+  .row__actions { flex-basis: 100%; justify-content: flex-end; }
+}
+
+.frame { border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; background: var(--color-base); }
+.frame--wide { min-width: 0; }
+.frame--phone { width: 360px; max-width: 100%; }
+.app-main { max-width: 76rem; margin: 0 auto; padding: 28px 32px 40px; }
+.page { display: grid; gap: 24px; }
+.page > * { min-width: 0; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.column { display: grid; gap: 16px; min-width: 0; }
+.total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-variant-numeric: tabular-nums; }
+.total__value { font-size: 22px; font-weight: 600; }
+.under { color: var(--color-muted); font-size: 13px; }
+.bar { height: 8px; border-radius: 999px; background: var(--color-border); overflow: hidden; }
+.bar__fill { height: 100%; border-radius: 999px; background: var(--color-accent-strong); }
+@container app (max-width: 899px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .app-main { padding: 20px 16px 32px; }
+}
+
+/* ===== parts.html に足す CSS（style 要素の最後に置く） ===== */
+[hidden] { display: none !important; }
+.demo { display: grid; gap: 12px; min-width: 0; }
+.demo-box { display: grid; gap: 12px; min-width: 0; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); }
+.demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-width: 0; }
+.demo-label { margin: 0; font-size: 12px; color: var(--color-muted); }
+.input--short { min-height: 36px; padding: 6px 8px; }
+.alert-text { margin: 0; font-size: 12px; color: var(--color-danger); }
+.status-text { margin: 0; font-size: 12px; color: var(--color-muted); }
+.status-text--success { color: var(--color-success); }
+.danger-text { color: var(--color-danger); }
+
+/* 範囲から数を選ぶスライダー */
+.slider { display: grid; gap: 6px; min-width: 0; max-width: 24rem; }
+.slider__header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; }
+.slider__output { color: var(--color-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.slider__track { position: relative; height: 24px; cursor: pointer; touch-action: none; }
+.slider__rail, .slider__fill { position: absolute; top: 50%; left: 0; height: 4px; border-radius: 999px; transform: translateY(-50%); }
+.slider__rail { right: 0; background: var(--color-border); }
+.slider__fill { background: var(--color-accent-strong); }
+.slider__thumb {
+  position: absolute; top: 3px; width: 18px; height: 18px; margin-left: -9px;
+  border: 2px solid var(--color-accent-strong); border-radius: 999px; background: var(--color-base);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+.slider__thumb.is-dragging { background: var(--color-accent-strong); }
+.slider.is-disabled { opacity: 0.55; }
+.slider.is-disabled .slider__track { cursor: not-allowed; }
+
+/* Markdown を書く欄 */
+.md-editor { display: grid; gap: 6px; min-width: 0; }
+.md-editor__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.md-editor__hint { margin-left: auto; font-size: 12px; color: var(--color-muted); }
+.md-editor__text { font-size: 14px; tab-size: 2; }
+.md-editor__text[aria-invalid="true"] { border-color: var(--color-danger); }
+.md-editor__preview { min-height: 96px; padding: 8px 10px; border: 1px dashed var(--color-border); border-radius: 8px; background: var(--color-base); font-size: 14px; overflow-wrap: anywhere; }
+.md-editor__preview > :first-child { margin-top: 0; }
+.md-editor__preview > :last-child { margin-bottom: 0; }
+.md-editor__preview h3 { font-size: 15px; margin: 0.5em 0; }
+.md-editor__preview p, .md-editor__preview ul { margin: 0.5em 0; }
+.md-editor__limit { margin: 0; font-size: 12px; color: var(--color-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.md-editor__limit--over { color: var(--color-danger); font-weight: 600; }
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-base); }
+.segmented__button {
+  font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--color-muted); cursor: pointer; white-space: nowrap;
+}
+.segmented__button:hover { color: var(--color-text); }
+.segmented__button[aria-pressed="true"] { background: var(--color-surface); color: var(--color-accent-strong); font-weight: 600; box-shadow: inset 0 0 0 1px var(--color-accent-strong); }
+
+/* 入力できる表と「自動に戻す」 */
+.edit-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.edit-table th, .edit-table td { padding: 6px 8px; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: middle; }
+.edit-table th { background: var(--color-surface); font-weight: 600; white-space: nowrap; }
+.edit-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.edit-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 12rem; }
+.edit-cell .input { flex: 1 1 10rem; min-width: 0; min-height: 36px; padding: 6px 8px; font-size: 14px; }
+.edit-cell .input--hours { flex: 0 0 6rem; text-align: right; font-variant-numeric: tabular-nums; }
+.edit-cell.is-auto .input { color: var(--color-muted); }
+@media (max-width: 699px) {
+  .edit-table thead { display: none; }
+  .edit-table, .edit-table tbody, .edit-table tr, .edit-table td { display: block; }
+  .edit-table tr { margin-bottom: 8px; padding: 6px 10px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-base); }
+  .edit-table td { display: flex; align-items: center; gap: 8px; padding: 4px 0; border: 0; }
+  .edit-table td::before { content: attr(data-label); flex: 0 0 6.5rem; font-size: 12px; color: var(--color-muted); }
+  .edit-table .num { text-align: left; }
+  .edit-cell { min-width: 0; flex: 1 1 auto; }
+}
+
+/* 自動で入った値の印 */
+.auto-mark {
+  display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px;
+  border: 1px solid var(--color-info-border); border-radius: 999px; background: var(--color-info-bg); color: var(--color-info);
+  font-size: 11px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+
+/* その場で直すポップオーバー */
+.edit-trigger {
+  display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
+  border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--color-muted); cursor: pointer;
+}
+.edit-trigger:hover, .edit-trigger[aria-expanded="true"] { border-color: var(--color-border); color: var(--color-text); }
+.anchor { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+.quick-edit {
+  position: absolute; top: calc(100% + 4px); right: 0; z-index: 10; display: grid; gap: 8px;
+  width: min(320px, calc(100vw - 16px)); padding: 12px 14px; font-size: 13px;
+  background: var(--color-base); border: 1px solid var(--color-border); border-radius: 10px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+}
+.quick-edit[hidden] { display: none; }
+.quick-edit__heading { margin: 0; font-size: 14px; }
+.quick-edit__note { margin: 0; color: var(--color-muted); }
+.quick-edit__form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.quick-edit__form .input { width: 6rem; min-height: 32px; padding: 4px 8px; text-align: right; font-variant-numeric: tabular-nums; }
+.band--tight { padding: 4px 8px; font-size: 12px; }
+
+/* 文の中の数の入力欄 */
+.inline-field { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 14px; }
+.inline-field .input { width: 5em; min-height: 36px; padding: 6px 8px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* 行を足し引きできる入力の並び */
+.repeat-rows { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.repeat-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.repeat-row .input { min-height: 36px; padding: 6px 8px; }
+.repeat-row .input--date { flex: 0 0 9.5em; font-variant-numeric: tabular-nums; }
+.repeat-row .input--name { flex: 1 1 10rem; min-width: 0; }
+.repeat-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+
+/* 一度だけ見せる値 */
+.secret { display: grid; gap: 10px; }
+.secret__row { display: flex; align-items: stretch; gap: 8px; }
+.secret__value { flex: 1 1 auto; min-width: 0; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
+.key-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.key-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-base); font-size: 14px; }
+.key-row__name { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.key-row__prefix { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: var(--color-muted); }
+.key-row__meta { font-size: 12px; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.key-row__actions { margin-left: auto; }
+
+/* 作成の完了と次の操作の欄 */
+.done-panel {
+  display: grid; gap: 12px; padding: 12px 16px; border: 1px solid var(--color-success-border); border-left-width: 4px;
+  border-radius: 8px; background: var(--color-success-bg);
+}
+.done-panel__title { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 16px; font-weight: 600; color: var(--color-success); }
+.done-panel__item { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.done-panel__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* その場で確認する */
+.inline-confirm {
+  display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--color-warning-border); border-left-width: 4px;
+  border-radius: 8px; background: var(--color-warning-bg); font-size: 14px;
+}
+.inline-confirm[hidden] { display: none; }
+.inline-confirm__text { margin: 0; color: var(--color-text); }
+.inline-confirm__text:focus { outline: none; }
+.inline-confirm__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+/* スピードダイヤルのタイル */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tile { position: relative; min-width: 0; }
+.tile__link {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px 8px;
+  border: 1px solid transparent; border-radius: 10px; color: var(--color-text); text-decoration: none;
+}
+.tile__link:hover, .tile__link:focus-visible { border-color: var(--color-border); background: var(--color-surface); }
+.tile__link:focus-visible { outline-offset: 1px; }
+.tile__icon {
+  display: grid; place-items: center; width: 52px; height: 52px; overflow: hidden;
+  border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-base); color: var(--color-accent-strong);
+}
+.tile__icon img { width: 32px; height: 32px; }
+.tile__initial {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 6px;
+  background: var(--color-accent-strong); color: var(--color-on-accent-strong); font-size: 16px; font-weight: 700;
+}
+.tile__title {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  max-width: 100%; font-size: 12px; line-height: 1.35; text-align: center; overflow-wrap: anywhere;
+}
+.tile__menu {
+  position: absolute; top: 2px; right: 2px; display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--color-muted); cursor: pointer; opacity: 0;
+}
+.tile:hover .tile__menu, .tile:focus-within .tile__menu, .tile__menu[aria-expanded="true"] { opacity: 1; }
+.tile__menu:hover { background: var(--color-surface); color: var(--color-text); }
+@media (hover: none) { .tile__menu { opacity: 1; } }
+
+/* 期間の進み具合を点で見せる表 */
+.dot-card { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.dot-card__text { display: grid; gap: 0; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.dot-card__date { font-size: 22px; font-weight: 600; }
+.dot-card__sub { font-size: 13px; color: var(--color-muted); }
+.dot-grid { display: grid; grid-template-columns: repeat(7, 14px); gap: 8px; }
+.dot-grid__head { font-size: 11px; line-height: 14px; text-align: center; color: var(--color-muted); }
+.dot { position: relative; width: 14px; height: 14px; border-radius: 50%; }
+.dot--past { background: color-mix(in srgb, var(--color-muted) 35%, transparent); }
+.dot--today { background: var(--color-accent-strong); }
+.dot--future { box-shadow: inset 0 0 0 2px var(--color-text); }
+.dot--holiday { background: none; box-shadow: none; }
+.dot--holiday::before, .dot--holiday::after {
+  content: ""; position: absolute; top: 50%; left: -1px; width: 16px; height: 2.5px; border-radius: 1px; background: var(--color-text);
+}
+.dot--holiday::before { transform: translateY(-50%) rotate(45deg); }
+.dot--holiday::after { transform: translateY(-50%) rotate(-45deg); }
+.dot--holiday.dot--past::before, .dot--holiday.dot--past::after { background: color-mix(in srgb, var(--color-muted) 55%, transparent); }
+.dot-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--color-muted); }
+.dot-legend li { display: inline-flex; align-items: center; gap: 6px; }
+
+/* 未読・新着の印 */
+.round-button {
+  position: relative; display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 0;
+  border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); color: var(--color-accent-strong); cursor: pointer;
+}
+.round-button:focus-visible { outline-offset: 3px; }
+.unread-dot { position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border: 2px solid var(--color-surface); border-radius: 50%; background: var(--color-accent-strong); }
+.new-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; border: 1px solid var(--color-accent); border-radius: 999px;
+  color: var(--color-accent-strong); font-size: 11px; font-weight: 600; line-height: 1.6; white-space: nowrap;
+}
+.new-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent-strong); flex: none; }
+
+/* なぞると出る操作と、選んだ文字に添える操作 */
+.hover-doc { position: relative; display: grid; gap: 6px; padding: 12px 16px 12px 40px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-base); font-size: 14px; }
+.hover-block { position: relative; }
+.hover-block p, .hover-block h3 { margin: 0; }
+.hover-block h3 { font-size: 16px; }
+.hover-tool {
+  position: absolute; top: 0; left: -32px; display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; padding: 0; border: 1px solid transparent; border-radius: 6px;
+  background: var(--color-surface); color: var(--color-muted); cursor: pointer; opacity: 0; transition: opacity 0.12s;
+}
+.hover-block:hover .hover-tool, .hover-block:focus-within .hover-tool { opacity: 1; }
+.hover-tool:hover, .hover-tool:focus-visible { opacity: 1; border-color: var(--color-border); color: var(--color-text); }
+@media (hover: none) { .hover-tool { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .hover-tool { transition: none; } }
+.selection-action {
+  position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
+  border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); color: var(--color-text);
+  font: inherit; font-size: 13px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.15); cursor: pointer; white-space: nowrap;
+}
+.selection-action:hover { background: var(--color-base); }
+.selection-action[hidden] { display: none; }
+
+/* 経過時間の欄と丸い開始・停止のボタン */
+.run-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); }
+.run-bar.is-running { border-color: var(--color-accent); }
+.run-bar__name { flex: 1 1 10rem; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.elapsed { min-width: 5.2rem; font-size: 18px; text-align: right; font-variant-numeric: tabular-nums; }
+.elapsed-button {
+  font: inherit; display: inline-flex; flex-direction: column; align-items: flex-end; gap: 1px; min-width: 5.2rem; padding: 2px 6px;
+  border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--color-text); line-height: 1.1; cursor: pointer;
+}
+.elapsed-button:hover, .elapsed-button:focus-visible { border-color: var(--color-border); background: var(--color-base); }
+.elapsed-button__time { font-size: 18px; font-variant-numeric: tabular-nums; }
+.elapsed-button__since { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.elapsed-button:hover .elapsed-button__since { color: var(--color-text); }
+.round-action {
+  display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0;
+  border: 1px solid var(--color-accent); border-radius: 999px; background: var(--color-base); color: var(--color-accent-strong); cursor: pointer;
+}
+.round-action.is-running { border-color: var(--color-accent-strong); background: var(--color-accent-strong); color: var(--color-on-accent-strong); }
+.round-action .icon { fill: currentColor; }
+.round-action:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ヘッダーの動いている処理の札 */
+.running-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 2px 10px;
+  border: 1px solid var(--color-accent); border-radius: 999px; color: var(--color-text); font-size: 13px;
+  font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration: none;
+}
+.running-chip:hover { background: var(--color-base); }
+.running-chip__dot { width: 8px; height: 8px; border-radius: 999px; background: var(--color-accent-strong); flex: none; }
+.status-chip {
+  font: inherit; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 2px 10px;
+  border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--color-muted); font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+.status-chip:hover { background: var(--color-base); color: var(--color-text); }
+@container app (max-width: 599px) {
+  .running-chip { padding: 2px 8px; font-size: 12px; }
+  .status-chip .button-text { display: none; }
+}
+
+/* 縦のタブ */
+.vtabs-frame { container-type: inline-size; container-name: vtabs; }
+.vtabs { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 24px; align-items: start; }
+.vtabs__list { position: sticky; top: 16px; display: grid; gap: 2px; padding: 4px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); }
+.vtabs__tab {
+  font: inherit; position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--color-muted); font-size: 14px; line-height: 1.5; text-align: left; cursor: pointer; white-space: nowrap;
+}
+.vtabs__tab:hover { background: var(--color-base); color: var(--color-text); }
+.vtabs__tab[aria-selected="true"] { background: color-mix(in srgb, var(--color-accent) 16%, transparent); color: var(--color-text); font-weight: 600; }
+.vtabs__tab[aria-selected="true"]::before { content: ""; position: absolute; left: 3px; top: 9px; bottom: 9px; width: 3px; border-radius: 999px; background: var(--color-accent-strong); }
+.vtabs__tab[aria-selected="true"] .icon { color: var(--color-accent-strong); }
+.vtabs__tab:focus-visible { outline-offset: -2px; }
+.vtabs__panel { min-width: 0; font-size: 14px; }
+.vtabs__panel h3 { margin: 0 0 6px; font-size: 16px; }
+.vtabs__panel p { margin: 0; color: var(--color-muted); }
+@container vtabs (max-width: 899px) {
+  .vtabs { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .vtabs__list {
+    position: static; display: flex; gap: 4px; padding: 0; overflow-x: auto; scrollbar-width: none;
+    border: 0; border-bottom: 1px solid var(--color-border); border-radius: 0; background: transparent;
+  }
+  .vtabs__list::-webkit-scrollbar { display: none; }
+  .vtabs__tab { flex: none; padding: 8px 14px; border-radius: 6px 6px 0 0; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .vtabs__tab[aria-selected="true"] { background: transparent; color: var(--color-accent-strong); border-bottom-color: var(--color-accent-strong); }
+  .vtabs__tab[aria-selected="true"]::before { content: none; }
+  .vtabs__panel { padding-top: 16px; }
+}
+
+/* 一覧の上の簡易な絞り込み */
+.quick-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 14px; }
+.quick-filter select.input { width: auto; min-height: 36px; padding: 4px 8px; }
+.quick-filter__search { position: relative; flex: 1 1 14rem; max-width: 24rem; min-width: 0; }
+.quick-filter__search .icon { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: var(--color-muted); pointer-events: none; }
+.quick-filter__search .input { min-height: 36px; padding: 4px 8px 4px 30px; }
+.quick-filter__count { font-size: 12px; color: var(--color-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.quick-filter__count:empty { display: none; }
+
+/* 状態のバッジ（5 つの色合い・アイコン付き） */
+.badges { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; }
+.badge .icon { margin-left: -2px; }
+.badge--icon { gap: 4px; padding: 0 8px; }
+
+/* 札の形のラベル */
+.label-tag {
+  display: inline-flex; align-items: center; padding: 0 8px 0 6px; border: 1px solid var(--color-border); border-left: 4px solid var(--color-muted);
+  border-radius: 4px; background: var(--color-base); color: var(--color-text); font-size: 13px; line-height: 1.5; white-space: nowrap;
+}
+.label-tag--small { padding: 0 6px 0 4px; border-left-width: 3px; font-size: 12px; }
+.label-tag--danger { border-color: var(--color-danger-border); border-left-color: var(--color-danger); background: var(--color-danger-bg); color: var(--color-danger); }
+.label-tag--warning { border-color: var(--color-warning-border); border-left-color: var(--color-warning); background: var(--color-warning-bg); color: var(--color-warning); }
+.label-tag--info { border-color: var(--color-info-border); border-left-color: var(--color-info); background: var(--color-info-bg); color: var(--color-info); }
+.label-tag--success { border-color: var(--color-success-border); border-left-color: var(--color-success); background: var(--color-success-bg); color: var(--color-success); }
+.label-tag--faint { border-left-color: var(--color-border); color: var(--color-muted); }
+
+/* ダイアログの 3 つの幅 */
+.modal--medium { width: min(560px, 100%); }
+.dialog-widths { display: grid; gap: 8px; }
+.date-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 599px) { .date-pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* すぐ出るツールチップ（title が出ない場面だけ） */
+.tip-panel { display: inline-flex; gap: 2px; padding: 4px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); }
+.tip-button {
+  position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: var(--color-muted); cursor: pointer;
+}
+.tip-button:hover { background: var(--color-base); color: var(--color-text); }
+.tip-button[data-tip]:hover::after, .tip-button[data-tip]:focus-visible::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + 4px); right: 0; z-index: 5;
+  padding: 2px 6px; border-radius: 6px; background: var(--color-text); color: var(--color-base);
+  font-size: 11px; font-weight: 400; line-height: 1.4; white-space: nowrap; pointer-events: none;
+}
+
+/* 設定の横にその場で変わる見本 */
+.live-setting { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; }
+.live-setting__controls { display: grid; gap: 14px; flex: 1 1 16rem; min-width: 0; }
+.live-setting__preview { display: grid; gap: 6px; flex: 1 1 14rem; min-width: 0; }
+.live-sample {
+  padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--color-accent) 60%, var(--color-border)); border-radius: 10px;
+  background: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)); line-height: 1.55; overflow-wrap: anywhere;
+}
+.tip-panel { justify-self: start; }
+.date-pair .input { min-width: 0; }
+</style>
+
+<script>
+  (() => {
+    const KEY = "souan.samples.theme";
+    const themes = ["system", "hakushi", "hanshi", "torinoko", "kinari", "washi", "koshi", "sumi", "irogami", "yofukashi", "urushi", "ai", "fukamidori", "keshizumi", "budou"];
+    const read = () => {
+      const fromUrl = new URLSearchParams(location.search).get("theme");
+      if (themes.includes(fromUrl)) return fromUrl;
+      try {
+        const saved = localStorage.getItem(KEY);
+        return themes.includes(saved) ? saved : "system";
+      } catch {
+        return "system";
+      }
+    };
+    const apply = (choice) => {
+      if (choice === "system") delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = choice;
+      document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.themeChoice === choice));
+      });
+      document.dispatchEvent(new CustomEvent("souan:theme"));
+    };
+    // 描く前に当てて、ちらつかないようにする
+    apply(read());
+    document.addEventListener("DOMContentLoaded", () => {
+      apply(read());
+      document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const choice = button.dataset.themeChoice;
+          try { localStorage.setItem(KEY, choice); } catch { /* 保存できなくても今の画面には反映する */ }
+          apply(choice);
+        });
+      });
+    });
+  })();
+</script>
+
+</head>
+<body>
+<!-- @license:lucide 下の SVG のアイコンは Lucide（https://lucide.dev/）。ISC の条件により許諾文を添える（2026-10-23 時点の控え）。最新の条件は https://lucide.dev/license を見ること -->
+<script type="text/plain" data-license="lucide">
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</script>
+<!-- @end:license -->
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true"><symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol><symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol><symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-minimize-2" viewBox="0 0 24 24"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></symbol><symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol></svg>
+<nav class="theme-bar" aria-label="テーマ"><span class="theme-bar__label"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg>テーマ</span><button type="button" data-theme-choice="system" aria-pressed="false">OS に合わせる</button><button type="button" data-theme-choice="hakushi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #fffcf7;"></span>白紙</button><button type="button" data-theme-choice="hanshi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #faf6ef;"></span>半紙</button><button type="button" data-theme-choice="torinoko" aria-pressed="false"><span class="theme-bar__swatch" style="background: #f6f1e7;"></span>鳥の子</button><button type="button" data-theme-choice="kinari" aria-pressed="false"><span class="theme-bar__swatch" style="background: #f1ebdf;"></span>生成り</button><button type="button" data-theme-choice="washi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #ece4d6;"></span>和紙</button><button type="button" data-theme-choice="koshi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #e6ddcd;"></span>古紙</button><button type="button" data-theme-choice="sumi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #fffcf7;"></span>墨</button><button type="button" data-theme-choice="irogami" aria-pressed="false"><span class="theme-bar__swatch" style="background: #fffdf8;"></span>色紙</button><button type="button" data-theme-choice="yofukashi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #2b2621;"></span>夜更かし</button><button type="button" data-theme-choice="urushi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #17130f;"></span>漆</button><button type="button" data-theme-choice="ai" aria-pressed="false"><span class="theme-bar__swatch" style="background: #111722;"></span>藍</button><button type="button" data-theme-choice="fukamidori" aria-pressed="false"><span class="theme-bar__swatch" style="background: #101914;"></span>深緑</button><button type="button" data-theme-choice="keshizumi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #171717;"></span>消し炭</button><button type="button" data-theme-choice="budou" aria-pressed="false"><span class="theme-bar__swatch" style="background: #1b1219;"></span>葡萄</button></nav>
+
+<main class="doc">
+  <h1><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-shapes"/></svg>部品の見本（続き）</h1>
+  <p class="lead">入力の部品・印・小さな操作の見本です。<a href="ui-kit.html">部品の見本</a>の続きで、決まりは <code>docs/components.md</code>（ダイアログの幅は <code>docs/layout.md</code>）。</p>
+
+  <h2 class="kit-title">範囲から数を選ぶスライダー</h2>
+  <div class="demo-box">
+    <div class="slider" id="js-slider-volume" data-min="0" data-max="100" data-step="5" data-value="40" data-unit="%">
+      <div class="slider__header"><span id="js-slider-volume-label">知らせの音の大きさ</span><output class="slider__output" for="js-slider-volume-thumb">40%</output></div>
+      <div class="slider__track"><span class="slider__rail"></span><span class="slider__fill"></span><span class="slider__thumb" id="js-slider-volume-thumb" role="slider" tabindex="0" aria-labelledby="js-slider-volume-label"></span></div>
+    </div>
+    <div class="slider is-disabled" data-min="1" data-max="10" data-step="1" data-value="3" data-unit=" 件" data-disabled="true">
+      <div class="slider__header"><span id="js-slider-off-label">一度に読む件数（押せない）</span><output class="slider__output">3 件</output></div>
+      <div class="slider__track"><span class="slider__rail"></span><span class="slider__fill"></span><span class="slider__thumb" role="slider" tabindex="-1" aria-disabled="true" aria-labelledby="js-slider-off-label"></span></div>
+    </div>
+  </div>
+  <p class="note">溝 4px（border）と中身（accent-strong）、つまみ 18px の丸（base の地に accent-strong の 2px の枠、ドラッグ中は塗る）、押せる高さは 24px。上にラベル（13px）と今の値（13px の muted、等幅の数字）。←→↑↓ で 1 刻み、PageUp・PageDown で 10 刻み、Home・End で端。role="slider" と aria-valuenow・aria-valuetext（「40%」）。動かしている間は画面だけを変え、離したときに保存する。</p>
+
+  <h2 class="kit-title">Markdown を書く欄</h2>
+  <div class="demo-box">
+    <div class="md-editor" id="js-md-editor" data-limit="200">
+      <div class="md-editor__bar">
+        <div class="segmented" role="group" aria-label="メモの表示">
+          <button type="button" class="segmented__button" aria-pressed="true" data-md-mode="edit"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-pencil"/></svg>編集</button>
+          <button type="button" class="segmented__button" aria-pressed="false" data-md-mode="preview"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>プレビュー</button>
+        </div>
+        <span class="md-editor__hint"><kbd><kbd data-mod-key>Ctrl</kbd> + <kbd>Enter</kbd></kbd> で保存</span>
+      </div>
+      <label class="visually-hidden" for="js-md-text">メモ</label>
+      <textarea class="input md-editor__text" id="js-md-text" aria-describedby="js-md-limit">### 倉庫 B の棚卸し
+- 棚 1〜3 を数える
+- 数の合わない品は `#1234` に書く</textarea>
+      <div class="md-editor__preview" id="js-md-preview" role="region" aria-label="メモのプレビュー" hidden></div>
+      <p class="md-editor__limit" id="js-md-limit" role="status"></p>
+      <p class="status-text" id="js-md-saved" role="status"></p>
+    </div>
+  </div>
+  <p class="note">編集とプレビューは「表示の形の切り替え」で選ぶ（aria-pressed）。プレビューは破線の枠。Tab で 2 文字の字下げ、Shift+Tab で行頭の字下げを戻す。Esc を押した直後の Tab はフォーカスを次へ移す（欄から出られなくならないように）。Cmd（Windows は Ctrl）+ Enter で保存。残りが上限の 1 割を切ったら「残り n 字 / 200 字」を出し、超えたら role="alert" で知らせて欄に aria-invalid を付け、保存を止める。</p>
+
+  <h2 class="kit-title">入力できる表と「自動に戻す」</h2>
+  <div class="demo-box">
+    <table class="edit-table" aria-label="今週の作業の記録">
+      <thead><tr><th scope="col">項目</th><th scope="col">内容</th><th scope="col" class="num">残り（時間）</th></tr></thead>
+      <tbody>
+        <tr><td data-label="項目">案件エー</td><td data-label="内容"><div class="edit-cell is-auto" data-auto="画面の文言を直した"><input class="input" type="text" value="画面の文言を直した" aria-label="案件エー の内容"><span class="auto-mark" title="自動で入れた値です。直すと、入れた値に替わります"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg>自動</span></div></td><td data-label="残り（時間）" class="num"><div class="edit-cell is-auto" data-auto="2.5"><input class="input input--hours" type="number" step="0.25" min="0" value="2.5" aria-label="案件エー の残り（時間）"><span class="auto-mark" title="自動で入れた値です。直すと、入れた値に替わります"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg>自動</span></div></td></tr>
+        <tr><td data-label="項目">倉庫 B の棚卸し</td><td data-label="内容"><div class="edit-cell" data-auto="棚 1〜3 を数えた"><input class="input" type="text" value="棚 1〜3 と入口の箱を数えた" aria-label="倉庫 B の棚卸し の内容"><button type="button" class="button ghost small" aria-label="倉庫 B の棚卸し の内容を自動に戻す" title="自動の値: 棚 1〜3 を数えた"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"/></svg>自動に戻す</button></div></td><td data-label="残り（時間）" class="num"><div class="edit-cell is-auto" data-auto="1"><input class="input input--hours" type="number" step="0.25" min="0" value="1" aria-label="倉庫 B の棚卸し の残り（時間）"><span class="auto-mark" title="自動で入れた値です。直すと、入れた値に替わります"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg>自動</span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">自動で入れた値は文字を muted にし、右に「自動」の印を添える。直すと印が消え、代わりに「自動に戻す」（ghost・small、RotateCcw）が出る。押すと自動の値に戻り、ボタンは消える（フォーカスは同じ欄へ戻す）。ボタンの title に自動の値、aria-label に「（行）の（列）を自動に戻す」。入力欄の中の Enter ではフォームを送らない。699px 以下では行をカードに崩す。</p>
+
+  <h2 class="kit-title">自動で入った値の印</h2>
+  <div class="demo-box">
+    <div class="demo-row"><span>担当: 案件エー</span><span class="auto-mark" title="自動で入れた値です。直すと、入れた値に替わります"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg>自動</span><span>期日: 2026-12-01</span><span class="auto-mark" title="自動で入れた値です。直すと、入れた値に替わります"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg><span class="visually-hidden">自動</span></span></div>
+  </div>
+  <p class="note">info の 3 つ組の丸い札（11px・太さ 600、アイコン 12px）。人が値を直すと消える。文言は「自動」。狭い所ではアイコンだけにし、「自動」は読み上げ用に残す。title に「直すと、入れた値に替わる」ことを書く。</p>
+
+  <h2 class="kit-title">1 つの値をその場で直すポップオーバー</h2>
+  <div class="demo-box">
+    <div class="demo-row">
+      <span>今月の目安: <b id="js-quick-value" style="font-variant-numeric: tabular-nums;">20</b> 時間</span>
+      <span class="anchor">
+        <button type="button" class="edit-trigger" id="js-quick-open" aria-label="今月の目安を変える" title="今月の目安を変える" aria-haspopup="dialog" aria-expanded="false" aria-controls="js-quick-pop"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-pencil"/></svg></button>
+        <div class="quick-edit" id="js-quick-pop" role="dialog" aria-labelledby="js-quick-heading" hidden>
+          <h3 class="quick-edit__heading" id="js-quick-heading">今月の目安</h3>
+          <p class="quick-edit__note">0〜999 の時間で入れる（0.25 刻み）。空にすると既定の 20 時間に戻る。</p>
+          <p class="band band--tight" id="js-quick-error" role="alert" hidden></p>
+          <div class="quick-edit__form">
+            <input class="input" id="js-quick-input" type="text" inputmode="decimal" aria-label="今月の目安（時間）">
+            <span class="status-text">時間</span>
+            <button type="button" class="button primary small" id="js-quick-save"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-save"/></svg>保存</button>
+          </div>
+        </div>
+      </span>
+    </div>
+  </div>
+  <p class="note">鉛筆の 28px のボタン（なぞると枠 border と文字 text）から、ボタンの下・右端にそろえて開く。幅 min(320px, 100vw − 16px)、余白 12px 14px、見た目はメニューと同じ。見出し 14px・説明・誤り（role="alert"）・入力 6rem と単位と保存。開くたびに値と誤りを今の値に戻し、入力欄にフォーカスする。Enter で保存、Esc か外側のクリックで閉じてボタンへフォーカスを戻す。保存できたら閉じる。</p>
+
+  <h2 class="kit-title">文の中に置く数の入力欄</h2>
+  <div class="demo-box">
+    <div class="inline-field"><span id="js-inline-before">毎月</span><input class="input" id="js-inline-day" type="number" min="1" max="31" value="1" aria-label="毎月の日" aria-describedby="js-inline-error"><span>日に作る</span></div>
+    <p class="alert-text" id="js-inline-error" role="alert"></p>
+  </div>
+  <p class="note">文と入力欄を 1 行に並べ（flex-wrap、間 6px 8px）、入力欄は幅 5em・高さ 36px・右寄せの等幅の数字。aria-label に「毎月の日」のように文の意味を入れる。範囲を外れたら欄に aria-invalid を付け、文の下に「日は 1〜31 で入れてください」を 12px の danger で出す。</p>
+
+  <h2 class="kit-title">行を足し引きできる入力の並び</h2>
+  <div class="demo-box">
+    <ul class="repeat-rows" id="js-repeat" aria-label="休みの日"></ul>
+    <p class="status-text" id="js-repeat-empty">まだありません</p>
+    <div class="repeat-bar"><button type="button" class="button ghost small" id="js-repeat-add"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>行を足す</button><span class="status-text" id="js-repeat-status" role="status"></span></div>
+  </div>
+  <p class="note">1 行は日付（9.5em）・名前（残りの幅）・消すボタン（ghost・small の X、aria-label「n 行目を消す」）。入力欄は高さ 36px、aria-label は「n 行目の日付」。足したら新しい行の最初の欄へ、消したら次の行の同じ欄（無ければ「行を足す」）へフォーカスを移す。上限（見本は 5 行）で「行を足す」を押せなくし、理由を文で添える。0 行のときは「まだありません」。</p>
+
+  <h2 class="kit-title">一度だけ見せる値（API キーなど）</h2>
+  <div class="demo-box">
+    <div class="secret">
+      <p class="band band--warning" role="alert"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>この値は今だけ表示します。閉じると二度と表示できないので、控えてから閉じてください。</p>
+      <div class="field">
+        <label class="field__label" for="js-secret-value">作ったキー</label>
+        <div class="secret__row"><input class="input secret__value" id="js-secret-value" type="text" readonly value="demo_0123456789abcdefghij"><button type="button" class="button secondary" id="js-secret-copy"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>コピー</button></div>
+        <p class="status-text" id="js-secret-status" role="status"></p>
+      </div>
+    </div>
+    <ul class="key-list" aria-label="作ったキー">
+      <li class="key-row"><span class="key-row__name">読み取り用</span><span class="key-row__prefix">demo_0123…</span><span class="key-row__meta">最後に使った日時 2026-11-25 18:02・期限 2027-11-26</span><span class="key-row__actions"><button type="button" class="button ghost small danger-text" aria-label="読み取り用 のキーを使えなくする">使えなくする</button></span></li>
+      <li class="key-row"><span class="key-row__name">取り込み用<span class="badge badge--warning"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>期限切れ</span></span><span class="key-row__prefix">demo_9876…</span><span class="key-row__meta">最後に使った日時 2026-08-01 09:15・期限 2026-11-01</span><span class="key-row__actions"><button type="button" class="button ghost small danger-text" aria-label="取り込み用 のキーを使えなくする">使えなくする</button></span></li>
+    </ul>
+  </div>
+  <p class="note">作った直後の画面（同じダイアログの中身を入れ替える）では、注意の帯（role="alert"）・読むだけの欄（等幅 13px、フォーカスで全部を選ぶ）・コピー。コピーできたら「コピーしました」、できなければ「欄を選んでコピーしてください」を role="status" で出す。一覧では頭の数文字と「…」だけを等幅で出し、全文は二度と出さない。期限切れは warning のバッジ。使えなくするのは確認のダイアログ（role="alertdialog"）で、頭の数文字と「元に戻せません」を添える。</p>
+
+  <h2 class="kit-title">作成の完了と次の操作の欄</h2>
+  <div class="demo-box">
+    <section class="done-panel" aria-labelledby="js-done-title">
+      <p class="done-panel__title" id="js-done-title" role="status" tabindex="-1"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>作りました</p>
+      <p class="done-panel__item"><span class="label-tag label-tag--small label-tag--info"><span class="visually-hidden">種類: </span>作業</span> #1234 倉庫 B の棚卸し</p>
+      <div class="done-panel__actions">
+        <a class="button secondary small" href="https://example.com/" target="_blank" rel="noopener noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-external-link"/></svg>開く</a>
+        <button type="button" class="button secondary small" aria-pressed="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>よく使う項目に追加</button>
+        <button type="button" class="button primary small"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>続けて作る</button>
+      </div>
+    </section>
+  </div>
+  <p class="note">入力の欄の代わりに出す。success の 3 つ組・左の線 4px・角 8px・余白 12px 16px。題（16px・太さ 600、CircleCheck、role="status"）→ 作ったもの（14px）→ 次の操作（secondary・small を並べ、「続けて作る」だけ primary）。出したら題にフォーカスを移す。一度だけ効く操作は押すと押せなくし、文言を「〜しました」に替える。「続けて作る」で入力の欄に戻し、最初の欄にフォーカスする。</p>
+
+  <h2 class="kit-title">ダイアログを重ねずにその場で確認する</h2>
+  <div class="demo-box">
+    <div class="demo-row" id="js-confirm-start"><span>#1234 倉庫 B の棚卸し</span><button type="button" class="button secondary small" id="js-confirm-open"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>済みにする</button></div>
+    <div class="inline-confirm" id="js-confirm-box" hidden>
+      <p class="inline-confirm__text" id="js-confirm-text" tabindex="-1">#1234 を済みにします。一覧から外れ、記録は残ります。</p>
+      <div class="inline-confirm__actions"><button type="button" class="button secondary small" id="js-confirm-cancel">やめる</button><button type="button" class="button primary small" id="js-confirm-ok"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>済みにする</button></div>
+    </div>
+    <p class="band band--success" id="js-confirm-done" role="status" hidden><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>#1234 を済みにしました。</p>
+  </div>
+  <p class="note">押したボタンの場所を確認の箱（warning の 3 つ組・左の線 4px・角 8px・余白 10px 12px）に替える。説明 → 右寄せの「やめる」「実行」。開いたら説明にフォーカスを移し（tabindex="-1"）、「やめる」と Esc で元のボタンへ戻す。結果は同じ場所に success の帯（role="status"）。ダイアログの中から確かめるときは、もう 1 枚重ねずに同じダイアログの中身を確認に差し替える。</p>
+
+  <h2 class="kit-title">スピードダイヤルのタイル</h2>
+  <div class="demo-box">
+    <ul class="tiles" aria-label="よく開くページ">
+      <li class="tile"><a class="tile__link" href="https://example.com/" target="_blank" rel="noopener noreferrer" title="地図&#10;https://example.com/"><span class="tile__icon"><img alt="" width="32" height="32" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235e736c'/%3E%3Cpath d='M9 22 16 9l7 13z' fill='%23fffcf7'/%3E%3C/svg%3E"></span><span class="tile__title">地図</span></a><button type="button" class="tile__menu" aria-label="地図 の操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-ellipsis"/></svg></button></li>
+      <li class="tile"><a class="tile__link" href="https://example.com/" target="_blank" rel="noopener noreferrer" title="家計簿&#10;https://example.com/"><span class="tile__icon"><svg class="icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg></span><span class="tile__title">家計簿</span></a><button type="button" class="tile__menu" aria-label="家計簿 の操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-ellipsis"/></svg></button></li>
+      <li class="tile"><a class="tile__link" href="https://example.com/" target="_blank" rel="noopener noreferrer" title="example のドキュメント&#10;https://example.com/"><span class="tile__icon"><span class="tile__initial" aria-hidden="true">E</span></span><span class="tile__title">example のドキュメント</span></a><button type="button" class="tile__menu" aria-label="example のドキュメント の操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-ellipsis"/></svg></button></li>
+      <li class="tile"><a class="tile__link" href="https://example.com/" target="_blank" rel="noopener noreferrer" title="倉庫 B の在庫表（とても長い名前は 2 行で切る）&#10;https://example.com/"><span class="tile__icon"><span class="tile__initial" aria-hidden="true">倉</span></span><span class="tile__title">倉庫 B の在庫表（とても長い名前は 2 行で切る）</span></a><button type="button" class="tile__menu" aria-label="倉庫 B の在庫表 の操作" aria-haspopup="menu" aria-expanded="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-ellipsis"/></svg></button></li>
+    </ul>
+  </div>
+  <p class="note">並べ方は repeat(auto-fill, minmax(84px, 1fr))・間 8px。52px の箱（枠 border・角 12px・base）に 32px の印、下に名前（12px、2 行で切る）。印はファビコン → 選んだアイコン（accent-strong）→ 頭文字（accent-strong の地に on-accent-strong の 16px・太さ 700、角 6px）の順で代わりにする。絵文字は使わない。印は aria-hidden で、名前を読ませる。右上の「…」（26px）は、なぞる・中にフォーカス・開いている間だけ出し、タッチの端末ではいつも出す。メニューは「編集・前へ・後へ・削除」。</p>
+
+  <h2 class="kit-title">期間の進み具合を点で見せる表</h2>
+  <div class="demo-box">
+    <div class="dot-card">
+      <div class="dot-card__text"><span class="dot-card__date">11 月 26 日（木）</span><span class="dot-card__sub">30 日のうち 26 日目</span></div>
+      <div class="dot-grid" id="js-dots" role="img" aria-label="11 月 30 日のうち 26 日目"></div>
+    </div>
+    <ul class="dot-legend" aria-hidden="true"><li><span class="dot dot--past"></span>過ぎた日</li><li><span class="dot dot--today"></span>今日</li><li><span class="dot dot--future"></span>これから</li><li><span class="dot dot--holiday"></span>休み</li></ul>
+  </div>
+  <p class="note">日曜から始まる 7 列（14px の点、間 8px）。過ぎた日は muted を 35% に薄めた塗り、今日は accent-strong の塗り、これからは text の 2px の輪、休みは × の 2 本線。色だけでなく塗り・輪・× の形で見分ける。全体は role="img" と「30 日のうち 26 日目」の aria-label、点の title に日付と休みの名前。凡例を添える。</p>
+
+  <h2 class="kit-title">未読・新着の印</h2>
+  <div class="demo-box">
+    <div class="demo-row">
+      <button type="button" class="round-button" aria-label="会話を開く（新しい話があります）" title="会話を開く"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-message-circle"/></svg><span class="unread-dot" aria-hidden="true"></span></button>
+      <span class="new-badge"><span class="new-dot" aria-hidden="true"></span>新着</span>
+      <span class="demo-row" style="gap: 6px;"><span class="new-dot" aria-hidden="true"></span>倉庫 B の棚卸しの件<span class="visually-hidden">（未読）</span></span>
+    </div>
+  </div>
+  <p class="note">ボタンの右上の点（12px、accent-strong、surface の 2px の輪で地から切り離す）、行の頭の点（8px）、「新着」の札（accent の枠・accent-strong の 11px・太さ 600）。点は aria-hidden にし、ボタンの aria-label や読み上げ用の文に「新しい話があります」「未読」を入れる。点滅させない。</p>
+
+  <h2 class="kit-title">なぞると出る小さな操作と、選んだ文字に添える操作</h2>
+  <div class="demo-box">
+    <div class="hover-doc" id="js-hover-doc">
+      <div class="hover-block"><button type="button" class="hover-tool" aria-label="この見出しの下にメモを足す" title="この見出しの下にメモを足す"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button><h3>倉庫 B の棚卸し</h3></div>
+      <div class="hover-block"><button type="button" class="hover-tool" aria-label="この段落の下にメモを足す" title="この段落の下にメモを足す"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button><p>棚 1〜3 は数え終えた。入口の箱は数が合わないので、明日もう一度数える。文字を選ぶと、選んだ所の下に「引用して書く」が出る。</p></div>
+      <button type="button" class="selection-action" id="js-quote" hidden><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-quote"/></svg>引用して書く</button>
+    </div>
+  </div>
+  <p class="note">段落や見出しの左に 26px のボタン（surface、muted）を置き、普段は透明。そのかたまりをなぞる・中にフォーカスがあるときだけ見せる（0.12 秒）。タッチの端末（hover: none）ではいつも 0.55 の薄さで出す。aria-label と title に何をするかを書く。文字を選ぶと、選んだ範囲の下の左端から 6px 下に「引用して書く」（surface・角 8px・影はメニューと同じ）を出す。押してもフォーカスを奪わない（mousedown を止めて選択を保つ）。キーボードでは同じ操作をメニューか書く欄からもできるようにする。</p>
+
+  <h2 class="kit-title">経過時間の数字の欄と、丸い開始・停止のボタン</h2>
+  <div class="demo-box">
+    <div class="run-bar" id="js-run-bar">
+      <span class="run-bar__name">倉庫 B の棚卸し</span>
+      <span class="anchor">
+        <span class="elapsed" id="js-run-idle" aria-label="経過時間">0:00:00</span>
+        <button type="button" class="elapsed-button" id="js-run-elapsed" hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="js-run-pop"><span class="elapsed-button__time" id="js-run-time">0:00:00</span><span class="elapsed-button__since" aria-hidden="true"><svg class="icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-pencil"/></svg><span id="js-run-since">09:00</span> 開始</span></button>
+        <div class="quick-edit" id="js-run-pop" role="dialog" aria-labelledby="js-run-pop-heading" hidden>
+          <h3 class="quick-edit__heading" id="js-run-pop-heading">開始時刻を直す</h3>
+          <p class="band band--tight" id="js-run-error" role="alert" hidden></p>
+          <input class="input" id="js-run-input" type="time" aria-label="開始時刻" style="width: 8rem; text-align: left;">
+          <div class="modal__actions"><button type="button" class="button secondary small" id="js-run-cancel">やめる</button><button type="button" class="button primary small" id="js-run-save"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-save"/></svg>保存</button></div>
+        </div>
+      </span>
+      <button type="button" class="round-action" id="js-run-toggle" aria-label="開始"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></button>
+    </div>
+  </div>
+  <p class="note">経過時間は H:MM:SS（時は 0 で埋めない）、18px・等幅の数字・右寄せ・最小の幅 5.2rem。動いている間は押せるボタンにし、下の段に「（鉛筆）HH:MM 開始」を 11px の muted で添える。押すと開始時刻を直すポップオーバー。aria-label は「経過時間 0:12:05。09:00 開始。押すと開始時刻を直せます」。今より後の時刻は誤り（role="alert"）。丸いボタンは 48px：止まっているときは secondary の見た目に Play、動いているときは primary の見た目に Square（アイコン 22px の塗り）。aria-label は「開始」⇔「停止」。動いている間は帯の枠を accent にする。</p>
+
+  <h2 class="kit-title">ヘッダーの動いている処理の札</h2>
+  <div class="frame frame--wide app"><header class="app-header">
+    <a class="logo" href="#" aria-label="トップへ"><span class="logo-type">souan</span></a>
+    <div class="header-actions">
+      <a class="running-chip" href="#" title="動いている処理のページへ移る"><span class="running-chip__dot" aria-hidden="true"></span><span class="visually-hidden">動いている処理 </span><span id="js-chip-time">0:12:05</span></a>
+      <button type="button" class="status-chip" aria-label="同期の状態（同期 09:12）"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-refresh-cw"/></svg><span class="button-text">同期 09:12</span></button>
+    </div>
+  </header></div>
+  <div class="frame frame--phone app" style="margin-top: 8px;"><header class="app-header">
+    <a class="logo" href="#" aria-label="トップへ"><span class="logo-type">souan</span></a>
+    <div class="header-actions">
+      <a class="running-chip" href="#" title="動いている処理のページへ移る"><span class="running-chip__dot" aria-hidden="true"></span><span class="visually-hidden">動いている処理 </span>0:12:05</a>
+      <button type="button" class="status-chip" aria-label="同期の状態（同期 09:12）"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-refresh-cw"/></svg><span class="button-text">同期 09:12</span></button>
+    </div>
+  </header></div>
+  <p class="note">左が動いている処理の札（リンク）、右が「ヘッダーの状態の小ボタン」。札は動いている間だけ出し、押すとその処理のページへ移る。丸（999px）・高さ 32px・accent の枠・13px の等幅の数字、頭に 8px の accent-strong の点（動かさない）。599px 以下は 12px・余白 2px 8px。状態の小ボタンは、いつも出しておく状態を押すとポップオーバーで詳しく見せるもの（枠は透明・muted）。</p>
+
+  <h2 class="kit-title">縦のタブ</h2>
+  <div class="vtabs-frame">
+    <div class="vtabs" id="js-vtabs">
+      <div class="vtabs__list" role="tablist" aria-orientation="vertical" aria-label="道具">
+        <button type="button" class="vtabs__tab" role="tab" id="js-vtab-count" aria-controls="js-vpanel-count" aria-selected="true" data-key="count"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-hash"/></svg>文字を数える</button>
+        <button type="button" class="vtabs__tab" role="tab" id="js-vtab-date" aria-controls="js-vpanel-date" aria-selected="false" tabindex="-1" data-key="date"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>日付の計算</button>
+        <button type="button" class="vtabs__tab" role="tab" id="js-vtab-case" aria-controls="js-vpanel-case" aria-selected="false" tabindex="-1" data-key="case"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-type"/></svg>大文字と小文字</button>
+        <button type="button" class="vtabs__tab" role="tab" id="js-vtab-random" aria-controls="js-vpanel-random" aria-selected="false" tabindex="-1" data-key="random"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-refresh-cw"/></svg>ランダムな文字列</button>
+      </div>
+      <div class="vtabs__panel" role="tabpanel" id="js-vpanel-count" aria-labelledby="js-vtab-count" tabindex="0"><h3>文字を数える</h3><p>貼り付けた文の字数と行数を数える。</p></div>
+      <div class="vtabs__panel" role="tabpanel" id="js-vpanel-date" aria-labelledby="js-vtab-date" tabindex="0" hidden><h3>日付の計算</h3><p>2 つの日付の間の日数を数える。</p></div>
+      <div class="vtabs__panel" role="tabpanel" id="js-vpanel-case" aria-labelledby="js-vtab-case" tabindex="0" hidden><h3>大文字と小文字</h3><p>英字を大文字か小文字にそろえる。</p></div>
+      <div class="vtabs__panel" role="tabpanel" id="js-vpanel-random" aria-labelledby="js-vtab-random" tabindex="0" hidden><h3>ランダムな文字列</h3><p>決めた長さの文字列を作る。</p></div>
+    </div>
+  </div>
+  <p class="note">左に 13rem の並び（surface・枠 border・角 12px・余白 4px・間 2px、上に残す）、右に中身（間 24px）。タブは 14px の muted。選んだものは accent を 16% にした地・太さ 600・左の 3px の accent-strong の線・アイコンも accent-strong。↑↓ で移り、Home・End で端。899px 以下では上の横並びの下線式（タブの決まりと同じ）にし、←→ で移る。選んだものは URL に残す（見本は ?section=date の形。アプリではパスでもよい）。</p>
+
+  <h2 class="kit-title">一覧の上の簡易な絞り込み</h2>
+  <div class="demo-box">
+    <div class="quick-filter" role="search" aria-label="やることを絞り込む">
+      <select class="input" id="js-qf-kind" aria-label="分類"><option value="">すべて（5）</option><option value="家">家（2）</option><option value="仕事">仕事（3）</option></select>
+      <span class="quick-filter__search"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input class="input" id="js-qf-text" type="search" aria-label="題名で絞り込む" placeholder="題名で絞り込む"></span>
+      <span class="quick-filter__count" id="js-qf-count" role="status"></span>
+      <button type="button" class="button ghost small" id="js-qf-clear" hidden><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>条件を消す</button>
+    </div>
+    <ul class="rows" id="js-qf-rows">
+      <li class="row" data-kind="仕事"><span class="row__key">#1201</span><span class="row__main"><span class="row__title">倉庫 B の棚卸し</span><span class="row__meta">仕事</span></span></li>
+      <li class="row" data-kind="仕事"><span class="row__key">#1202</span><span class="row__main"><span class="row__title">案件エーの見積もり</span><span class="row__meta">仕事</span></span></li>
+      <li class="row" data-kind="家"><span class="row__key">#1203</span><span class="row__main"><span class="row__title">冬物の服を出す</span><span class="row__meta">家</span></span></li>
+      <li class="row" data-kind="仕事"><span class="row__key">#1204</span><span class="row__main"><span class="row__title">倉庫 A の鍵を返す</span><span class="row__meta">仕事</span></span></li>
+      <li class="row" data-kind="家"><span class="row__key">#1205</span><span class="row__main"><span class="row__title">図書館の本を返す</span><span class="row__meta">家</span></span></li>
+    </ul>
+  </div>
+  <p class="note">一覧の上に 1 行（flex-wrap、間 6px 8px）。分類のセレクト（先頭は「すべて」、選択肢に件数）、検索語の欄（虫めがね 16px を左に重ねる、最大 24rem）、絞り込んでいる間だけ「3 / 5 件」（12px の muted、role="status"）と「条件を消す」。高さは 36px。入力のたびにその場で絞る。検索語の欄の Esc で語だけ消す。並びは role="search"。</p>
+
+  <h2 class="kit-title">状態のバッジ（5 つの色合い・アイコン付き）</h2>
+  <div class="demo-box">
+    <ul class="badges" aria-label="状態のバッジ">
+      <li><span class="badge badge--success badge--icon"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>済み</span></li>
+      <li><span class="badge badge--warning badge--icon"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-circle-alert"/></svg>確認待ち</span></li>
+      <li><span class="badge badge--danger badge--icon"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>失敗</span></li>
+      <li><span class="badge badge--info badge--icon"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>調べている</span></li>
+      <li><span class="badge badge--muted badge--icon"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-circle"/></svg>未着手</span></li>
+    </ul>
+  </div>
+  <p class="note">役割の色の 3 つ組（成功・注意・危険・お知らせ・薄い）の丸いバッジ。12px、余白 0 8px、アイコン 12px と文字の間 4px。アイコンは状態ごとに決めて同じ状態に同じものを使う（成功 CircleCheck・注意 CircleAlert・危険 CircleX か TriangleAlert・お知らせ Info か Search・薄い Circle）。色だけでなく文言を必ず添え、アイコンは aria-hidden。</p>
+
+  <h2 class="kit-title">札の形のラベル</h2>
+  <div class="demo-box">
+    <div class="demo-row">
+      <span class="label-tag"><span class="visually-hidden">種類: </span>ふつう</span>
+      <span class="label-tag label-tag--info"><span class="visually-hidden">種類: </span>調べもの</span>
+      <span class="label-tag label-tag--success"><span class="visually-hidden">種類: </span>改善</span>
+      <span class="label-tag label-tag--warning"><span class="visually-hidden">種類: </span>要望</span>
+      <span class="label-tag label-tag--danger"><span class="visually-hidden">種類: </span>不具合</span>
+      <span class="label-tag label-tag--faint"><span class="visually-hidden">種類: </span>その他</span>
+      <span class="label-tag label-tag--small label-tag--danger"><span class="visually-hidden">種類: </span>小さい版</span>
+    </div>
+  </div>
+  <p class="note">種別を左の線の色で出す札。角 4px（丸いバッジと形で見分ける）・左の線 4px・13px・余白 0 8px 0 6px。役割の色の 4 つは枠と地と文字も 3 つ組、ふつうは線だけ muted、薄いは線を border に。小さい版は 12px・線 3px。頭に読み上げ用の「種類: 」を隠して置く。状態はバッジ、種別は札、と使い分ける。</p>
+
+  <h2 class="kit-title">ダイアログの 3 つの幅</h2>
+  <div class="dialog-widths">
+    <div class="dialog-stage">
+      <div class="modal modal--medium" role="dialog" aria-labelledby="js-medium-title">
+        <div class="modal__body">
+          <h3 class="modal__heading" id="js-medium-title"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>記録を直す</h3>
+          <div class="modal__form">
+            <div class="field"><label class="field__label" for="js-medium-name">題名</label><input class="input" id="js-medium-name" value="倉庫 B の棚卸し"></div>
+            <div class="date-pair">
+              <div class="field"><label class="field__label" for="js-medium-from">開始</label><input class="input" id="js-medium-from" type="datetime-local" value="2026-11-26T09:00"></div>
+              <div class="field"><label class="field__label" for="js-medium-to">終了</label><input class="input" id="js-medium-to" type="datetime-local" value="2026-11-26T10:30"></div>
+            </div>
+          </div>
+          <div class="modal__actions" style="margin-top: 16px;"><button type="button" class="button ghost modal__danger-action"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-trash-2"/></svg>削除…</button><button type="button" class="button secondary">やめる</button><button type="button" class="button primary"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-save"/></svg>保存</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note">中くらいの幅（medium、560px）。入力欄が 3〜6 個で、日時の組を 2 列に並べたいもの。確認や 1〜2 項目は narrow（440px）、本文を並べて比べるものは wide（880px）。</p>
+
+  <h2 class="kit-title">すぐ出るツールチップ（title が出ない場面だけ）</h2>
+  <div class="demo-box">
+    <div class="tip-panel" aria-label="浮かぶパネルの操作" role="group">
+      <button type="button" class="tip-button" aria-label="最新へ送る" data-tip="最新へ送る"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-arrow-down"/></svg></button>
+      <button type="button" class="tip-button" aria-label="会話を消す" data-tip="会話を消す"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-trash-2"/></svg></button>
+      <button type="button" class="tip-button" aria-label="畳む" data-tip="畳む"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-minimize-2"/></svg></button>
+    </div>
+  </div>
+  <p class="note">title が遅れて出る・出ないことがある場所（画面の端に浮かぶ小さなパネル、別の小さな窓）のアイコンだけのボタンにだけ使う。data-tip の文を ::after で、なぞる・キーボードのフォーカスのときにすぐ出す。text の地に base の文字、11px、余白 2px 6px、角 6px、ボタンの下 4px（下が切れる場所では上）。名前は aria-label に別に付ける。</p>
+
+  <h2 class="kit-title">設定の横にその場で変わる見本</h2>
+  <div class="demo-box">
+    <div class="live-setting">
+      <div class="live-setting__controls">
+        <div class="slider" id="js-slider-font" data-min="11" data-max="20" data-step="1" data-value="13" data-unit="px">
+          <div class="slider__header"><span id="js-slider-font-label">会話の文字の大きさ</span><output class="slider__output">13px</output></div>
+          <div class="slider__track"><span class="slider__rail"></span><span class="slider__fill"></span><span class="slider__thumb" role="slider" tabindex="0" aria-labelledby="js-slider-font-label" aria-controls="js-live-sample"></span></div>
+        </div>
+        <p class="status-text" id="js-live-saved" role="status"></p>
+      </div>
+      <div class="live-setting__preview"><p class="demo-label">見本</p><p class="live-sample" id="js-live-sample" style="font-size: 13px;">倉庫 B の棚卸しは、棚 1〜3 まで終わりました。</p></div>
+    </div>
+  </div>
+  <p class="note">設定の欄の右（狭い幅では下）に、その設定を当てた見本を置く。動かしている間は見本だけを変え、離したときに保存して「保存しました」を role="status" で出す。見本の箱は実際の置き場所と同じ見た目にする。</p>
+</main>
+
+<script>
+// 部品の見本（続き）の動き。アプリでは React と React Aria の部品が行う
+// 中で使うアイコン: #i-square #i-play #i-x #i-rotate-ccw #i-sparkles
+(() => {
+  const is_mac = /Mac|iPhone|iPad/.test(navigator.platform);
+  if (is_mac) document.querySelectorAll("[data-mod-key]").forEach((key) => { key.textContent = "⌘"; });
+  const icon_svg = (name, size) => `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;
+  const pad = (value) => String(value).padStart(2, "0");
+  const format_elapsed = (seconds) => `${Math.floor(seconds / 3600)}:${pad(Math.floor(seconds / 60) % 60)}:${pad(seconds % 60)}`;
+
+  // スライダー: つまみをドラッグ、矢印・PageUp/PageDown・Home・End で動かす
+  const setup_slider = (root, on_change, on_end) => {
+    const min = Number(root.dataset.min);
+    const max = Number(root.dataset.max);
+    const step = Number(root.dataset.step);
+    const unit = root.dataset.unit;
+    const track = root.querySelector(".slider__track");
+    const fill = root.querySelector(".slider__fill");
+    const thumb = root.querySelector(".slider__thumb");
+    const output = root.querySelector(".slider__output");
+    const disabled = root.dataset.disabled === "true";
+    let value = Number(root.dataset.value);
+    const render = () => {
+      const ratio = (value - min) / (max - min) * 100;
+      fill.style.width = `${ratio}%`;
+      thumb.style.left = `${ratio}%`;
+      output.textContent = `${value}${unit}`;
+      thumb.setAttribute("aria-valuemin", String(min));
+      thumb.setAttribute("aria-valuemax", String(max));
+      thumb.setAttribute("aria-valuenow", String(value));
+      thumb.setAttribute("aria-valuetext", `${value}${unit}`);
+    };
+    const set = (next) => {
+      const snapped = Math.min(max, Math.max(min, Math.round((next - min) / step) * step + min));
+      if (snapped === value) return;
+      value = snapped;
+      render();
+      on_change?.(value);
+    };
+    render();
+    if (disabled) return;
+    const from_pointer = (event) => {
+      const rect = track.getBoundingClientRect();
+      set(min + (event.clientX - rect.left) / rect.width * (max - min));
+    };
+    track.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      track.setPointerCapture(event.pointerId);
+      thumb.classList.add("is-dragging");
+      thumb.focus();
+      from_pointer(event);
+    });
+    track.addEventListener("pointermove", (event) => { if (track.hasPointerCapture(event.pointerId)) from_pointer(event); });
+    const end = (event) => {
+      if (!track.hasPointerCapture(event.pointerId)) return;
+      track.releasePointerCapture(event.pointerId);
+      thumb.classList.remove("is-dragging");
+      on_end?.(value);
+    };
+    track.addEventListener("pointerup", end);
+    track.addEventListener("pointercancel", end);
+    thumb.addEventListener("keydown", (event) => {
+      const moves = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step, PageUp: step * 10, PageDown: -step * 10 };
+      if (event.key === "Home") set(min);
+      else if (event.key === "End") set(max);
+      else if (moves[event.key] !== undefined) set(value + moves[event.key]);
+      else return;
+      event.preventDefault();
+      on_end?.(value);
+    });
+  };
+  document.querySelectorAll(".slider").forEach((root) => {
+    if (root.id === "js-slider-font") return;
+    setup_slider(root);
+  });
+
+  // 設定の横の見本: 動かしている間は見本だけ、離したら保存
+  const live_sample = document.getElementById("js-live-sample");
+  const live_saved = document.getElementById("js-live-saved");
+  setup_slider(document.getElementById("js-slider-font"),
+    (value) => { live_sample.style.fontSize = `${value}px`; live_saved.textContent = ""; },
+    (value) => { live_saved.textContent = `${value}px で保存しました`; });
+
+  // Markdown を書く欄
+  const md_text = document.getElementById("js-md-text");
+  const md_preview = document.getElementById("js-md-preview");
+  const md_limit = document.getElementById("js-md-limit");
+  const md_saved = document.getElementById("js-md-saved");
+  const md_max = Number(document.getElementById("js-md-editor").dataset.limit);
+  let md_escaped = false;
+  const md_count = () => {
+    const length = [...md_text.value].length;
+    const left = md_max - length;
+    const over = left < 0;
+    md_text.setAttribute("aria-invalid", String(over));
+    md_limit.classList.toggle("md-editor__limit--over", over);
+    md_limit.setAttribute("role", over ? "alert" : "status");
+    if (over) md_limit.textContent = `${-left} 字多すぎます（上限 ${md_max} 字）。減らすまで保存できません`;
+    else if (left < md_max / 10) md_limit.textContent = `残り ${left} 字 / ${md_max} 字`;
+    else md_limit.textContent = "";
+    return over;
+  };
+  const render_markdown = (source) => {
+    md_preview.replaceChildren();
+    let list = null;
+    source.split("\n").forEach((line) => {
+      const append_inline = (parent, text) => {
+        text.split(/(`[^`]+`)/).forEach((part) => {
+          if (part.startsWith("`") && part.endsWith("`") && part.length > 1) {
+            const code = document.createElement("code");
+            code.textContent = part.slice(1, -1);
+            parent.append(code);
+          } else parent.append(part);
+        });
+      };
+      if (line.startsWith("- ")) {
+        if (list === null) { list = document.createElement("ul"); md_preview.append(list); }
+        const item = document.createElement("li");
+        append_inline(item, line.slice(2));
+        list.append(item);
+        return;
+      }
+      list = null;
+      if (line.trim() === "") return;
+      const heading = line.match(/^#{1,3} (.*)$/);
+      const block = document.createElement(heading === null ? "p" : "h3");
+      append_inline(block, heading === null ? line : heading[1]);
+      md_preview.append(block);
+    });
+  };
+  document.querySelectorAll("[data-md-mode]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const preview = button.dataset.mdMode === "preview";
+      document.querySelectorAll("[data-md-mode]").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      if (preview) render_markdown(md_text.value);
+      md_preview.hidden = !preview;
+      md_text.hidden = preview;
+    });
+  });
+  md_text.addEventListener("input", () => { md_count(); md_saved.textContent = ""; });
+  md_text.addEventListener("keydown", (event) => {
+    if (event.isComposing) return;
+    if (event.key === "Escape") { md_escaped = true; return; }
+    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      if (md_count()) return;
+      md_saved.textContent = "保存しました";
+      return;
+    }
+    if (event.key === "Tab" && !md_escaped && !event.altKey && !event.metaKey && !event.ctrlKey) {
+      event.preventDefault();
+      const { selectionStart: start, selectionEnd: end, value } = md_text;
+      if (event.shiftKey) {
+        const line_start = value.lastIndexOf("\n", start - 1) + 1;
+        const spaces = value.slice(line_start, line_start + 2).match(/^ {0,2}/)[0].length;
+        if (spaces === 0) return;
+        md_text.setRangeText("", line_start, line_start + spaces, "preserve");
+        md_text.setSelectionRange(Math.max(line_start, start - spaces), Math.max(line_start, end - spaces));
+      } else {
+        md_text.setRangeText("  ", start, end, "end");
+      }
+      md_text.dispatchEvent(new Event("input"));
+      return;
+    }
+    md_escaped = false;
+  });
+  md_count();
+
+  // 入力できる表: 直すと「自動」の印を「自動に戻す」に替える
+  document.querySelectorAll(".edit-cell").forEach((cell) => {
+    const input = cell.querySelector("input");
+    const label = input.getAttribute("aria-label");
+    const auto_mark = () => `<span class="auto-mark" title="自動で入れた値です。直すと、入れた値に替わります">${icon_svg("sparkles", 12)}自動</span>`;
+    const revert_button = () => `<button type="button" class="button ghost small" aria-label="${label}を自動に戻す" title="自動の値: ${cell.dataset.auto}">${icon_svg("rotate-ccw", 16)}自動に戻す</button>`;
+    const show = (auto) => {
+      cell.classList.toggle("is-auto", auto);
+      cell.querySelector(".auto-mark, button")?.remove();
+      input.insertAdjacentHTML("afterend", auto ? auto_mark() : revert_button());
+    };
+    input.addEventListener("input", () => { if (cell.classList.contains("is-auto")) show(false); });
+    input.addEventListener("keydown", (event) => { if (event.key === "Enter" && !event.isComposing) event.preventDefault(); });
+    cell.addEventListener("click", (event) => {
+      if (event.target.closest("button") === null) return;
+      input.value = cell.dataset.auto;
+      show(true);
+      input.focus();
+    });
+  });
+
+  // その場で直すポップオーバー（開く・Enter で保存・Esc と外側で閉じる）
+  const setup_popover = (trigger, popover, on_open) => {
+    const close = (restore) => {
+      popover.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      if (restore) trigger.focus();
+    };
+    trigger.addEventListener("click", () => {
+      if (!popover.hidden) { close(true); return; }
+      popover.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      on_open();
+    });
+    popover.addEventListener("keydown", (event) => { if (event.key === "Escape") { event.preventDefault(); close(true); } });
+    document.addEventListener("pointerdown", (event) => {
+      if (!popover.hidden && !popover.contains(event.target) && !trigger.contains(event.target)) close(false);
+    });
+    return close;
+  };
+  const quick_value = document.getElementById("js-quick-value");
+  const quick_input = document.getElementById("js-quick-input");
+  const quick_error = document.getElementById("js-quick-error");
+  const quick_close = setup_popover(document.getElementById("js-quick-open"), document.getElementById("js-quick-pop"), () => {
+    quick_input.value = quick_value.textContent;
+    quick_error.hidden = true;
+    quick_input.removeAttribute("aria-invalid");
+    quick_input.focus();
+    quick_input.select();
+  });
+  const quick_save = () => {
+    const text = quick_input.value.trim();
+    const value = text === "" ? 20 : Number(text);
+    if (!Number.isFinite(value) || value < 0 || value > 999 || Math.round(value * 4) !== value * 4) {
+      quick_error.textContent = "0〜999 の時間を 0.25 刻みで入れてください";
+      quick_error.hidden = false;
+      quick_input.setAttribute("aria-invalid", "true");
+      return;
+    }
+    quick_value.textContent = String(value);
+    quick_close(true);
+  };
+  document.getElementById("js-quick-save").addEventListener("click", quick_save);
+  quick_input.addEventListener("keydown", (event) => { if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); quick_save(); } });
+
+  // 文の中の数の入力欄
+  const inline_day = document.getElementById("js-inline-day");
+  const inline_error = document.getElementById("js-inline-error");
+  inline_day.addEventListener("input", () => {
+    const value = Number(inline_day.value);
+    const ok = inline_day.value !== "" && Number.isInteger(value) && value >= 1 && value <= 31;
+    inline_day.setAttribute("aria-invalid", String(!ok));
+    inline_day.classList.toggle("is-invalid", !ok);
+    inline_error.textContent = ok ? "" : "日は 1〜31 で入れてください";
+  });
+
+  // 行を足し引きできる入力の並び
+  const repeat_list = document.getElementById("js-repeat");
+  const repeat_add = document.getElementById("js-repeat-add");
+  const repeat_empty = document.getElementById("js-repeat-empty");
+  const repeat_status = document.getElementById("js-repeat-status");
+  const REPEAT_MAX = 5;
+  const repeat_rows = [{ date: "2026-12-29", name: "年末の休み" }, { date: "2027-01-04", name: "" }];
+  const repeat_render = (focus) => {
+    repeat_list.replaceChildren();
+    repeat_rows.forEach((row, index) => {
+      const item = document.createElement("li");
+      item.className = "repeat-row";
+      const n = index + 1;
+      item.innerHTML = `<input class="input input--date" type="date" aria-label="${n} 行目の日付"><input class="input input--name" type="text" maxlength="50" aria-label="${n} 行目の名前" placeholder="名前（なくてもよい）"><button type="button" class="button ghost small" aria-label="${n} 行目を消す" title="${n} 行目を消す">${icon_svg("x", 16)}</button>`;
+      const [date, name] = item.querySelectorAll("input");
+      date.value = row.date;
+      name.value = row.name;
+      date.addEventListener("input", () => { row.date = date.value; });
+      name.addEventListener("input", () => { row.name = name.value; });
+      item.querySelector("button").addEventListener("click", () => {
+        repeat_rows.splice(index, 1);
+        repeat_status.textContent = `${n} 行目を消しました`;
+        repeat_render({ index, field: 0 });
+      });
+      repeat_list.append(item);
+    });
+    repeat_empty.hidden = repeat_rows.length > 0;
+    const full = repeat_rows.length >= REPEAT_MAX;
+    repeat_add.disabled = full;
+    repeat_add.title = full ? `${REPEAT_MAX} 行までです` : "";
+    if (focus === undefined) return;
+    const target = repeat_list.children[focus.index]?.querySelectorAll("input")[focus.field];
+    (target ?? (repeat_add.disabled ? repeat_list.lastElementChild?.querySelector("input") : repeat_add))?.focus();
+  };
+  repeat_add.addEventListener("click", () => {
+    repeat_rows.push({ date: "", name: "" });
+    repeat_status.textContent = repeat_rows.length >= REPEAT_MAX ? `${REPEAT_MAX} 行まで足しました。これ以上は足せません` : "";
+    repeat_render({ index: repeat_rows.length - 1, field: 0 });
+  });
+  repeat_render();
+
+  // 一度だけ見せる値: フォーカスで全部を選び、コピーする
+  const secret_value = document.getElementById("js-secret-value");
+  const secret_status = document.getElementById("js-secret-status");
+  secret_value.addEventListener("focus", () => secret_value.select());
+  document.getElementById("js-secret-copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(secret_value.value);
+      secret_status.className = "status-text status-text--success";
+      secret_status.textContent = "コピーしました";
+    } catch {
+      secret_status.className = "alert-text";
+      secret_status.textContent = "コピーできませんでした。欄を選んでコピーしてください";
+    }
+  });
+
+  // その場で確認する
+  const confirm_start = document.getElementById("js-confirm-start");
+  const confirm_open = document.getElementById("js-confirm-open");
+  const confirm_box = document.getElementById("js-confirm-box");
+  const confirm_done = document.getElementById("js-confirm-done");
+  const confirm_close = () => { confirm_box.hidden = true; confirm_start.hidden = false; confirm_open.focus(); };
+  confirm_open.addEventListener("click", () => {
+    confirm_start.hidden = true;
+    confirm_box.hidden = false;
+    document.getElementById("js-confirm-text").focus();
+  });
+  document.getElementById("js-confirm-cancel").addEventListener("click", confirm_close);
+  confirm_box.addEventListener("keydown", (event) => { if (event.key === "Escape") confirm_close(); });
+  document.getElementById("js-confirm-ok").addEventListener("click", () => {
+    confirm_box.hidden = true;
+    confirm_done.hidden = false;
+  });
+
+  // 期間の進み具合を点で: 2026 年 11 月、今日は 26 日、23 日は休み
+  const dots = document.getElementById("js-dots");
+  ["日", "月", "火", "水", "木", "金", "土"].forEach((day) => {
+    const head = document.createElement("span");
+    head.className = "dot-grid__head";
+    head.setAttribute("aria-hidden", "true");
+    head.textContent = day;
+    dots.append(head);
+  });
+  const first_weekday = new Date(2026, 10, 1).getDay();
+  for (let i = 0; i < first_weekday; i += 1) dots.append(document.createElement("span"));
+  for (let day = 1; day <= 30; day += 1) {
+    const dot = document.createElement("span");
+    const when = day < 26 ? "past" : (day === 26 ? "today" : "future");
+    dot.className = `dot dot--${when}${day === 3 || day === 23 ? " dot--holiday" : ""}`;
+    dot.title = `11 月 ${day} 日${day === 3 || day === 23 ? "（休み）" : ""}`;
+    dots.append(dot);
+  }
+
+  // 選んだ文字に添える操作
+  const hover_doc = document.getElementById("js-hover-doc");
+  const quote = document.getElementById("js-quote");
+  document.addEventListener("selectionchange", () => {
+    const selection = document.getSelection();
+    if (selection === null || selection.isCollapsed || !hover_doc.contains(selection.anchorNode)) { quote.hidden = true; return; }
+    const range = selection.getRangeAt(0).getBoundingClientRect();
+    const box = hover_doc.getBoundingClientRect();
+    quote.style.top = `${range.bottom - box.top + 6}px`;
+    quote.style.left = `${Math.max(0, Math.min(range.left - box.left, box.width - 140))}px`;
+    quote.hidden = false;
+  });
+  quote.addEventListener("mousedown", (event) => event.preventDefault());
+  quote.addEventListener("click", () => { document.getSelection()?.removeAllRanges(); quote.hidden = true; });
+
+  // 経過時間の欄と丸いボタン
+  const run_bar = document.getElementById("js-run-bar");
+  const run_idle = document.getElementById("js-run-idle");
+  const run_elapsed = document.getElementById("js-run-elapsed");
+  const run_time = document.getElementById("js-run-time");
+  const run_since = document.getElementById("js-run-since");
+  const run_toggle = document.getElementById("js-run-toggle");
+  const run_input = document.getElementById("js-run-input");
+  const run_error = document.getElementById("js-run-error");
+  let run_started = null;
+  let run_timer = 0;
+  const run_tick = () => {
+    const seconds = Math.max(0, Math.floor((Date.now() - run_started) / 1000));
+    const since = `${pad(new Date(run_started).getHours())}:${pad(new Date(run_started).getMinutes())}`;
+    run_time.textContent = format_elapsed(seconds);
+    run_since.textContent = since;
+    run_elapsed.setAttribute("aria-label", `経過時間 ${format_elapsed(seconds)}。${since} 開始。押すと開始時刻を直せます`);
+  };
+  run_toggle.addEventListener("click", () => {
+    const running = run_started === null;
+    run_started = running ? Date.now() - 725000 : null;
+    run_bar.classList.toggle("is-running", running);
+    run_toggle.classList.toggle("is-running", running);
+    run_toggle.setAttribute("aria-label", running ? "停止" : "開始");
+    run_toggle.innerHTML = icon_svg(running ? "square" : "play", 22);
+    run_elapsed.hidden = !running;
+    run_idle.hidden = running;
+    clearInterval(run_timer);
+    if (running) { run_tick(); run_timer = setInterval(run_tick, 1000); }
+  });
+  const run_close = setup_popover(run_elapsed, document.getElementById("js-run-pop"), () => {
+    run_input.value = run_since.textContent;
+    run_error.hidden = true;
+    run_input.focus();
+  });
+  document.getElementById("js-run-cancel").addEventListener("click", () => run_close(true));
+  document.getElementById("js-run-save").addEventListener("click", () => {
+    const [hours, minutes] = run_input.value.split(":").map(Number);
+    const next = new Date(run_started);
+    next.setHours(hours, minutes, 0, 0);
+    if (Number.isNaN(next.getTime()) || next.getTime() > Date.now()) {
+      run_error.textContent = "今より後の時刻にはできません";
+      run_error.hidden = false;
+      return;
+    }
+    run_started = next.getTime();
+    run_tick();
+    run_close(true);
+  });
+
+  // ヘッダーの札の経過時間
+  const chip_time = document.getElementById("js-chip-time");
+  let chip_seconds = 725;
+  setInterval(() => { chip_seconds += 1; chip_time.textContent = format_elapsed(chip_seconds); }, 1000);
+
+  // 縦のタブ: ↑↓（狭い幅では ←→）・Home・End。選んだものを URL に残す
+  const vtab_list = document.querySelector("#js-vtabs [role=tablist]");
+  const vtabs = [...vtab_list.querySelectorAll("[role=tab]")];
+  const vtab_select = (tab, focus) => {
+    vtabs.forEach((other) => {
+      const selected = other === tab;
+      other.setAttribute("aria-selected", String(selected));
+      other.tabIndex = selected ? 0 : -1;
+      document.getElementById(other.getAttribute("aria-controls")).hidden = !selected;
+    });
+    if (focus) tab.focus();
+    tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const url = new URL(location.href);
+    url.searchParams.set("section", tab.dataset.key);
+    history.replaceState(null, "", url);
+  };
+  vtabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => vtab_select(tab, true));
+    tab.addEventListener("keydown", (event) => {
+      const horizontal = getComputedStyle(vtab_list).display === "flex";
+      const back = horizontal ? "ArrowLeft" : "ArrowUp";
+      const forward = horizontal ? "ArrowRight" : "ArrowDown";
+      const next = { [back]: Math.max(0, index - 1), [forward]: Math.min(vtabs.length - 1, index + 1), Home: 0, End: vtabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      vtab_select(vtabs[next], true);
+    });
+  });
+  const vtab_initial = vtabs.find((tab) => tab.dataset.key === new URLSearchParams(location.search).get("section"));
+  if (vtab_initial !== undefined) vtab_select(vtab_initial, false);
+  vtab_list.setAttribute("aria-orientation", "vertical");
+
+  // 一覧の上の簡易な絞り込み
+  const qf_kind = document.getElementById("js-qf-kind");
+  const qf_text = document.getElementById("js-qf-text");
+  const qf_count = document.getElementById("js-qf-count");
+  const qf_clear = document.getElementById("js-qf-clear");
+  const qf_rows = [...document.querySelectorAll("#js-qf-rows .row")];
+  const qf_apply = () => {
+    const kind = qf_kind.value;
+    const words = qf_text.value.trim().toLowerCase();
+    let shown = 0;
+    qf_rows.forEach((row) => {
+      const ok = (kind === "" || row.dataset.kind === kind) && (words === "" || row.textContent.toLowerCase().includes(words));
+      row.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    const filtering = kind !== "" || words !== "";
+    qf_count.textContent = filtering ? `${shown} / ${qf_rows.length} 件` : "";
+    qf_clear.hidden = !filtering;
+  };
+  qf_kind.addEventListener("change", qf_apply);
+  qf_text.addEventListener("input", qf_apply);
+  qf_text.addEventListener("keydown", (event) => { if (event.key === "Escape" && qf_text.value !== "") { event.preventDefault(); qf_text.value = ""; qf_apply(); } });
+  qf_clear.addEventListener("click", () => { qf_kind.value = ""; qf_text.value = ""; qf_apply(); qf_text.focus(); });
+})();
+</script>
+</body>
+</html>
