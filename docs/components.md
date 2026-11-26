@@ -233,7 +233,9 @@ React Aria の `Checkbox`・`RadioGroup` と `Radio` で作る（読み上げ・
 
 ## 🔢 数字の欄
 
-画面で一番伝えたい数字（今月の件数・合計の時間など）を大きく出す欄。見本は `samples/ui-kit.html` の「数字の欄」。
+欄の中に並べる 2 番手の数字（今月の件数・合計の時間など）を、前との差と一緒に出す欄。見本は `samples/ui-kit.html` の「数字の欄」。
+
+- 画面を開いて最初に目に入れたい結論の数字は、この欄ではなく `docs/patterns.md` の「結論の数字」（26px）を使う。大きさの使い分けは `docs/typography.md` の「22px と 26px の使い分け」
 
 - 欄（DashboardSection）と同じ枠: 枠 `border`、背景 `surface`、角 12px、余白 14px 16px、中の間 4px
 - 上から: ラベル（13px の `muted`。何の数字か）→ 値（22px・太さ 600・等幅の数字）と単位（13px の `muted`、値との間 4px）→ 前との差（12px、等幅の数字）
