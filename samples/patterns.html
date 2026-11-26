@@ -1145,7 +1145,7 @@ textarea.input { min-height: 96px; resize: vertical; line-height: 1.7; }
 .search-dialog__help { margin: 0; padding: 6px 14px; border-top: 1px solid var(--color-border); font-size: 12px; color: var(--color-muted); }
 .search-dialog__help kbd {
   display: inline-block; min-width: 1.6em; margin-right: 2px; padding: 0 4px;
-  border: 1px solid var(--color-border); border-radius: 4px; background: var(--color-surface);
+  border: 1px solid var(--color-border); border-bottom-width: 2px; border-radius: 4px; background: var(--color-surface);
   font: inherit; text-align: center;
 }
 @container search (max-width: 599px) {
@@ -1743,6 +1743,121 @@ a.stat:hover { border-color: var(--extra-dot, var(--color-accent-strong)); backg
   font: inherit; font-size: 13px; min-height: 32px; padding: 4px 8px;
   border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-base); color: var(--color-text);
 }
+/* ===== 番号つきの目次・コマンドの候補・表の並べ替え・行番号つきの差分・折れ線のグラフ・ページ送り・ログ ===== */
+
+/* キー（docs/components.md の「キー」と同じ値） */
+.kbd {
+  display: inline-block; min-width: 1.6em; padding: 0 5px;
+  border: 1px solid var(--color-border); border-bottom-width: 2px; border-radius: 4px;
+  background: var(--color-surface); color: var(--color-text);
+  font: 12px/1.5 ui-monospace, "SF Mono", Menlo, monospace; text-align: center; white-space: nowrap;
+}
+
+/* 番号つきの目次。番号は CSS の counter で、2 段目は「2.1」。今読んでいる章は太さ 600 と、左の線に重ねた 2px の accent-strong */
+.toc__list--numbered { counter-reset: toc-1; }
+.toc__list--numbered li { position: relative; }
+.toc__list--numbered li[data-depth="0"] { counter-increment: toc-1; counter-reset: toc-2; }
+.toc__list--numbered li[data-depth="1"] { counter-increment: toc-2; }
+.toc__list--numbered a { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); }
+.toc__list--numbered li[data-depth="0"] > a::before { content: counter(toc-1) "."; }
+.toc__list--numbered li[data-depth="1"] > a::before { content: counter(toc-1) "." counter(toc-2); }
+.toc__list--numbered a::before { color: var(--color-muted); font-variant-numeric: tabular-nums; font-weight: normal; }
+.toc__list a[aria-current="location"] { font-weight: 600; }
+.toc__list a[aria-current="location"]::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -11px; width: 2px; border-radius: 1px; background: var(--color-accent-strong);
+}
+
+/* コマンドの候補（検索のダイアログの中）。区分の見出しで「ページ」と「コマンド」に分け、右端にショートカットのキー */
+.command-group { margin: 0; padding: 8px 10px 2px; font-size: 12px; color: var(--color-muted); }
+.command-item { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 10px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+.command-item > .icon { color: var(--color-muted); }
+.command-item__title { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.command-item__keys { display: inline-flex; gap: 4px; flex: none; }
+.command-item[aria-selected="true"] { background: var(--color-surface); box-shadow: inset 3px 0 0 var(--color-accent-strong); }
+.command-item[aria-selected="true"] .command-item__title { font-weight: 600; }
+.command-item[aria-selected="true"] .kbd { background: var(--color-base); }
+.search-dialog__results--commands { padding-top: 4px; }
+
+/* 表の見出しで並べ替えるボタン。並べ替えていない列は ChevronsUpDown（muted）、並べ替えている列は ArrowUp / ArrowDown（accent-strong） */
+.sort-button {
+  font: inherit; display: inline-flex; align-items: center; gap: 4px; margin: -2px -4px; padding: 2px 4px;
+  border: 0; border-radius: 4px; background: transparent; color: inherit; font-weight: inherit; cursor: pointer; white-space: nowrap;
+}
+.sort-button:hover { color: var(--color-accent-strong); }
+.sort-button .icon { color: var(--color-muted); }
+th[aria-sort="ascending"] .sort-button, th[aria-sort="descending"] .sort-button { color: var(--color-accent-strong); }
+th[aria-sort="ascending"] .sort-button .icon, th[aria-sort="descending"] .sort-button .icon { color: inherit; }
+.num .sort-button { flex-direction: row-reverse; }
+.sort-select { display: none; }
+@container app (max-width: 699px) {
+  .sort-select { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 13px; color: var(--color-muted); }
+}
+
+/* 行番号つきの差分。左に元の行番号・新しい行番号（muted・等幅の数字・右寄せ）を足す */
+.diff__lines--numbered .diff__row { grid-template-columns: 2.5em 2.5em 1.5em minmax(0, 1fr); }
+.diff__num { padding-right: 6px; color: var(--color-muted); text-align: right; font-variant-numeric: tabular-nums; user-select: none; }
+.diff__lines--numbered .diff__skipped { margin-left: 5em; text-align: left; }
+
+/* 折れ線のグラフ。線と点は縦横の比を保たない SVG（線の太さは vector-effect で保つ）、点・目盛り・値は HTML で重ねる */
+.line-chart { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); }
+.line-chart__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.line-chart__title { margin: 0; font-size: 16px; }
+.line-chart__note { font-size: 12px; color: var(--color-muted); }
+.line-chart__body { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; }
+.line-chart__y { position: relative; width: 2.2em; font-size: 12px; color: var(--color-muted); font-variant-numeric: tabular-nums; text-align: right; }
+.line-chart__y span { position: absolute; right: 0; transform: translateY(-50%); line-height: 1; }
+.line-chart__plot { position: relative; height: 180px; }
+.line-chart__plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.line-chart__grid { stroke: var(--color-border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.line-chart__line { fill: none; stroke: var(--color-accent-strong); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.line-chart__line--prev { stroke: var(--color-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.line-chart__point { position: absolute; width: 7px; height: 7px; border: 2px solid var(--color-accent-strong); border-radius: 50%; background: var(--color-surface); transform: translate(-50%, -50%); }
+.line-chart__point--last { width: 10px; height: 10px; border: 0; background: var(--color-accent-strong); box-shadow: 0 0 0 2px var(--color-surface); }
+.line-chart__value { position: absolute; transform: translate(-100%, -150%); padding-right: 2px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.line-chart__x { display: flex; justify-content: space-between; grid-column: 2; font-size: 12px; white-space: nowrap; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.line-chart__legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.line-chart__legend li { display: inline-flex; align-items: center; gap: 6px; }
+.line-chart__swatch { width: 18px; height: 0; border-top: 2px solid var(--color-accent-strong); }
+.line-chart__swatch--prev { border-top: 2px dashed var(--color-muted); }
+
+/* ページ送り。今のページは選択肢のボタンと同じく塗らずに accent-strong の枠と輪と文字 */
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.pager__list { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.pager__link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 32px; min-height: 32px; padding: 4px 8px;
+  border: 1px solid transparent; border-radius: 8px; color: var(--color-text); font-size: 13px; font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap;
+}
+a.pager__link:hover { background: var(--color-surface); }
+.pager__link[aria-current="page"] { border-color: var(--color-accent-strong); box-shadow: inset 0 0 0 1px var(--color-accent-strong); color: var(--color-accent-strong); font-weight: 600; }
+.pager__link[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.pager__gap { min-width: 20px; color: var(--color-muted); text-align: center; }
+.pager__compact { display: none; }
+.pager__info { margin-left: auto; font-size: 12px; color: var(--color-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@container app (max-width: 599px) {
+  .pager__page { display: none; }
+  .pager__compact { display: inline-flex; }
+  .pager__prev-text, .pager__next-text { display: none; }
+}
+
+/* ログの表示（role="log"）。時刻・状態の印・本文の 3 列、中だけ縦にスクロールし、点滅するカーソルは置かない */
+.log { max-height: 16rem; overflow-y: auto; margin: 0; padding: 6px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); list-style: none; font-size: 13px; line-height: 1.6; }
+.log:focus-visible { outline-offset: 2px; }
+.log__line { display: grid; grid-template-columns: 5.2em 4.6em minmax(0, 1fr); gap: 0 10px; padding: 3px 0; }
+.log__line + .log__line { border-top: 1px solid var(--color-border); }
+.log__time { color: var(--color-muted); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; line-height: 1.8; font-variant-numeric: tabular-nums; }
+.log__state { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; }
+.log__text { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.log__state--info { color: var(--color-info); }
+.log__state--success { color: var(--color-success); }
+.log__state--warning { color: var(--color-warning); }
+.log__state--danger { color: var(--color-danger); }
+.log__state--muted { color: var(--color-muted); }
+@container app (max-width: 599px) {
+  .log__line { grid-template-columns: auto minmax(0, 1fr); }
+  .log__text { grid-column: 1 / -1; }
+}
+.log-demo__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.sort-select .button[aria-pressed="true"] { color: var(--color-accent-strong); font-weight: 600; box-shadow: inset 0 0 0 1px var(--color-accent-strong); }
 </style>
 
 <script>
@@ -1949,6 +2064,16 @@ SOFTWARE.
   </div>
   <p class="note">13px・行間 1.5、左に border の 1px の線。見出しの深さごとに 12px 字下げ。開け閉めのボタンに aria-expanded。広い画面の開閉は覚えておき、狭い画面は毎回閉じた状態から始める。</p>
 
+  <h2 class="kit-title">番号つきの目次と、今読んでいる章</h2>
+  <div class="demo-cols">
+    <nav class="toc toc--side" aria-label="目次" data-open>
+      <button type="button" class="toc__toggle" aria-expanded="true" aria-controls="js-toc-numbered" data-toc-toggle><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>目次</button>
+      <ol class="toc__list toc__list--numbered" id="js-toc-numbered"><li data-depth="0"><a href="#">土を選ぶ</a></li><li data-depth="1"><a href="#">鉢に合う土</a></li><li data-depth="1"><a href="#">庭に混ぜる土</a></li><li data-depth="0"><a href="#">植え付け</a></li><li data-depth="1"><a href="#" aria-current="location">球根の深さ</a></li><li data-depth="0"><a href="#">水やり</a></li><li data-depth="0"><a href="#">冬の支度</a></li></ol>
+    </nav>
+    <p class="field__description">押すと、押した章を今読んでいる章にする（見本）。アプリでは本文を動かすたびに、画面の上（ヘッダーの下）を過ぎた最後の見出しを今の章にする。</p>
+  </div>
+  <p class="note">手順や章のように順番に意味があるときだけ番号を付ける（1.・2.1 の形、muted・等幅の数字、幅 2.4em でそろえる）。今読んでいる章は aria-current="location" にし、太さ 600 と、左の線に重ねた 2px の accent-strong で示す（背景は塗らない）。印を動かしてもフォーカスは動かさない。</p>
+
   <h2 class="kit-title">検索のダイアログ（開いた状態の静的な見本）</h2>
   <div class="search-stage">
     <div class="search-dialog" role="dialog" aria-modal="true" aria-label="ページを検索">
@@ -1979,6 +2104,25 @@ SOFTWARE.
     </div>
   </div>
   <p class="note">上から 10vh、幅 640px（検索だけの例外）、角 14px。選んでいる行は surface の背景と左の内側の線 3px（accent-strong）。一致した語は warning-bg。下にキーの操作の説明。599px 以下は全画面にし、操作の説明を隠す。</p>
+
+  <h2 class="kit-title">コマンドの候補（検索のダイアログの中）</h2>
+  <div class="search-stage">
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="ページとコマンドを探す">
+      <div class="search-dialog__input-row">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+        <input class="search-dialog__input" id="js-cmd-input" value="" placeholder="ページを探す・コマンドを選ぶ" aria-label="ページとコマンドを探す" role="combobox" aria-expanded="true" aria-controls="js-cmd-pages js-cmd-commands" aria-autocomplete="list" aria-activedescendant="js-cmd-0">
+        <button type="button" class="search-dialog__close" aria-label="検索を閉じる"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="search-dialog__results search-dialog__results--commands">
+        <p class="command-group" id="js-cmd-pages-label">ページ</p>
+        <ul class="search-dialog__results" id="js-cmd-pages" role="listbox" aria-labelledby="js-cmd-pages-label" style="padding: 0;"><li class="command-item" id="js-cmd-0" role="option" aria-selected="true"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span class="command-item__title">庭の手入れ</span></li><li class="command-item" id="js-cmd-1" role="option" aria-selected="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span class="command-item__title">案件エーの見積もり</span></li></ul>
+        <p class="command-group" id="js-cmd-commands-label">コマンド</p>
+        <ul class="search-dialog__results" id="js-cmd-commands" role="listbox" aria-labelledby="js-cmd-commands-label" style="padding: 0;"><li class="command-item" id="js-cmd-2" role="option" aria-selected="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span class="command-item__title">新しいメモを作る</span><span class="command-item__keys" aria-hidden="true"><kbd class="kbd" data-mod-key>Ctrl</kbd><kbd class="kbd">N</kbd></span></li><li class="command-item" id="js-cmd-3" role="option" aria-selected="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg><span class="command-item__title">テーマを切り替える</span></li><li class="command-item" id="js-cmd-4" role="option" aria-selected="false"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-refresh-cw"/></svg><span class="command-item__title">一覧を読み直す</span><span class="command-item__keys" aria-hidden="true"><kbd class="kbd" data-mod-key>Ctrl</kbd><kbd class="kbd">R</kbd></span></li></ul>
+      </div>
+      <p class="search-dialog__help" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> で選ぶ <kbd>Enter</kbd> で開く・実行 <kbd>Esc</kbd> で閉じる</p>
+    </div>
+  </div>
+  <p class="note">検索のダイアログの結果を、区分の見出し（12px の muted）で「ページ」と「コマンド」に分ける。区分は ↑↓ でまたいで動く。行は 40px、アイコン 16px（muted）、選んだ行は検索の結果と同じ surface の地と左の 3px の線。キーの割り当てのあるコマンドは右端にキーの印を出す（読み上げでは重複するので aria-hidden、割り当ては設定の画面などで文として伝える）。空のときは最近使ったものとよく使うコマンドを出す。見本は入力欄で ↑↓ を押して試せる。</p>
 
   <h2 class="kit-title">項目を選ぶダイアログ（今の値つき・開いた状態の静的な見本）</h2>
   <div class="pick-stage">
@@ -2093,6 +2237,18 @@ SOFTWARE.
   </div>
   <p class="note">数字や項目を並べて比べる画面の表。13px、セルの余白 6px 8px、見出しの行は surface、数字は等幅で右寄せ。699px 以下は行ごとのカードに崩し、各セルの頭に data-label の項目名を出す。Markdown の本文の中の表は下の「本文」の表を使う。</p>
 
+  <h2 class="kit-title">表の見出しで並べ替える</h2>
+  <div class="data-table-wrap js-sort-table">
+    <div class="sort-select" role="group" aria-label="並べ替え">並べ替え:<button type="button" class="button ghost small" data-sort-key="date" aria-pressed="false">日付</button><button type="button" class="button ghost small" data-sort-key="amount" aria-pressed="true">使った額（大きい順）</button></div>
+    <table class="data-table">
+      <caption class="visually-hidden">10 月の出費（使った額の大きい順）</caption>
+      <thead><tr><th scope="col" aria-sort="none" data-sort-key="date"><button type="button" class="sort-button">日付<svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-chevrons-up-down"/></svg></button></th><th scope="col">費目</th><th scope="col">お店</th><th scope="col" class="num" aria-sort="descending" data-sort-key="amount"><button type="button" class="sort-button">使った額<svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-arrow-down"/></svg></button></th></tr></thead>
+      <tbody><tr><td data-label="日付">2026-10-03</td><td data-label="費目">食費</td><td data-label="お店">駅前の市場</td><td data-label="使った額" class="num">6,420</td></tr><tr><td data-label="日付">2026-10-18</td><td data-label="費目">庭</td><td data-label="お店">ホームセンター</td><td data-label="使った額" class="num">3,180</td></tr><tr><td data-label="日付">2026-10-11</td><td data-label="費目">本</td><td data-label="お店">商店街の古本屋</td><td data-label="使った額" class="num">2,150</td></tr><tr><td data-label="日付">2026-10-21</td><td data-label="費目">日用品</td><td data-label="お店">案件エーの帰りの薬局</td><td data-label="使った額" class="num">980</td></tr></tbody>
+    </table>
+    <p class="visually-hidden" aria-live="polite" id="js-sort-status"></p>
+  </div>
+  <p class="note">並べ替えられる列の見出しを、見出しの文字のままのボタンにする。並べ替えていない列は ChevronsUpDown（14px、muted）、並べ替えている列は ArrowUp（小さい順）・ArrowDown（大きい順）と見出しの文字を accent-strong にする。aria-sort はボタンではなく th に付ける。押すたびに小さい順 ⇔ 大きい順、ほかの列を押したらその列の既定の向きから。並べ替えたら aria-live で「使った額の大きい順に並べました」と読み上げる。699px 以下で表をカードに崩すと見出しが隠れるので、表の上に同じ並べ替えのボタンを出す。見本は押すと並べ替わる。</p>
+
   <h2 class="kit-title">割合のドーナツ</h2>
   <div class="donut-grid">
     <section class="donut-card" aria-labelledby="donut1-heading">
@@ -2113,6 +2269,21 @@ SOFTWARE.
   </div>
   <p class="note">1 周は「目安と合計の大きい方」。12 時から時計回りに、時間の多い順（「その他」と「分類なし」は最後）。弧の間は 2px 空ける。弧か凡例の行をなぞる（凡例はキーボードでフォーカスする）と、ほかを薄くして真ん中にその分類の時間と割合を出す。</p>
 
+
+  <h2 class="kit-title">折れ線のグラフ</h2>
+  <figure class="line-chart">
+    <div class="line-chart__head"><h3 class="line-chart__title">週ごとに終えたやること</h3><span class="line-chart__note">直近 8 週（件）</span></div>
+    <div class="line-chart__body" role="img" aria-label="週ごとに終えたやること。8 週前の 6 件から今週の 14 件まで増えた。前の期間は 5 件から 9 件">
+      <div class="line-chart__y" aria-hidden="true"><span style="top: 100.00%;">0</span><span style="top: 75.00%;">4</span><span style="top: 50.00%;">8</span><span style="top: 25.00%;">12</span><span style="top: 0.00%;">16</span></div>
+      <div class="line-chart__plot" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line class="line-chart__grid" x1="0" x2="100" y1="100.00" y2="100.00"/><line class="line-chart__grid" x1="0" x2="100" y1="75.00" y2="75.00"/><line class="line-chart__grid" x1="0" x2="100" y1="50.00" y2="50.00"/><line class="line-chart__grid" x1="0" x2="100" y1="25.00" y2="25.00"/><line class="line-chart__grid" x1="0" x2="100" y1="0.00" y2="0.00"/><polyline class="line-chart__line line-chart__line--prev" points="3.00,68.75 16.43,62.50 29.86,62.50 43.29,56.25 56.71,50.00 70.14,50.00 83.57,43.75 97.00,43.75"/><polyline class="line-chart__line" points="3.00,62.50 16.43,50.00 29.86,56.25 43.29,37.50 56.71,43.75 70.14,25.00 83.57,31.25 97.00,12.50"/></svg>
+        <span class="line-chart__point" style="left: 3.00%; top: 62.50%;"></span><span class="line-chart__point" style="left: 16.43%; top: 50.00%;"></span><span class="line-chart__point" style="left: 29.86%; top: 56.25%;"></span><span class="line-chart__point" style="left: 43.29%; top: 37.50%;"></span><span class="line-chart__point" style="left: 56.71%; top: 43.75%;"></span><span class="line-chart__point" style="left: 70.14%; top: 25.00%;"></span><span class="line-chart__point" style="left: 83.57%; top: 31.25%;"></span><span class="line-chart__point line-chart__point--last" style="left: 97.00%; top: 12.50%;"></span><span class="line-chart__value" style="left: 97.00%; top: 12.50%;">14 件</span>
+      </div>
+      <div class="line-chart__x" aria-hidden="true" style="position: relative; height: 1.6em;"><span style="position: absolute; left: 0;">09-07</span><span style="position: absolute; left: 56.71%; transform: translateX(-50%);">10-05</span><span style="position: absolute; right: 0;">10-26</span></div>
+    </div>
+    <figcaption><ul class="line-chart__legend"><li><span class="line-chart__swatch" aria-hidden="true"></span>今の期間</li><li><span class="line-chart__swatch line-chart__swatch--prev" aria-hidden="true"></span>前の期間（前の 8 週）</li></ul></figcaption>
+  </figure>
+  <p class="note">推移は折れ線にする。今の期間は accent-strong の 2px の線と白抜きの点、最後の点だけを塗って値を添える。比べる相手（前の期間）は muted の点線で、点は打たない。横の目盛りの線は border の 1px だけ（縦の線は引かない）。目盛りの数字と日付は 12px の muted で、日付は MM-DD。凡例で線の種類と名前を必ず出す（色だけで見分けさせない）。図全体に role="img" と、始めと終わりの値を入れた要約の aria-label。線と点は幅に合わせて伸びるが、文字は 12px のまま。</p>
   <h2 class="kit-title">Markdown の本文</h2>
   <div class="demo-cols">
     <article class="prose" aria-label="本文の見本">
@@ -2207,6 +2378,20 @@ skip_when_rain <span class="sk-punctuation">=</span> <span class="sk-constant">t
     </section>
   </div>
   <p class="note">行の背景は success-bg（追加）と danger-bg（削除）、行の頭に「＋」「－」。行の一部だけ変わったときは、変わった文字を -border の色で塗り、追加は下線・削除は取り消し線（2px）。色だけに頼らない。字体は用途で変える：文章は本文の字体（16px・1.9）、コードや設定は等幅（13px・1.6）。</p>
+
+  <h2 class="kit-title">行番号つきの差分</h2>
+  <section class="diff" aria-label="設定の差分（行番号つき）">
+    <p class="visually-hidden">1 行追加・1 行削除</p>
+    <p class="diff__summary" aria-hidden="true"><span class="diff__count--added">＋1 行</span><span class="diff__count--removed">－1 行</span></p>
+    <div class="diff__lines diff__lines--code diff__lines--numbered">
+      <p class="diff__skipped">（変わっていない 11 行）</p>
+      <p class="diff__row"><span class="diff__num" aria-hidden="true">12</span><span class="diff__num" aria-hidden="true">12</span><span class="diff__mark" aria-hidden="true"></span><span class="diff__text">[reminder]</span></p>
+      <p class="diff__row diff__row--removed"><span class="diff__num" aria-hidden="true">13</span><span class="diff__num" aria-hidden="true"></span><span class="diff__mark" aria-hidden="true">－</span><del class="diff__text"><span class="visually-hidden">削除：</span>time = "0<span class="diff__chars--removed">7:3</span>0"</del></p>
+      <p class="diff__row diff__row--added"><span class="diff__num" aria-hidden="true"></span><span class="diff__num" aria-hidden="true">13</span><span class="diff__mark" aria-hidden="true">＋</span><ins class="diff__text"><span class="visually-hidden">追加：</span>time = "0<span class="diff__chars--added">6:4</span>0"</ins></p>
+      <p class="diff__row"><span class="diff__num" aria-hidden="true">14</span><span class="diff__num" aria-hidden="true">14</span><span class="diff__mark" aria-hidden="true"></span><span class="diff__text">days = ["mon", "wed", "fri"]</span></p>
+    </div>
+  </section>
+  <p class="note">コードや設定の差分には、左に元の行番号と新しい行番号の 2 列を足す（muted・等幅の数字・右寄せ、幅 2.5em ずつ）。削除の行は元の番号だけ、追加の行は新しい番号だけ。番号は選んでコピーされないよう user-select: none、読み上げには入れない（aria-hidden）。文章の差分には付けない。</p>
 
   <h2 class="kit-title">並べ替え（ドラッグ）</h2>
   <div class="demo-cols">
@@ -2638,6 +2823,32 @@ skip_when_rain <span class="sk-punctuation">=</span> <span class="sk-constant">t
       </div>
     </div>
   </div>
+  <h2 class="kit-title">ページ送り</h2>
+  <nav class="pager" aria-label="ページ送り">
+    <ul class="pager__list">
+      <li><a class="pager__link" href="#" aria-label="前のページ"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg><span class="pager__prev-text">前へ</span></a></li>
+      <li class="pager__page"><a class="pager__link" href="#" aria-label="1 ページ目">1</a></li><li class="pager__page"><a class="pager__link" href="#" aria-current="page" aria-label="2 ページ目">2</a></li><li class="pager__page"><a class="pager__link" href="#" aria-label="3 ページ目">3</a></li><li class="pager__page pager__gap" aria-hidden="true">…</li><li class="pager__page"><a class="pager__link" href="#" aria-label="9 ページ目">9</a></li>
+      <li class="pager__compact"><span class="pager__link" aria-current="page" aria-label="9 ページ中 2 ページ目">2 / 9</span></li>
+      <li><a class="pager__link" href="#" aria-label="次のページ"><span class="pager__next-text">次へ</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+    </ul>
+    <p class="pager__info" style="margin-top: 0; margin-bottom: 0;">21–40 件目 / 172 件</p>
+  </nav>
+  <nav class="pager" aria-label="ページ送り（最初のページ）" style="margin-top: 12px;">
+    <ul class="pager__list">
+      <li><a class="pager__link" aria-disabled="true" aria-label="前のページ（最初のページです）"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg><span class="pager__prev-text">前へ</span></a></li>
+      <li class="pager__page"><a class="pager__link" href="#" aria-current="page" aria-label="1 ページ目">1</a></li><li class="pager__page"><a class="pager__link" href="#" aria-label="2 ページ目">2</a></li><li class="pager__page"><a class="pager__link" href="#" aria-label="3 ページ目">3</a></li>
+      <li class="pager__compact"><span class="pager__link" aria-current="page" aria-label="3 ページ中 1 ページ目">1 / 3</span></li>
+      <li><a class="pager__link" href="#" aria-label="次のページ"><span class="pager__next-text">次へ</span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+    </ul>
+    <p class="pager__info" style="margin-top: 0; margin-bottom: 0;">1–20 件目 / 48 件</p>
+  </nav>
+  <p class="note">一覧の下に置く。前へ・番号・次へを 32px のリンクで並べ、今のページは aria-current="page" にして、塗らずに accent-strong の枠と内側の 1px の輪と文字・太さ 600。番号は先頭・今の前後・末尾だけを出し、間は「…」。右に「21–40 件目 / 172 件」（12px の muted・等幅の数字）。最初と最後のページでは前へ・次へを aria-disabled にして opacity 0.55（フォーカスが外れないよう disabled にしない）。599px 以下では番号を隠し「前・2 / 9・次」にする。ページは URL に残す（?page=2）。</p>
+
+  <h2 class="kit-title">ログの表示</h2>
+  <ol class="log" id="js-log" role="log" aria-label="処理の記録" tabindex="0"><li class="log__line"><time class="log__time" datetime="2026-10-23T09:40:02">09:40:02</time><span class="log__state log__state--info"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>情報</span><span class="log__text">作業を始めた（12 件）</span></li><li class="log__line"><time class="log__time" datetime="2026-10-23T09:41:15">09:41:15</time><span class="log__state log__state--success"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>成功</span><span class="log__text">案件エーの見積もりを送った</span></li><li class="log__line"><time class="log__time" datetime="2026-10-23T09:43:48">09:43:48</time><span class="log__state log__state--warning"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>注意</span><span class="log__text">書き出しの容量が上限に近い（88%）</span></li><li class="log__line"><time class="log__time" datetime="2026-10-23T09:44:03">09:44:03</time><span class="log__state log__state--danger"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>失敗</span><span class="log__text">https://example.com/ に接続できなかった。あとでもう一度試す</span></li><li class="log__line"><time class="log__time" datetime="2026-10-23T09:44:10">09:44:10</time><span class="log__state log__state--muted"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>待ち</span><span class="log__text">確認を待っている</span></li></ol>
+  <div class="log-demo__bar"><button type="button" class="button secondary small" id="js-log-add"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>1 行足す</button><span class="field__description">一番下を見ているときだけ、足した行まで送る</span></div>
+  <p class="note">処理の記録を時刻の順に下へ足していく。役割は role="log"（足した行が控えめに読み上げられる）。1 行は「時刻（等幅 12px の muted、秒まで）・状態の印（Lucide のアイコン 14px と名前、役割の色）・本文（13px、折り返す）」。箱は border・角 8px・surface で、中だけを縦にスクロールし（最大 16rem）、tabindex="0" でキーボードでも動かせる。一番下を見ているときだけ新しい行まで送り、上を読んでいる間は動かさない。点滅するカーソルや動いている印は置かない。599px 以下では本文を次の段に回す。</p>
+
 </main>
 </div>
 
@@ -3675,5 +3886,110 @@ skip_when_rain <span class="sk-punctuation">=</span> <span class="sk-constant">t
   cancel.addEventListener("click", function () { stop("録音を捨てました"); });
 })();
 </script>
+<script>
+// 番号つきの目次・コマンドの候補・表の並べ替え・ページ送り・ログの見本の動き（アプリでは React と React Aria の部品が行う）
+(() => {
+  // 修飾キー: Mac では ⌘ にする
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+    document.querySelectorAll("[data-mod-key]").forEach((key) => { key.textContent = "⌘"; });
+  }
+
+  // 番号つきの目次: 押した章を今読んでいる章にする
+  const toc = document.getElementById("js-toc-numbered");
+  toc?.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (link === null) return;
+    event.preventDefault();
+    toc.querySelectorAll("a").forEach((item) => {
+      if (item === link) item.setAttribute("aria-current", "location");
+      else item.removeAttribute("aria-current");
+    });
+  });
+
+  // コマンドの候補: 入力欄にフォーカスを置いたまま、↑↓ で区分をまたいで選ぶ
+  const cmd_input = document.getElementById("js-cmd-input");
+  if (cmd_input !== null) {
+    const options = [...document.querySelectorAll(".command-item")];
+    const select = (option) => {
+      options.forEach((item) => item.setAttribute("aria-selected", String(item === option)));
+      cmd_input.setAttribute("aria-activedescendant", option.id);
+      option.scrollIntoView({ block: "nearest" });
+    };
+    cmd_input.addEventListener("keydown", (event) => {
+      if (event.isComposing) return;
+      const index = options.findIndex((item) => item.getAttribute("aria-selected") === "true");
+      const next = { ArrowDown: Math.min(options.length - 1, index + 1), ArrowUp: Math.max(0, index - 1) }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(options[next]);
+    });
+    options.forEach((option) => option.addEventListener("mouseenter", () => select(option)));
+  }
+
+  // 表の並べ替え: 見出しのボタン（と狭い幅の上のボタン）で並べ替える
+  document.querySelectorAll(".js-sort-table").forEach((wrap) => {
+    const tbody = wrap.querySelector("tbody");
+    const status = wrap.querySelector("[aria-live]");
+    const labels = { date: "日付", amount: "使った額" };
+    const directions = { date: { ascending: "古い順", descending: "新しい順" }, amount: { ascending: "小さい順", descending: "大きい順" } };
+    const first = { date: "ascending", amount: "descending" };
+    const value_of = (row, key) => key === "date" ? row.cells[0].textContent : Number(row.cells[3].textContent.replace(/,/g, ""));
+    const sort_by = (key) => {
+      const th = wrap.querySelector(`th[data-sort-key="${key}"]`);
+      const current = th.getAttribute("aria-sort");
+      const next = current === "none" ? first[key] : (current === "ascending" ? "descending" : "ascending");
+      wrap.querySelectorAll("th[data-sort-key]").forEach((cell) => {
+        const sort = cell === th ? next : "none";
+        cell.setAttribute("aria-sort", sort);
+        cell.querySelector("use").setAttribute("href", { none: "#i-chevrons-up-down", ascending: "#i-arrow-up", descending: "#i-arrow-down" }[sort]);
+      });
+      const rows = [...tbody.rows].sort((a, b) => {
+        const x = value_of(a, key);
+        const y = value_of(b, key);
+        const order = x < y ? -1 : (x > y ? 1 : 0);
+        return next === "ascending" ? order : -order;
+      });
+      tbody.append(...rows);
+      const text = `${labels[key]}の${directions[key][next]}`;
+      wrap.querySelectorAll(".sort-select [data-sort-key]").forEach((button) => {
+        const pressed = button.dataset.sortKey === key;
+        button.setAttribute("aria-pressed", String(pressed));
+        button.textContent = pressed ? `${labels[button.dataset.sortKey]}（${directions[key][next]}）` : labels[button.dataset.sortKey];
+      });
+      wrap.querySelector("caption").textContent = `10 月の出費（${text}）`;
+      if (status !== null) status.textContent = `${text}に並べました`;
+    };
+    wrap.addEventListener("click", (event) => {
+      const target = event.target.closest(".sort-button, .sort-select [data-sort-key]");
+      if (target === null) return;
+      sort_by(target.dataset.sortKey ?? target.closest("th").dataset.sortKey);
+    });
+  });
+
+  // ページ送り: 見本なので移らない
+  document.querySelectorAll(".pager a").forEach((link) => link.addEventListener("click", (event) => event.preventDefault()));
+
+  // ログ: 1 行足す。一番下を見ているときだけ送る
+  const log = document.getElementById("js-log");
+  const add = document.getElementById("js-log-add");
+  if (log !== null && add !== null) {
+    const template = log.querySelector(".log__line:nth-child(2)");
+    let count = 0;
+    add.addEventListener("click", () => {
+      const at_bottom = log.scrollHeight - log.scrollTop - log.clientHeight < 8;
+      count += 1;
+      const line = template.cloneNode(true);
+      const seconds = String(20 + count).padStart(2, "0");
+      const time = line.querySelector("time");
+      time.textContent = `09:45:${seconds}`;
+      time.setAttribute("datetime", `2026-10-23T09:45:${seconds}`);
+      line.querySelector(".log__text").textContent = `#${1233 + count} を保存した`;
+      log.append(line);
+      if (at_bottom) log.scrollTop = log.scrollHeight;
+    });
+  }
+})();
+</script>
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true"><symbol id="i-chevrons-up-down" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol></svg>
 </body>
 </html>
