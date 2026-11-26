@@ -1,0 +1,2449 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大きな画面の組み立ての見本</title>
+<style>
+/* tokens/themes.css と同じ値（souan の値を変えたらここも同じにすること） */
+/* @tokens:themes */
+/* souan の 14 テーマ。画面では必ずこの変数を使い、色を直接書かないこと。
+   値を変えるときは tokens/palette.json と samples/*.html のインラインの値も同じにすること */
+
+/* 白紙（既定） */
+:root,
+:root[data-theme="hakushi"] {
+  color-scheme: light;
+  --color-accent: #859a93;
+  --color-accent-strong: #5e736c;
+  --color-on-accent-strong: #fffcf7;
+  --color-base: #fffcf7;
+  --color-surface: #f9f6f0;
+  --color-border: #e7e3dc;
+  --color-text: #544739;
+  --color-muted: #766959;
+  --color-success: #56704b;
+  --color-success-bg: #edf2e6;
+  --color-success-border: #b9c9ae;
+  --color-warning: #85651c;
+  --color-warning-bg: #f8f0da;
+  --color-warning-border: #dcc48a;
+  --color-danger: #a04a3e;
+  --color-danger-bg: #f8e7e2;
+  --color-danger-border: #ddaa9f;
+  --color-info: #4d6a84;
+  --color-info-bg: #e8eef3;
+  --color-info-border: #a9bccd;
+  --color-on-danger: #fffcf7;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #544739;
+  --shiki-background: #f9f6f0;
+  --shiki-token-constant: #85651c;
+  --shiki-token-string: #56704b;
+  --shiki-token-comment: #766959;
+  --shiki-token-keyword: #7b4570;
+  --shiki-token-parameter: #544739;
+  --shiki-token-function: #4d6a84;
+  --shiki-token-string-expression: #56704b;
+  --shiki-token-punctuation: #766959;
+  --shiki-token-link: #4d6a84;
+  --shiki-token-inserted: #56704b;
+  --shiki-token-deleted: #a04a3e;
+  --shiki-token-changed: #85651c;
+}
+
+/* 半紙 */
+:root[data-theme="hanshi"] {
+  color-scheme: light;
+  --color-accent: #859a93;
+  --color-accent-strong: #5b7069;
+  --color-on-accent-strong: #faf6ef;
+  --color-base: #faf6ef;
+  --color-surface: #f4f0e9;
+  --color-border: #e3ded6;
+  --color-text: #544739;
+  --color-muted: #766959;
+  --color-success: #556e4a;
+  --color-success-bg: #e8ecde;
+  --color-success-border: #b4c3a6;
+  --color-warning: #83631c;
+  --color-warning-bg: #f3ead2;
+  --color-warning-border: #d7be82;
+  --color-danger: #a04a3e;
+  --color-danger-bg: #f3e1da;
+  --color-danger-border: #d8a497;
+  --color-info: #4c6982;
+  --color-info-bg: #e3e8eb;
+  --color-info-border: #a4b6c5;
+  --color-on-danger: #faf6ef;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #544739;
+  --shiki-background: #f4f0e9;
+  --shiki-token-constant: #83631c;
+  --shiki-token-string: #556e4a;
+  --shiki-token-comment: #766959;
+  --shiki-token-keyword: #7b4570;
+  --shiki-token-parameter: #544739;
+  --shiki-token-function: #4c6982;
+  --shiki-token-string-expression: #556e4a;
+  --shiki-token-punctuation: #766959;
+  --shiki-token-link: #4c6982;
+  --shiki-token-inserted: #556e4a;
+  --shiki-token-deleted: #a04a3e;
+  --shiki-token-changed: #83631c;
+}
+
+/* 鳥の子 */
+:root[data-theme="torinoko"] {
+  color-scheme: light;
+  --color-accent: #859a93;
+  --color-accent-strong: #586d66;
+  --color-on-accent-strong: #f6f1e7;
+  --color-base: #f6f1e7;
+  --color-surface: #f0ebe1;
+  --color-border: #dfd9cf;
+  --color-text: #544739;
+  --color-muted: #746757;
+  --color-success: #546c49;
+  --color-success-bg: #e4e7d6;
+  --color-success-border: #b0be9e;
+  --color-warning: #7f5f1c;
+  --color-warning-bg: #efe5ca;
+  --color-warning-border: #d3b97a;
+  --color-danger: #9c483c;
+  --color-danger-bg: #efdcd2;
+  --color-danger-border: #d49f8f;
+  --color-info: #49667c;
+  --color-info-bg: #dfe3e3;
+  --color-info-border: #a0b1bd;
+  --color-on-danger: #f6f1e7;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #544739;
+  --shiki-background: #f0ebe1;
+  --shiki-token-constant: #7f5f1c;
+  --shiki-token-string: #546c49;
+  --shiki-token-comment: #746757;
+  --shiki-token-keyword: #7b4570;
+  --shiki-token-parameter: #544739;
+  --shiki-token-function: #49667c;
+  --shiki-token-string-expression: #546c49;
+  --shiki-token-punctuation: #746757;
+  --shiki-token-link: #49667c;
+  --shiki-token-inserted: #546c49;
+  --shiki-token-deleted: #9c483c;
+  --shiki-token-changed: #7f5f1c;
+}
+
+/* 生成り */
+:root[data-theme="kinari"] {
+  color-scheme: light;
+  --color-accent: #859a93;
+  --color-accent-strong: #556a63;
+  --color-on-accent-strong: #f1ebdf;
+  --color-base: #f1ebdf;
+  --color-surface: #ece5d9;
+  --color-border: #dbd4c8;
+  --color-text: #544739;
+  --color-muted: #706353;
+  --color-success: #526847;
+  --color-success-bg: #dfe1ce;
+  --color-success-border: #abb896;
+  --color-warning: #7b5b1c;
+  --color-warning-bg: #eadfc2;
+  --color-warning-border: #ceb372;
+  --color-danger: #964539;
+  --color-danger-bg: #ead6ca;
+  --color-danger-border: #cf9987;
+  --color-info: #466376;
+  --color-info-bg: #dadddb;
+  --color-info-border: #9babb5;
+  --color-on-danger: #f1ebdf;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #544739;
+  --shiki-background: #ece5d9;
+  --shiki-token-constant: #7b5b1c;
+  --shiki-token-string: #526847;
+  --shiki-token-comment: #706353;
+  --shiki-token-keyword: #7b4570;
+  --shiki-token-parameter: #544739;
+  --shiki-token-function: #466376;
+  --shiki-token-string-expression: #526847;
+  --shiki-token-punctuation: #706353;
+  --shiki-token-link: #466376;
+  --shiki-token-inserted: #526847;
+  --shiki-token-deleted: #964539;
+  --shiki-token-changed: #7b5b1c;
+}
+
+/* 和紙 */
+:root[data-theme="washi"] {
+  color-scheme: light;
+  --color-accent: #859a93;
+  --color-accent-strong: #51665f;
+  --color-on-accent-strong: #ece4d6;
+  --color-base: #ece4d6;
+  --color-surface: #e7dfd1;
+  --color-border: #d7cec0;
+  --color-text: #544739;
+  --color-muted: #6d6050;
+  --color-success: #4f6244;
+  --color-success-bg: #dadac5;
+  --color-success-border: #a6b18d;
+  --color-warning: #77571c;
+  --color-warning-bg: #e5d8b9;
+  --color-warning-border: #c9ac69;
+  --color-danger: #904236;
+  --color-danger-bg: #e5cfc1;
+  --color-danger-border: #ca927e;
+  --color-info: #425f6e;
+  --color-info-bg: #d5d6d2;
+  --color-info-border: #96a4ac;
+  --color-on-danger: #ece4d6;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #544739;
+  --shiki-background: #e7dfd1;
+  --shiki-token-constant: #77571c;
+  --shiki-token-string: #4f6244;
+  --shiki-token-comment: #6d6050;
+  --shiki-token-keyword: #7b4570;
+  --shiki-token-parameter: #544739;
+  --shiki-token-function: #425f6e;
+  --shiki-token-string-expression: #4f6244;
+  --shiki-token-punctuation: #6d6050;
+  --shiki-token-link: #425f6e;
+  --shiki-token-inserted: #4f6244;
+  --shiki-token-deleted: #904236;
+  --shiki-token-changed: #77571c;
+}
+
+/* 古紙 */
+:root[data-theme="koshi"] {
+  color-scheme: light;
+  --color-accent: #859a93;
+  --color-accent-strong: #4d625b;
+  --color-on-accent-strong: #e6ddcd;
+  --color-base: #e6ddcd;
+  --color-surface: #e1d8c8;
+  --color-border: #d2c8b8;
+  --color-text: #544739;
+  --color-muted: #685b4b;
+  --color-success: #4d5e42;
+  --color-success-bg: #d4d3bc;
+  --color-success-border: #a0aa84;
+  --color-warning: #73541c;
+  --color-warning-bg: #dfd1b0;
+  --color-warning-border: #c3a560;
+  --color-danger: #8a3f33;
+  --color-danger-bg: #dfc8b8;
+  --color-danger-border: #c48b75;
+  --color-info: #3e5b66;
+  --color-info-bg: #cfcfc9;
+  --color-info-border: #909da3;
+  --color-on-danger: #e6ddcd;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #544739;
+  --shiki-background: #e1d8c8;
+  --shiki-token-constant: #73541c;
+  --shiki-token-string: #4d5e42;
+  --shiki-token-comment: #685b4b;
+  --shiki-token-keyword: #7b4570;
+  --shiki-token-parameter: #544739;
+  --shiki-token-function: #3e5b66;
+  --shiki-token-string-expression: #4d5e42;
+  --shiki-token-punctuation: #685b4b;
+  --shiki-token-link: #3e5b66;
+  --shiki-token-inserted: #4d5e42;
+  --shiki-token-deleted: #8a3f33;
+  --shiki-token-changed: #73541c;
+}
+
+/* 墨 */
+:root[data-theme="sumi"] {
+  color-scheme: light;
+  --color-accent: #5f776f;
+  --color-accent-strong: #3a524a;
+  --color-on-accent-strong: #fffcf7;
+  --color-base: #fffcf7;
+  --color-surface: #f3eee5;
+  --color-border: #c8beaf;
+  --color-text: #2b241d;
+  --color-muted: #5a4e41;
+  --color-success: #3a5a2f;
+  --color-success-bg: #e6eedc;
+  --color-success-border: #93ad85;
+  --color-warning: #6a4d0d;
+  --color-warning-bg: #f5e9c8;
+  --color-warning-border: #c4a050;
+  --color-danger: #8a3125;
+  --color-danger-bg: #f6dcd4;
+  --color-danger-border: #c98678;
+  --color-info: #2f4f6b;
+  --color-info-bg: #dde7f0;
+  --color-info-border: #86a0b8;
+  --color-on-danger: #fffcf7;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #2b241d;
+  --shiki-background: #f3eee5;
+  --shiki-token-constant: #6a4d0d;
+  --shiki-token-string: #3a5a2f;
+  --shiki-token-comment: #5a4e41;
+  --shiki-token-keyword: #6a3460;
+  --shiki-token-parameter: #2b241d;
+  --shiki-token-function: #2f4f6b;
+  --shiki-token-string-expression: #3a5a2f;
+  --shiki-token-punctuation: #5a4e41;
+  --shiki-token-link: #2f4f6b;
+  --shiki-token-inserted: #3a5a2f;
+  --shiki-token-deleted: #8a3125;
+  --shiki-token-changed: #6a4d0d;
+}
+
+/* 色紙 */
+:root[data-theme="irogami"] {
+  color-scheme: light;
+  --color-accent: #3d8a76;
+  --color-accent-strong: #1d6654;
+  --color-on-accent-strong: #fffdf8;
+  --color-base: #fffdf8;
+  --color-surface: #f6f1e8;
+  --color-border: #d3c9ba;
+  --color-text: #2e261e;
+  --color-muted: #5d5143;
+  --color-success: #2d6a27;
+  --color-success-bg: #e2f0da;
+  --color-success-border: #86bd7c;
+  --color-warning: #7f5300;
+  --color-warning-bg: #fbeac0;
+  --color-warning-border: #dcac45;
+  --color-danger: #a82d1d;
+  --color-danger-bg: #fbdfd8;
+  --color-danger-border: #e48b7a;
+  --color-info: #1d5b94;
+  --color-info-bg: #dbe9f6;
+  --color-info-border: #7eaad6;
+  --color-on-danger: #fffdf8;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #2e261e;
+  --shiki-background: #f6f1e8;
+  --shiki-token-constant: #7f5300;
+  --shiki-token-string: #2d6a27;
+  --shiki-token-comment: #5d5143;
+  --shiki-token-keyword: #862c78;
+  --shiki-token-parameter: #2e261e;
+  --shiki-token-function: #1d5b94;
+  --shiki-token-string-expression: #2d6a27;
+  --shiki-token-punctuation: #5d5143;
+  --shiki-token-link: #1d5b94;
+  --shiki-token-inserted: #2d6a27;
+  --shiki-token-deleted: #a82d1d;
+  --shiki-token-changed: #7f5300;
+}
+
+/* 夜更かし */
+:root[data-theme="yofukashi"] {
+  color-scheme: dark;
+  --color-accent: #859a93;
+  --color-accent-strong: #a3b7b0;
+  --color-on-accent-strong: #221e1a;
+  --color-base: #2b2621;
+  --color-surface: #352f29;
+  --color-border: #4a423a;
+  --color-text: #e8dfd2;
+  --color-muted: #b3a696;
+  --color-success: #a8c29a;
+  --color-success-bg: #2f3829;
+  --color-success-border: #4e6045;
+  --color-warning: #d8b869;
+  --color-warning-bg: #3b3222;
+  --color-warning-border: #6a5a31;
+  --color-danger: #e49c90;
+  --color-danger-bg: #42292a;
+  --color-danger-border: #74463f;
+  --color-info: #9fb8ce;
+  --color-info-bg: #28323c;
+  --color-info-border: #475b6e;
+  --color-on-danger: #221e1a;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #e8dfd2;
+  --shiki-background: #352f29;
+  --shiki-token-constant: #d8b869;
+  --shiki-token-string: #a8c29a;
+  --shiki-token-comment: #b3a696;
+  --shiki-token-keyword: #d4a8c9;
+  --shiki-token-parameter: #e8dfd2;
+  --shiki-token-function: #9fb8ce;
+  --shiki-token-string-expression: #a8c29a;
+  --shiki-token-punctuation: #b3a696;
+  --shiki-token-link: #9fb8ce;
+  --shiki-token-inserted: #a8c29a;
+  --shiki-token-deleted: #e49c90;
+  --shiki-token-changed: #d8b869;
+}
+
+/* 漆 */
+:root[data-theme="urushi"] {
+  color-scheme: dark;
+  --color-accent: #8fb0a5;
+  --color-accent-strong: #b7d3c9;
+  --color-on-accent-strong: #17130f;
+  --color-base: #17130f;
+  --color-surface: #231e19;
+  --color-border: #51473c;
+  --color-text: #f7f1e7;
+  --color-muted: #cbbfae;
+  --color-success: #b6daa4;
+  --color-success-bg: #1f2c1a;
+  --color-success-border: #4f7043;
+  --color-warning: #f1cf75;
+  --color-warning-bg: #2f2612;
+  --color-warning-border: #7a6224;
+  --color-danger: #f4a798;
+  --color-danger-bg: #3b1b17;
+  --color-danger-border: #8a4a40;
+  --color-info: #abcdec;
+  --color-info-bg: #192735;
+  --color-info-border: #4a6a8a;
+  --color-on-danger: #17130f;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #f7f1e7;
+  --shiki-background: #231e19;
+  --shiki-token-constant: #f1cf75;
+  --shiki-token-string: #b6daa4;
+  --shiki-token-comment: #cbbfae;
+  --shiki-token-keyword: #e2b4d6;
+  --shiki-token-parameter: #f7f1e7;
+  --shiki-token-function: #abcdec;
+  --shiki-token-string-expression: #b6daa4;
+  --shiki-token-punctuation: #cbbfae;
+  --shiki-token-link: #abcdec;
+  --shiki-token-inserted: #b6daa4;
+  --shiki-token-deleted: #f4a798;
+  --shiki-token-changed: #f1cf75;
+}
+
+/* 藍 */
+:root[data-theme="ai"] {
+  color-scheme: dark;
+  --color-accent: #8fb0a5;
+  --color-accent-strong: #b7d3c9;
+  --color-on-accent-strong: #111722;
+  --color-base: #111722;
+  --color-surface: #1a2230;
+  --color-border: #3d4a5e;
+  --color-text: #f2efe8;
+  --color-muted: #bcc3cf;
+  --color-success: #b3d9a6;
+  --color-success-bg: #18291f;
+  --color-success-border: #456c4f;
+  --color-warning: #f0cf7a;
+  --color-warning-bg: #2a2618;
+  --color-warning-border: #76632c;
+  --color-danger: #f5a99c;
+  --color-danger-bg: #33191d;
+  --color-danger-border: #874a4b;
+  --color-info: #a9cdf0;
+  --color-info-bg: #16263b;
+  --color-info-border: #46699a;
+  --color-on-danger: #111722;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #f2efe8;
+  --shiki-background: #1a2230;
+  --shiki-token-constant: #f0cf7a;
+  --shiki-token-string: #b3d9a6;
+  --shiki-token-comment: #bcc3cf;
+  --shiki-token-keyword: #dcb6e0;
+  --shiki-token-parameter: #f2efe8;
+  --shiki-token-function: #a9cdf0;
+  --shiki-token-string-expression: #b3d9a6;
+  --shiki-token-punctuation: #bcc3cf;
+  --shiki-token-link: #a9cdf0;
+  --shiki-token-inserted: #b3d9a6;
+  --shiki-token-deleted: #f5a99c;
+  --shiki-token-changed: #f0cf7a;
+}
+
+/* 深緑 */
+:root[data-theme="fukamidori"] {
+  color-scheme: dark;
+  --color-accent: #93b5a8;
+  --color-accent-strong: #bbd8cc;
+  --color-on-accent-strong: #101914;
+  --color-base: #101914;
+  --color-surface: #18231d;
+  --color-border: #3b4d42;
+  --color-text: #f1f0e6;
+  --color-muted: #bfc8bd;
+  --color-success: #b8dca2;
+  --color-success-bg: #1a2c18;
+  --color-success-border: #4b7243;
+  --color-warning: #f0cf73;
+  --color-warning-bg: #29270f;
+  --color-warning-border: #756424;
+  --color-danger: #f5a898;
+  --color-danger-bg: #331b16;
+  --color-danger-border: #874b40;
+  --color-info: #a8cdea;
+  --color-info-bg: #14252e;
+  --color-info-border: #456a80;
+  --color-on-danger: #101914;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #f1f0e6;
+  --shiki-background: #18231d;
+  --shiki-token-constant: #f0cf73;
+  --shiki-token-string: #b8dca2;
+  --shiki-token-comment: #bfc8bd;
+  --shiki-token-keyword: #e0b4d4;
+  --shiki-token-parameter: #f1f0e6;
+  --shiki-token-function: #a8cdea;
+  --shiki-token-string-expression: #b8dca2;
+  --shiki-token-punctuation: #bfc8bd;
+  --shiki-token-link: #a8cdea;
+  --shiki-token-inserted: #b8dca2;
+  --shiki-token-deleted: #f5a898;
+  --shiki-token-changed: #f0cf73;
+}
+
+/* 消し炭 */
+:root[data-theme="keshizumi"] {
+  color-scheme: dark;
+  --color-accent: #8fb0a5;
+  --color-accent-strong: #b7d3c9;
+  --color-on-accent-strong: #171717;
+  --color-base: #171717;
+  --color-surface: #222221;
+  --color-border: #4a4946;
+  --color-text: #f5f3ee;
+  --color-muted: #c4c1ba;
+  --color-success: #b6daa4;
+  --color-success-bg: #1e2a1a;
+  --color-success-border: #4d6c43;
+  --color-warning: #f1cf75;
+  --color-warning-bg: #2c2614;
+  --color-warning-border: #776226;
+  --color-danger: #f4a798;
+  --color-danger-bg: #361c19;
+  --color-danger-border: #874b42;
+  --color-info: #abcdec;
+  --color-info-bg: #18242f;
+  --color-info-border: #486886;
+  --color-on-danger: #171717;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #f5f3ee;
+  --shiki-background: #222221;
+  --shiki-token-constant: #f1cf75;
+  --shiki-token-string: #b6daa4;
+  --shiki-token-comment: #c4c1ba;
+  --shiki-token-keyword: #e2b4d6;
+  --shiki-token-parameter: #f5f3ee;
+  --shiki-token-function: #abcdec;
+  --shiki-token-string-expression: #b6daa4;
+  --shiki-token-punctuation: #c4c1ba;
+  --shiki-token-link: #abcdec;
+  --shiki-token-inserted: #b6daa4;
+  --shiki-token-deleted: #f4a798;
+  --shiki-token-changed: #f1cf75;
+}
+
+/* 葡萄 */
+:root[data-theme="budou"] {
+  color-scheme: dark;
+  --color-accent: #8fb0a5;
+  --color-accent-strong: #b7d3c9;
+  --color-on-accent-strong: #1b1219;
+  --color-base: #1b1219;
+  --color-surface: #261b24;
+  --color-border: #54434f;
+  --color-text: #f6efea;
+  --color-muted: #cdbec8;
+  --color-success: #b6daa4;
+  --color-success-bg: #1f2a1b;
+  --color-success-border: #4f6d45;
+  --color-warning: #f1cf75;
+  --color-warning-bg: #2f2514;
+  --color-warning-border: #7a6127;
+  --color-danger: #f6a99b;
+  --color-danger-bg: #3a1a1c;
+  --color-danger-border: #8c4a4a;
+  --color-info: #b0cbec;
+  --color-info-bg: #1d2234;
+  --color-info-border: #4e6489;
+  --color-on-danger: #1b1219;
+  /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+  --shiki-foreground: #f6efea;
+  --shiki-background: #261b24;
+  --shiki-token-constant: #f1cf75;
+  --shiki-token-string: #b6daa4;
+  --shiki-token-comment: #cdbec8;
+  --shiki-token-keyword: #ecbbe0;
+  --shiki-token-parameter: #f6efea;
+  --shiki-token-function: #b0cbec;
+  --shiki-token-string-expression: #b6daa4;
+  --shiki-token-punctuation: #cdbec8;
+  --shiki-token-link: #b0cbec;
+  --shiki-token-inserted: #b6daa4;
+  --shiki-token-deleted: #f6a99b;
+  --shiki-token-changed: #f1cf75;
+}
+
+/* テーマを選んでいないときは OS の設定に合わせる */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-accent: #859a93;
+    --color-accent-strong: #a3b7b0;
+    --color-on-accent-strong: #221e1a;
+    --color-base: #2b2621;
+    --color-surface: #352f29;
+    --color-border: #4a423a;
+    --color-text: #e8dfd2;
+    --color-muted: #b3a696;
+    --color-success: #a8c29a;
+    --color-success-bg: #2f3829;
+    --color-success-border: #4e6045;
+    --color-warning: #d8b869;
+    --color-warning-bg: #3b3222;
+    --color-warning-border: #6a5a31;
+    --color-danger: #e49c90;
+    --color-danger-bg: #42292a;
+    --color-danger-border: #74463f;
+    --color-info: #9fb8ce;
+    --color-info-bg: #28323c;
+    --color-info-border: #475b6e;
+    --color-on-danger: #221e1a;
+    /* コードの色分け（Shiki の CSS 変数テーマ）。背景はサーフェス、文字の色はすべて背景の上で 4.5 以上 */
+    --shiki-foreground: #e8dfd2;
+    --shiki-background: #352f29;
+    --shiki-token-constant: #d8b869;
+    --shiki-token-string: #a8c29a;
+    --shiki-token-comment: #b3a696;
+    --shiki-token-keyword: #d4a8c9;
+    --shiki-token-parameter: #e8dfd2;
+    --shiki-token-function: #9fb8ce;
+    --shiki-token-string-expression: #a8c29a;
+    --shiki-token-punctuation: #b3a696;
+    --shiki-token-link: #9fb8ce;
+    --shiki-token-inserted: #a8c29a;
+    --shiki-token-deleted: #e49c90;
+    --shiki-token-changed: #d8b869;
+  }
+}
+/* @end:themes */
+/* @tokens:extra-colors */
+/* その他の配色（30 色）。要素に data-extra-color="<key>" を付けると --extra-bg / --extra-border / --extra-text / --extra-dot / --extra-fill / --extra-on-fill が決まる。
+   暗いテーマ（夜更かし・漆・藍・深緑・消し炭・葡萄。テーマを選ばずに OS がダークのときも）では dark の組に切り替わる。tokens/themes.css と一緒に読み込むこと */
+
+[data-extra-color="deep-002"] { --extra-bg: #f6d6de; --extra-border: #d199a7; --extra-text: #743649; --extra-dot: #7f3d51; --extra-fill: #7f3d51; --extra-on-fill: #fffcf7; } /* 小豆鼠 */
+[data-extra-color="mid-002"] { --extra-bg: #ffe0e7; --extra-border: #e3acba; --extra-text: #723849; --extra-dot: #ac697c; --extra-fill: #a46174; --extra-on-fill: #fffcf7; } /* 梅鼠 */
+[data-extra-color="pale-002"] { --extra-bg: #ffe8f0; --extra-border: #fbbdcd; --extra-text: #753549; --extra-dot: #df90a6; --extra-fill: #df90a6; --extra-on-fill: #2b2621; } /* 桜鼠 */
+[data-extra-color="deep-055"] { --extra-bg: #f8d9c4; --extra-border: #d49d78; --extra-text: #773a00; --extra-dot: #824102; --extra-fill: #824102; --extra-on-fill: #fffcf7; } /* 樺茶 */
+[data-extra-color="mid-055"] { --extra-bg: #ffe3d0; --extra-border: #e6b18d; --extra-text: #753b07; --extra-dot: #b06e3e; --extra-fill: #a76535; --extra-on-fill: #fffcf7; } /* 胡桃 */
+[data-extra-color="pale-055"] { --extra-bg: #ffebd6; --extra-border: #fec29a; --extra-text: #793900; --extra-dot: #e39660; --extra-fill: #e39660; --extra-on-fill: #2b2621; } /* 洗柿 */
+[data-extra-color="deep-108"] { --extra-bg: #e2e2c3; --extra-border: #afaf76; --extra-text: #535000; --extra-dot: #5b5900; --extra-fill: #5b5900; --extra-on-fill: #fffcf7; } /* 鶯茶 */
+[data-extra-color="mid-108"] { --extra-bg: #ebeccf; --extra-border: #c2c28b; --extra-text: #525000; --extra-dot: #86843a; --extra-fill: #7a782d; --extra-on-fill: #fffcf7; } /* 柳茶 */
+[data-extra-color="pale-108"] { --extra-bg: #f5f5d4; --extra-border: #d6d698; --extra-text: #535000; --extra-dot: #b1b05c; --extra-fill: #b1b05c; --extra-on-fill: #2b2621; } /* 裏柳 */
+[data-extra-color="deep-158"] { --extra-bg: #cde7d7; --extra-border: #88b89b; --extra-text: #1a5b3b; --extra-dot: #1f6442; --extra-fill: #1f6442; --extra-on-fill: #fffcf7; } /* 常磐 */
+[data-extra-color="mid-158"] { --extra-bg: #d8f1e1; --extra-border: #9ccbae; --extra-text: #1e5a3c; --extra-dot: #52906d; --extra-fill: #5b9a76; --extra-on-fill: #2b2621; } /* 青竹 */
+[data-extra-color="pale-158"] { --extra-bg: #dffbe9; --extra-border: #abdfc0; --extra-text: #145b3a; --extra-dot: #76bd94; --extra-fill: #76bd94; --extra-on-fill: #2b2621; } /* 白緑 */
+[data-extra-color="deep-190"] { --extra-bg: #c6e8e5; --extra-border: #78b9b4; --extra-text: #005b57; --extra-dot: #006460; --extra-fill: #006460; --extra-on-fill: #fffcf7; } /* 錆納戸 */
+[data-extra-color="mid-190"] { --extra-bg: #d1f1ee; --extra-border: #8ecbc7; --extra-text: #005a57; --extra-dot: #37908b; --extra-fill: #439b96; --extra-on-fill: #2b2621; } /* 錆浅葱 */
+[data-extra-color="pale-190"] { --extra-bg: #d7fbf8; --extra-border: #9be0db; --extra-text: #005c58; --extra-dot: #5cbeb8; --extra-fill: #5cbeb8; --extra-on-fill: #2b2621; } /* 水浅葱 */
+[data-extra-color="deep-226"] { --extra-bg: #c9e5f1; --extra-border: #7fb4ca; --extra-text: #00556f; --extra-dot: #035e79; --extra-fill: #035e79; --extra-on-fill: #fffcf7; } /* 藍鼠 */
+[data-extra-color="mid-226"] { --extra-bg: #d4effa; --extra-border: #94c6dc; --extra-text: #0a556d; --extra-dot: #458aa5; --extra-fill: #5196b1; --extra-on-fill: #2b2621; } /* 湊鼠 */
+[data-extra-color="pale-226"] { --extra-bg: #daf8ff; --extra-border: #a2dbf3; --extra-text: #005670; --extra-dot: #69b7d6; --extra-fill: #69b7d6; --extra-on-fill: #2b2621; } /* 白藍 */
+[data-extra-color="deep-272"] { --extra-bg: #d7dff9; --extra-border: #9ba9d8; --extra-text: #3c497d; --extra-dot: #435189; --extra-fill: #435189; --extra-on-fill: #fffcf7; } /* 紺桔梗 */
+[data-extra-color="mid-272"] { --extra-bg: #e1e9ff; --extra-border: #aebcea; --extra-text: #3d497b; --extra-dot: #6e7db6; --extra-fill: #6472aa; --extra-on-fill: #fffcf7; } /* 桔梗鼠 */
+[data-extra-color="pale-272"] { --extra-bg: #e9f2ff; --extra-border: #c0cfff; --extra-text: #3c4880; --extra-dot: #95a7e9; --extra-fill: #95a7e9; --extra-on-fill: #2b2621; } /* 紅掛空 */
+[data-extra-color="deep-298"] { --extra-bg: #e2dbf6; --extra-border: #b0a2d2; --extra-text: #534177; --extra-dot: #5c4982; --extra-fill: #5c4982; --extra-on-fill: #fffcf7; } /* 古代紫 */
+[data-extra-color="mid-298"] { --extra-bg: #ece5ff; --extra-border: #c2b5e4; --extra-text: #534275; --extra-dot: #8774af; --extra-fill: #7e6ba6; --extra-on-fill: #fffcf7; } /* 鳩羽 */
+[data-extra-color="pale-298"] { --extra-bg: #f5edff; --extra-border: #d6c7fc; --extra-text: #544079; --extra-dot: #b29de1; --extra-fill: #b29de1; --extra-on-fill: #2b2621; } /* 藤鼠 */
+[data-extra-color="deep-060"] { --extra-bg: #e5ded9; --extra-border: #b4a89f; --extra-text: #5f4835; --extra-dot: #605247; --extra-fill: #605247; --extra-on-fill: #fffcf7; } /* 鈍色 */
+[data-extra-color="mid-060"] { --extra-bg: #efe8e3; --extra-border: #c7bbb2; --extra-text: #5f4835; --extra-dot: #8c7d72; --extra-fill: #817268; --extra-on-fill: #fffcf7; } /* 灰汁色 */
+[data-extra-color="pale-060"] { --extra-bg: #f8f1eb; --extra-border: #dbcec4; --extra-text: #5f4835; --extra-dot: #b8a79a; --extra-fill: #b8a79a; --extra-on-fill: #2b2621; } /* 白鼠 */
+[data-extra-color="deep-076"] { --extra-bg: #edddc7; --extra-border: #c2a67e; --extra-text: #66460e; --extra-dot: #704e13; --extra-fill: #704e13; --extra-on-fill: #fffcf7; } /* 丁子茶 */
+[data-extra-color="mid-076"] { --extra-bg: #f6e7d2; --extra-border: #d5b992; --extra-text: #654714; --extra-dot: #9c7a46; --extra-fill: #916f3b; --extra-on-fill: #fffcf7; } /* 香色 */
+[data-extra-color="pale-076"] { --extra-bg: #fff0d9; --extra-border: #ebcca0; --extra-text: #674607; --extra-dot: #cba369; --extra-fill: #cba369; --extra-on-fill: #2b2621; } /* 赤白橡 */
+
+/* 暗いテーマ */
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-002"] { --extra-bg: #4a2f36; --extra-border: #8b5866; --extra-text: #fac3d1; --extra-dot: #b17082; --extra-fill: #bd7b8d; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-002"] { --extra-bg: #41282f; --extra-border: #7a4b58; --extra-text: #f9c4d1; --extra-dot: #cf90a1; --extra-fill: #cf90a1; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-002"] { --extra-bg: #3b1f27; --extra-border: #6e3b4a; --extra-text: #fcc2d1; --extra-dot: #f5acc0; --extra-fill: #f5acc0; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-055"] { --extra-bg: #4c311e; --extra-border: #8e5b38; --extra-text: #fdc7a4; --extra-dot: #b47549; --extra-fill: #be7f53; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-055"] { --extra-bg: #432a18; --extra-border: #7d4e2d; --extra-text: #fbc8a7; --extra-dot: #d3956a; --extra-fill: #d3956a; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-055"] { --extra-bg: #3c210d; --extra-border: #713f18; --extra-text: #ffc7a1; --extra-dot: #f9b282; --extra-fill: #f9b282; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-108"] { --extra-bg: #3a3a1d; --extra-border: #6d6c35; --extra-text: #d8d8a2; --extra-dot: #8b8a45; --extra-fill: #92914c; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-108"] { --extra-bg: #323217; --extra-border: #5f5e2a; --extra-text: #d8d8a5; --extra-dot: #aaa967; --extra-fill: #aaa967; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-108"] { --extra-bg: #2b2b0b; --extra-border: #515012; --extra-text: #d8d99f; --extra-dot: #cac97e; --extra-fill: #cac97e; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-158"] { --extra-bg: #263e30; --extra-border: #46755a; --extra-text: #b3e1c5; --extra-dot: #5b9574; --extra-fill: #5f9978; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-158"] { --extra-bg: #1f3629; --extra-border: #3a664d; --extra-text: #b5e1c6; --extra-dot: #7cb393; --extra-fill: #7cb393; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-158"] { --extra-bg: #152f21; --extra-border: #27593e; --extra-text: #b1e2c4; --extra-dot: #96d5b0; --extra-fill: #96d5b0; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-190"] { --extra-bg: #1d3f3c; --extra-border: #357571; --extra-text: #a5e2dd; --extra-dot: #449691; --extra-fill: #489a95; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-190"] { --extra-bg: #173634; --extra-border: #296663; --extra-text: #a8e1dd; --extra-dot: #69b4af; --extra-fill: #69b4af; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-190"] { --extra-bg: #092f2d; --extra-border: #095955; --extra-text: #a2e3de; --extra-dot: #81d6d0; --extra-fill: #81d6d0; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-226"] { --extra-bg: #213c47; --extra-border: #3d7185; --extra-text: #abddf2; --extra-dot: #4f90a9; --extra-fill: #5596af; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-226"] { --extra-bg: #1b343e; --extra-border: #326275; --extra-text: #adddf1; --extra-dot: #72aec8; --extra-fill: #72aec8; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-226"] { --extra-bg: #102d38; --extra-border: #1c5469; --extra-text: #a9ddf4; --extra-dot: #8acfec; --extra-fill: #8acfec; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-272"] { --extra-bg: #30374e; --extra-border: #5b6692; --extra-text: #c5d2ff; --extra-dot: #7483b9; --extra-fill: #7c8bc1; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-272"] { --extra-bg: #292f45; --extra-border: #4e5881; --extra-text: #c6d3fe; --extra-dot: #93a2d7; --extra-fill: #93a2d7; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-272"] { --extra-bg: #21273f; --extra-border: #3f4a75; --extra-text: #c4d2ff; --extra-dot: #b0c1fe; --extra-fill: #b0c1fe; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-298"] { --extra-bg: #3a334b; --extra-border: #6e608c; --extra-text: #d9ccfa; --extra-dot: #8c7bb3; --extra-fill: #9584bd; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-298"] { --extra-bg: #332c42; --extra-border: #5f537c; --extra-text: #d9ccf9; --extra-dot: #aa9ad1; --extra-fill: #aa9ad1; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-298"] { --extra-bg: #2b243c; --extra-border: #524470; --extra-text: #d9cbfc; --extra-dot: #cbb8f7; --extra-fill: #cbb8f7; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-060"] { --extra-bg: #3d3732; --extra-border: #72675e; --extra-text: #ddd2c9; --extra-dot: #918379; --extra-fill: #998b81; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-060"] { --extra-bg: #352f2b; --extra-border: #635951; --extra-text: #ddd2c9; --extra-dot: #afa297; --extra-fill: #afa297; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-060"] { --extra-bg: #2e2823; --extra-border: #564b42; --extra-text: #ded2c8; --extra-dot: #d0c1b5; --extra-fill: #d0c1b5; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="deep-076"] { --extra-bg: #433521; --extra-border: #7e643e; --extra-text: #ebd0a9; --extra-dot: #a18050; --extra-fill: #a98857; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="mid-076"] { --extra-bg: #3b2e1b; --extra-border: #6e5632; --extra-text: #ead0ab; --extra-dot: #bf9f71; --extra-fill: #bf9f71; --extra-on-fill: #2b2621; }
+:root:is([data-theme="yofukashi"], [data-theme="urushi"], [data-theme="ai"], [data-theme="fukamidori"], [data-theme="keshizumi"], [data-theme="budou"]) [data-extra-color="pale-076"] { --extra-bg: #342611; --extra-border: #62481f; --extra-text: #eccfa7; --extra-dot: #e2be89; --extra-fill: #e2be89; --extra-on-fill: #2b2621; }
+
+/* テーマを選んでいないときは OS の設定に合わせる */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) [data-extra-color="deep-002"] { --extra-bg: #4a2f36; --extra-border: #8b5866; --extra-text: #fac3d1; --extra-dot: #b17082; --extra-fill: #bd7b8d; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-002"] { --extra-bg: #41282f; --extra-border: #7a4b58; --extra-text: #f9c4d1; --extra-dot: #cf90a1; --extra-fill: #cf90a1; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-002"] { --extra-bg: #3b1f27; --extra-border: #6e3b4a; --extra-text: #fcc2d1; --extra-dot: #f5acc0; --extra-fill: #f5acc0; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-055"] { --extra-bg: #4c311e; --extra-border: #8e5b38; --extra-text: #fdc7a4; --extra-dot: #b47549; --extra-fill: #be7f53; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-055"] { --extra-bg: #432a18; --extra-border: #7d4e2d; --extra-text: #fbc8a7; --extra-dot: #d3956a; --extra-fill: #d3956a; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-055"] { --extra-bg: #3c210d; --extra-border: #713f18; --extra-text: #ffc7a1; --extra-dot: #f9b282; --extra-fill: #f9b282; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-108"] { --extra-bg: #3a3a1d; --extra-border: #6d6c35; --extra-text: #d8d8a2; --extra-dot: #8b8a45; --extra-fill: #92914c; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-108"] { --extra-bg: #323217; --extra-border: #5f5e2a; --extra-text: #d8d8a5; --extra-dot: #aaa967; --extra-fill: #aaa967; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-108"] { --extra-bg: #2b2b0b; --extra-border: #515012; --extra-text: #d8d99f; --extra-dot: #cac97e; --extra-fill: #cac97e; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-158"] { --extra-bg: #263e30; --extra-border: #46755a; --extra-text: #b3e1c5; --extra-dot: #5b9574; --extra-fill: #5f9978; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-158"] { --extra-bg: #1f3629; --extra-border: #3a664d; --extra-text: #b5e1c6; --extra-dot: #7cb393; --extra-fill: #7cb393; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-158"] { --extra-bg: #152f21; --extra-border: #27593e; --extra-text: #b1e2c4; --extra-dot: #96d5b0; --extra-fill: #96d5b0; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-190"] { --extra-bg: #1d3f3c; --extra-border: #357571; --extra-text: #a5e2dd; --extra-dot: #449691; --extra-fill: #489a95; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-190"] { --extra-bg: #173634; --extra-border: #296663; --extra-text: #a8e1dd; --extra-dot: #69b4af; --extra-fill: #69b4af; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-190"] { --extra-bg: #092f2d; --extra-border: #095955; --extra-text: #a2e3de; --extra-dot: #81d6d0; --extra-fill: #81d6d0; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-226"] { --extra-bg: #213c47; --extra-border: #3d7185; --extra-text: #abddf2; --extra-dot: #4f90a9; --extra-fill: #5596af; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-226"] { --extra-bg: #1b343e; --extra-border: #326275; --extra-text: #adddf1; --extra-dot: #72aec8; --extra-fill: #72aec8; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-226"] { --extra-bg: #102d38; --extra-border: #1c5469; --extra-text: #a9ddf4; --extra-dot: #8acfec; --extra-fill: #8acfec; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-272"] { --extra-bg: #30374e; --extra-border: #5b6692; --extra-text: #c5d2ff; --extra-dot: #7483b9; --extra-fill: #7c8bc1; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-272"] { --extra-bg: #292f45; --extra-border: #4e5881; --extra-text: #c6d3fe; --extra-dot: #93a2d7; --extra-fill: #93a2d7; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-272"] { --extra-bg: #21273f; --extra-border: #3f4a75; --extra-text: #c4d2ff; --extra-dot: #b0c1fe; --extra-fill: #b0c1fe; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-298"] { --extra-bg: #3a334b; --extra-border: #6e608c; --extra-text: #d9ccfa; --extra-dot: #8c7bb3; --extra-fill: #9584bd; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-298"] { --extra-bg: #332c42; --extra-border: #5f537c; --extra-text: #d9ccf9; --extra-dot: #aa9ad1; --extra-fill: #aa9ad1; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-298"] { --extra-bg: #2b243c; --extra-border: #524470; --extra-text: #d9cbfc; --extra-dot: #cbb8f7; --extra-fill: #cbb8f7; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-060"] { --extra-bg: #3d3732; --extra-border: #72675e; --extra-text: #ddd2c9; --extra-dot: #918379; --extra-fill: #998b81; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-060"] { --extra-bg: #352f2b; --extra-border: #635951; --extra-text: #ddd2c9; --extra-dot: #afa297; --extra-fill: #afa297; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-060"] { --extra-bg: #2e2823; --extra-border: #564b42; --extra-text: #ded2c8; --extra-dot: #d0c1b5; --extra-fill: #d0c1b5; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="deep-076"] { --extra-bg: #433521; --extra-border: #7e643e; --extra-text: #ebd0a9; --extra-dot: #a18050; --extra-fill: #a98857; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="mid-076"] { --extra-bg: #3b2e1b; --extra-border: #6e5632; --extra-text: #ead0ab; --extra-dot: #bf9f71; --extra-fill: #bf9f71; --extra-on-fill: #2b2621; }
+  :root:not([data-theme]) [data-extra-color="pale-076"] { --extra-bg: #342611; --extra-border: #62481f; --extra-text: #eccfa7; --extra-dot: #e2be89; --extra-fill: #e2be89; --extra-on-fill: #2b2621; }
+}
+/* @end:extra-colors */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-base);
+  color: var(--color-text);
+  font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+a { color: var(--color-accent-strong); }
+:root { --scrollbar-thumb: color-mix(in srgb, var(--color-muted) 45%, transparent); }
+* { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; }
+.icon { flex: none; }
+
+/* 見本のページの上の、テーマを切り替える帯（アプリの部品ではない） */
+.theme-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
+  padding: 8px 16px; border-bottom: 1px dashed var(--color-border);
+  background: var(--color-base); font-size: 13px;
+}
+.theme-bar__label { color: var(--color-muted); margin-right: 4px; display: inline-flex; align-items: center; gap: 6px; }
+.theme-bar__back { margin-left: auto; font-size: 13px; }
+.theme-bar button {
+  font: inherit; font-size: 12px; min-height: 30px; padding: 2px 10px;
+  border: 1px solid var(--color-border); border-radius: 999px;
+  background: var(--color-base); color: var(--color-text); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.theme-bar button[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-surface); font-weight: 600; }
+.theme-bar__swatch { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--color-muted); }
+
+.doc { max-width: 76rem; margin: 0 auto; padding: 28px 32px 80px; }
+@media (max-width: 899px) { .doc { padding: 20px 16px 64px; } }
+.doc > h1 { font-size: 22px; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+.lead { margin: 0 0 24px; color: var(--color-muted); font-size: 14px; }
+.doc h2.kit-title { font-size: 18px; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--color-border); }
+.doc h3.kit-sub { font-size: 14px; margin: 16px 0 8px; color: var(--color-muted); font-weight: 600; }
+.note { margin: 8px 0 0; font-size: 12px; color: var(--color-muted); }
+
+/* ===== 部品（各アプリの CSS Modules と同じ値） ===== */
+.button {
+  font: inherit; font-size: 14px; line-height: 1.4;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 8px 16px; border-radius: 8px; border: 1px solid transparent;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.button:disabled { opacity: 0.55; cursor: not-allowed; }
+.primary { background: var(--color-accent-strong); color: var(--color-on-accent-strong); }
+.secondary { background: var(--color-base); color: var(--color-text); border-color: var(--color-accent); }
+.ghost { background: transparent; color: var(--color-accent-strong); }
+.ghost:hover:not(:disabled) { background: var(--color-surface); }
+.danger { background: var(--color-danger); color: var(--color-on-danger); }
+.small { min-height: 32px; padding: 4px 12px; font-size: 13px; }
+.block { width: 100%; }
+.spinner {
+  display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: spin 0.8s linear infinite; flex: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+
+.field { display: grid; gap: 4px; }
+.field__row { display: flex; align-items: stretch; gap: 8px; }
+.field__row > :last-child { flex-shrink: 0; }
+.field__label { font-size: 13px; }
+.input {
+  font: inherit; width: 100%; padding: 8px 10px; min-height: 40px;
+  border: 1px solid var(--color-border); border-radius: 8px;
+  background: var(--color-base); color: var(--color-text);
+}
+.input::placeholder { color: var(--color-muted); }
+.input:focus, .input.is-focused { outline: 2px solid var(--color-accent); outline-offset: 0; border-color: var(--color-accent); }
+.input.is-invalid { border-color: var(--color-danger); }
+.field__description { font-size: 12px; color: var(--color-muted); overflow-wrap: anywhere; }
+.field__error { font-size: 12px; color: var(--color-danger); }
+textarea.input { min-height: 96px; resize: vertical; line-height: 1.7; }
+
+.dialog-stage {
+  position: relative; display: grid; place-items: center; padding: 32px 16px;
+  border-radius: 12px; background: rgb(30 25 20 / 0.45);
+}
+.modal {
+  display: flex; flex-direction: column; width: min(440px, 100%);
+  border: 1px solid var(--color-border); border-radius: 14px;
+  background: var(--color-base); color: var(--color-text);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.25);
+}
+.modal--wide { width: min(880px, 100%); }
+.modal__body { padding: 18px 20px 16px; }
+.modal__heading { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 17px; }
+.modal__form { display: grid; gap: 12px; }
+.modal__text { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.modal__actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.modal__danger-action { margin-right: auto; color: var(--color-danger); }
+
+.section {
+  display: grid; gap: 8px; min-width: 0; padding: 14px 16px;
+  border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface);
+}
+.section__header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.section__heading { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; }
+.count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 22px; padding: 0 6px;
+  border: 1px solid var(--color-accent); border-radius: 999px;
+  color: var(--color-accent-strong); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.section__updated { margin-left: auto; font-size: 12px; color: var(--color-muted); white-space: nowrap; }
+.section__note { margin: 0; font-size: 14px; color: var(--color-muted); }
+.section__body { display: grid; gap: 8px; min-width: 0; }
+
+.band {
+  display: flex; align-items: center; gap: 8px; margin: 0; padding: 6px 10px;
+  border: 1px solid var(--color-danger-border); border-left-width: 4px; border-radius: 8px;
+  background: var(--color-danger-bg); color: var(--color-danger); font-size: 13px;
+}
+.band--warning { border-color: var(--color-warning-border); background: var(--color-warning-bg); color: var(--color-warning); }
+.band--info { border-color: var(--color-info-border); background: var(--color-info-bg); color: var(--color-text); padding: 10px 14px; border-radius: 10px; font-size: 14px; align-items: flex-start; }
+.band--info .icon { color: var(--color-info); margin-top: 3px; }
+.band--success { border-color: var(--color-success-border); background: var(--color-success-bg); color: var(--color-success); }
+
+.rows { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 6px 10px;
+  border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-base); font-size: 14px;
+  position: relative;
+}
+.row--draft { border-style: dashed; color: var(--color-muted); }
+.row--banded { padding-left: 16px; overflow: hidden; }
+.row__band { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--extra-dot, var(--color-border)); }
+.row__key { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row__main { display: grid; gap: 1px; flex: 1 1 12rem; min-width: 0; }
+.row__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 12px; color: var(--color-muted); }
+.row__cell { flex: none; font-size: 13px; color: var(--color-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row__hours { flex: none; min-width: 3.4rem; text-align: right; font-variant-numeric: tabular-nums; }
+.row__actions { display: flex; flex: none; align-items: center; gap: 2px; margin-left: auto; }
+.due-today { color: var(--color-warning); font-weight: 600; }
+.overdue { color: var(--color-danger); font-weight: 600; }
+.menu-button {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px;
+  background: transparent; color: var(--color-muted); cursor: pointer;
+}
+.menu-button:hover { background: var(--color-surface); color: var(--color-text); }
+
+.tag { padding: 0 6px; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); font-size: 11px; white-space: nowrap; }
+.badge {
+  display: inline-flex; align-items: center; gap: 3px; font-size: 12px; padding: 0 9px;
+  border-radius: 999px; border: 1px solid; line-height: 1.8; white-space: nowrap;
+}
+.badge--success { color: var(--color-success); background: var(--color-success-bg); border-color: var(--color-success-border); }
+.badge--warning { color: var(--color-warning); background: var(--color-warning-bg); border-color: var(--color-warning-border); }
+.badge--danger { color: var(--color-danger); background: var(--color-danger-bg); border-color: var(--color-danger-border); }
+.badge--info { color: var(--color-info); background: var(--color-info-bg); border-color: var(--color-info-border); }
+.badge--muted { color: var(--color-muted); background: var(--color-surface); border-color: var(--color-border); }
+.chips { display: flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; }
+.chip {
+  flex-shrink: 0; max-width: 10em; padding: 0 8px; border: 1px solid var(--color-border);
+  border-radius: 999px; font-size: 12px; line-height: 1.7; color: var(--color-text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.chips__rest { flex-shrink: 0; font-size: 12px; color: var(--color-muted); }
+.extra-badge {
+  display: inline-block; max-width: 14rem; padding: 0 7px;
+  border: 1px solid var(--extra-border, var(--color-border)); border-radius: 6px;
+  background: var(--extra-bg, transparent); color: var(--extra-text, var(--color-muted));
+  font-size: 12px; line-height: 18px; vertical-align: middle;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: none;
+}
+.mark { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.mark--danger { color: var(--color-danger); }
+.mark--warning { color: var(--color-warning); }
+.mark--success { color: var(--color-success); }
+.mark--muted { color: var(--color-muted); }
+/* 期日の印（docs/components.md）。どの行も 2 段にして、列の幅と行の高さをそろえる */
+.due {
+  display: inline-grid; justify-items: start; min-width: 6.6em;
+  font-size: 13px; line-height: 1.35; color: var(--color-muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.due__date { display: inline-flex; align-items: center; gap: 4px; }
+.due__note { font-size: 12px; }
+.due--overdue { color: var(--color-danger); font-weight: 600; }
+.due--today { color: var(--color-warning); font-weight: 600; }
+.extra-badge .icon { vertical-align: -2px; margin-right: 4px; }
+.extra-dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; vertical-align: 1px; background: var(--extra-dot); }
+
+.empty { display: grid; justify-items: center; gap: 6px; padding: 24px 16px; color: var(--color-muted); font-size: 14px; text-align: center; }
+.empty .icon { color: var(--color-accent); }
+
+.popover {
+  min-width: 220px; padding: 4px; background: var(--color-base);
+  border: 1px solid var(--color-border); border-radius: 10px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+}
+.menu-item { font-size: 14px; padding: 8px 10px; border-radius: 6px; display: flex; align-items: center; gap: 10px; color: var(--color-text); }
+.menu-item.is-focused { background: var(--color-surface); }
+.menu-item__check { margin-left: auto; color: var(--color-accent-strong); }
+
+/* ヘッダー */
+.app-header {
+  display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px;
+  background: var(--color-surface); border-bottom: 1px solid var(--color-border);
+}
+.logo { display: inline-flex; align-items: center; gap: 0.3em; line-height: 1; color: var(--color-text); white-space: nowrap; font-size: 18px; text-decoration: none; min-height: 40px; }
+.logo-mark { width: 1.3em; height: 1.3em; flex: none; }
+.logo-type { font-family: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: 0.02em; font-variation-settings: "SOFT" 50; }
+.nav { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.nav-link, .icon-button {
+  font: inherit; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 40px; min-height: 40px; padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+}
+.nav-link { color: var(--color-muted); text-decoration: none; }
+.nav-link:hover { background: var(--color-base); color: var(--color-text); }
+.nav-link--active { color: var(--color-text); font-weight: 600; }
+.icon-button { border: 1px solid transparent; background: transparent; color: var(--color-text); cursor: pointer; }
+.icon-button:hover { background: var(--color-base); }
+.header-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* 見本では、画面の幅の代わりに枠の幅で崩す（コンテナクエリ）。アプリでは同じ値を @media で書く */
+.app { container-type: inline-size; container-name: app; }
+@container app (max-width: 599px) {
+  .button-text { display: none; }
+  .app-header { gap: 4px; padding: 0 8px; }
+  .header-actions, .nav { gap: 0; }
+  .icon-button, .nav-link { min-width: 36px; padding: 6px 8px; }
+    .row__main { flex-basis: calc(100% - 6rem); }
+  .row__actions { flex-basis: 100%; justify-content: flex-end; }
+}
+
+.frame { border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; background: var(--color-base); }
+.frame--wide { min-width: 0; }
+.frame--phone { width: 360px; max-width: 100%; }
+.app-main { max-width: 76rem; margin: 0 auto; padding: 28px 32px 40px; }
+.page { display: grid; gap: 24px; }
+.page > * { min-width: 0; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.column { display: grid; gap: 16px; min-width: 0; }
+.total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-variant-numeric: tabular-nums; }
+.total__value { font-size: 22px; font-weight: 600; }
+.under { color: var(--color-muted); font-size: 13px; }
+.bar { height: 8px; border-radius: 999px; background: var(--color-border); overflow: hidden; }
+.bar__fill { height: 100%; border-radius: 999px; background: var(--color-accent-strong); }
+@container app (max-width: 899px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .app-main { padding: 20px 16px 32px; }
+}
+
+/* ===== workspace.html に足す CSS（style 要素の最後に置く） ===== */
+[hidden] { display: none !important; }
+.doc.doc--wide { max-width: none; }
+.demo-box { display: grid; gap: 12px; min-width: 0; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); }
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.status-text { margin: 0; font-size: 12px; color: var(--color-muted); }
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-base); }
+.segmented__button {
+  font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--color-muted); cursor: pointer; white-space: nowrap;
+}
+.segmented__button:hover { color: var(--color-text); }
+.segmented__button[aria-pressed="true"] { background: var(--color-surface); color: var(--color-accent-strong); font-weight: 600; box-shadow: inset 0 0 0 1px var(--color-accent-strong); }
+.icon-only { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--color-muted); cursor: pointer; flex: none; }
+.icon-only:hover:not(:disabled) { background: var(--color-surface); color: var(--color-text); }
+.icon-only:disabled { opacity: 0.55; cursor: not-allowed; }
+body.is-resizing, body.is-resizing * { user-select: none; }
+
+/* ===== 1 日の予定を縦の時間軸に並べる表 ===== */
+.day { display: grid; gap: 8px; min-width: 0; }
+.day__scroller { max-height: 480px; min-height: 320px; overflow-y: auto; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-base); user-select: none; }
+.day__grid { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); }
+.day__hours { position: relative; margin: 0; padding: 0; list-style: none; }
+.day__hour { position: absolute; right: 8px; transform: translateY(-50%); font-size: 12px; color: var(--color-muted); font-variant-numeric: tabular-nums; line-height: 1; }
+.day__hour--minor { font-size: 11px; opacity: 0.7; }
+.day__hour:first-child { transform: none; }
+.day__column {
+  position: relative; border-left: 1px solid var(--color-border); cursor: crosshair; touch-action: pan-y;
+  background-image: linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(color-mix(in srgb, var(--color-border) 45%, transparent) 1px, transparent 1px);
+  background-size: 100% var(--hour-height), 100% var(--slot-height);
+}
+.event {
+  position: absolute; display: flex; min-height: 16px; overflow: hidden;
+  border: 1px solid var(--color-muted); border-left-width: 4px; border-radius: 6px; background: var(--color-surface); color: var(--color-text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); cursor: grab;
+}
+.event:hover { z-index: 2; }
+.event.is-dragging { z-index: 3; opacity: 0.85; box-shadow: 0 6px 16px rgb(0 0 0 / 0.25); cursor: grabbing; }
+.event[data-extra-color] { border-color: var(--extra-border); border-left-color: var(--extra-dot); background: var(--extra-bg); color: var(--extra-text); }
+.event__body {
+  font: inherit; display: grid; align-content: start; gap: 0; width: 100%; min-width: 0; padding: 2px 6px; border: 0; background: transparent; color: inherit; text-align: left; cursor: inherit;
+}
+.event__body:focus-visible { outline-offset: -2px; }
+.event__time { font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.event__title { font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.event--compact .event__body { display: flex; align-items: center; gap: 6px; padding-top: 0; padding-bottom: 0; }
+.event__handle { position: absolute; left: 0; right: 0; height: 6px; cursor: ns-resize; }
+.event__handle--top { top: 0; }
+.event__handle--bottom { bottom: 0; }
+.day__draft {
+  position: absolute; left: 2px; right: 2px; z-index: 4; min-height: 8px; padding: 0 6px;
+  border: 2px dashed var(--color-accent); border-radius: 6px; background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  font-size: 11px; font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.day__now { position: absolute; left: 0; right: 0; z-index: 5; border-top: 2px solid var(--color-danger); pointer-events: none; }
+.day__now::before { content: ""; position: absolute; top: -6px; left: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-danger); }
+
+/* ===== 欄の位置と列の幅を変えられるダッシュボード ===== */
+.board-frame { container-type: inline-size; container-name: board; min-width: 0; }
+.board { display: grid; gap: 16px; }
+.board__columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.board__column { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-content: start; min-width: 0; }
+.board-card { position: relative; grid-column: 1 / -1; min-width: 0; }
+.board-card.is-half-pair { grid-column: span 1; }
+.board-card.is-dragging { opacity: 0.4; }
+.board-card .section { height: 100%; }
+.board-card__handle {
+  position: absolute; top: 0; left: 50%; z-index: 1; display: grid; place-items: center; width: 40px; height: 16px; padding: 0;
+  transform: translate(-50%, -50%); border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface);
+  color: var(--color-muted); cursor: grab; opacity: 0; transition: opacity 0.15s;
+}
+.board-card:hover .board-card__handle, .board-card__handle:focus-visible, .board-card__handle[aria-expanded="true"] { opacity: 1; }
+.board-card__handle:hover, .board-card__handle:focus-visible { border-color: var(--color-accent); color: var(--color-accent-strong); }
+.board__drop-line { grid-column: 1 / -1; height: 3px; margin: -9px 0 -10px; border-radius: 999px; background: var(--color-accent); }
+.board__drop-line--half { grid-column: span 1; }
+.board-menu { position: absolute; top: 12px; left: 50%; z-index: 10; transform: translateX(-50%); min-width: 160px; padding: 4px; background: var(--color-base); border: 1px solid var(--color-border); border-radius: 10px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.15); }
+.board-menu__item {
+  font: inherit; display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--color-text); font-size: 14px; text-align: left; cursor: pointer; white-space: nowrap;
+}
+.board-menu__item:focus, .board-menu__item:hover { background: var(--color-surface); outline: none; }
+.board-menu__item[aria-disabled="true"] { color: var(--color-muted); cursor: not-allowed; }
+.board__splitter { position: relative; display: block; align-self: stretch; cursor: col-resize; touch-action: none; border-radius: 2px; }
+.board__splitter::after { content: ""; position: absolute; top: 0; bottom: 0; left: 7px; width: 2px; border-radius: 2px; background: transparent; transition: background-color 0.15s; }
+.board__splitter:hover::after, .board__splitter.is-dragging::after, .board__splitter:focus-visible::after { background: var(--color-accent); }
+.board[data-mode="narrow"] .board-card.is-half-pair { grid-column: 1 / -1; }
+@media (prefers-reduced-motion: reduce) { .board-card__handle, .board__splitter::after { transition: none; } }
+
+/* ===== 一覧・中身・補助の 3 ペイン ===== */
+.panes-frame { container-type: inline-size; container-name: panes; min-width: 0; height: 560px; padding: 12px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-base); }
+.panes { display: grid; grid-template-columns: var(--list-width, clamp(14rem, 22%, 20rem)) minmax(0, 1fr) 6px var(--aside-width, 320px); column-gap: 6px; height: 100%; transition: grid-template-columns 0.15s ease; }
+.panes.is-collapsed { --list-width: 44px; }
+.panes.is-resizing { transition: none; }
+@media (prefers-reduced-motion: reduce) { .panes { transition: none; } }
+.pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); overflow: hidden; }
+.pane--detail { background: var(--color-base); overflow-y: auto; }
+.pane__head { display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 12px; border-bottom: 1px solid var(--color-border); font-size: 13px; font-weight: 600; }
+.pane__head .icon-only { margin-left: auto; }
+.pane__strip { display: none; flex-direction: column; align-items: center; gap: 8px; padding: 8px 0; font-size: 13px; color: var(--color-muted); }
+.pane__strip-count { writing-mode: vertical-rl; font-variant-numeric: tabular-nums; }
+.panes.is-collapsed .pane--list .pane__strip { display: flex; }
+.panes.is-collapsed .pane--list .pane__body, .panes.is-collapsed .pane--list .pane__head { display: none; }
+.pane__body { display: grid; align-content: start; gap: 2px; padding: 6px; overflow-y: auto; }
+.pick-row {
+  font: inherit; display: grid; gap: 0; width: 100%; padding: 6px 10px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--color-text); font-size: 14px; text-align: left; cursor: pointer;
+}
+.pick-row:hover { background: var(--color-base); }
+.pick-row[aria-current="true"] { background: var(--color-base); box-shadow: inset 3px 0 0 var(--color-accent-strong); font-weight: 600; }
+.pick-row__meta { font-size: 12px; font-weight: 400; color: var(--color-muted); }
+.pane__resizer { position: relative; cursor: col-resize; touch-action: none; border-radius: 2px; }
+.pane__resizer::after { content: ""; position: absolute; top: 0; bottom: 0; left: 2px; width: 2px; border-radius: 2px; background: transparent; transition: background-color 0.15s; }
+.pane__resizer:hover::after, .pane__resizer:focus-visible::after, .pane__resizer.is-dragging::after { background: var(--color-accent); }
+.pane__tabs, .pane__back { display: none; }
+.detail { display: grid; gap: 12px; padding: 0 16px 16px; font-size: 14px; }
+.detail p { margin: 0; }
+
+/* スクロールしても上に残る見出しと操作の帯 */
+.sticky-bar {
+  position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+  padding: 12px 0 8px; border-bottom: 1px solid var(--color-border); background: var(--color-base);
+}
+.sticky-bar__heading { flex: 1 1 16rem; min-width: 0; margin: 0; font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; }
+.sticky-bar__key { color: var(--color-muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.sticky-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sticky-bar__move { display: inline-flex; gap: 2px; }
+.sticky-bar__message { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--color-warning); }
+.sticky-bar__message:empty { display: none; }
+
+@container panes (max-width: 899px) {
+  .panes { display: flex; flex-direction: column; gap: 8px; }
+  .pane__resizer, .pane__strip, .pane__head .icon-only { display: none !important; }
+  .panes .pane { flex: 1 1 auto; }
+  .panes[data-selected="false"] .pane--detail, .panes[data-selected="false"] .pane--aside, .panes[data-selected="false"] .pane__tabs { display: none; }
+  .panes[data-selected="true"] .pane--list { display: none; }
+  .panes[data-selected="true"][data-tab="detail"] .pane--aside, .panes[data-selected="true"][data-tab="aside"] .pane--detail { display: none; }
+  .panes[data-selected="true"] .pane__tabs { display: flex; gap: 4px; }
+  .panes[data-selected="true"] .pane__back { display: inline-flex; align-self: flex-start; }
+  .pane-tab { font: inherit; flex: 1; min-height: 36px; padding: 6px 10px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); color: var(--color-muted); font-size: 14px; cursor: pointer; }
+  .pane-tab[aria-selected="true"] { border-color: var(--color-accent-strong); color: var(--color-accent-strong); font-weight: 600; box-shadow: inset 0 0 0 1px var(--color-accent-strong); }
+  .sticky-bar { position: static; }
+}
+
+/* ===== 会話の吹き出し ===== */
+.chat { position: relative; display: grid; gap: 8px; min-width: 0; }
+.chat__thread { display: grid; align-content: start; gap: 8px; max-height: 320px; margin: 0; padding: 8px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-base); list-style: none; }
+.bubble { display: grid; gap: 2px; max-width: 85%; justify-self: start; }
+.bubble__text { margin: 0; padding: 6px 10px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble__time { font-size: 12px; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.bubble--me { justify-self: end; justify-items: end; }
+.bubble--me .bubble__text { border-color: color-mix(in srgb, var(--color-accent) 60%, var(--color-border)); background: color-mix(in srgb, var(--color-accent) 16%, var(--color-base)); }
+.bubble--failed .bubble__text { border-color: var(--color-danger-border); }
+.bubble__failed { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; color: var(--color-danger); }
+.typing { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 12px; color: var(--color-muted); }
+.typing__dots { display: inline-flex; gap: 3px; }
+.typing__dots span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.25; animation: typing 1.2s ease-in-out infinite; }
+.typing__dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing__dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .typing__dots span { animation: none; opacity: 0.6; } }
+.chat__latest {
+  position: absolute; right: 12px; bottom: 84px; z-index: 1; display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0;
+  border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-base); color: var(--color-text); box-shadow: 0 2px 6px rgb(0 0 0 / 0.18); cursor: pointer;
+}
+.chat__latest:hover { background: var(--color-surface); }
+.chat__form { display: flex; align-items: flex-end; gap: 8px; }
+textarea.chat__input { flex: 1 1 auto; min-width: 0; min-height: 40px; max-height: calc(1.5em * 4 + 18px); padding: 8px 10px; resize: none; line-height: 1.5; }
+.chat__error { margin: 0; font-size: 12px; color: var(--color-danger); }
+
+/* ===== 右下に浮かぶ開け閉めできるパネル ===== */
+.dock-stage { --stage-height: 460px; position: relative; height: 460px; overflow: hidden; border: 1px dashed var(--color-border); border-radius: 12px; background: var(--color-base); }
+.dock-stage__note { margin: 0; padding: 12px 16px; font-size: 13px; color: var(--color-muted); }
+.dock { position: absolute; right: 16px; bottom: 16px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; max-width: calc(100% - 32px); pointer-events: none; }
+.dock > * { pointer-events: auto; }
+.dock.is-open { width: min(var(--dock-width, 360px), calc(100% - 32px)); }
+.dock__launcher {
+  position: relative; display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 0;
+  border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); color: var(--color-accent-strong);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.15); cursor: pointer;
+}
+.dock__launcher:focus-visible { outline-offset: 3px; }
+.unread-dot { position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border: 2px solid var(--color-surface); border-radius: 50%; background: var(--color-accent-strong); }
+.dock__panel {
+  position: relative; display: flex; flex-direction: column; width: 100%; height: var(--dock-height, 320px); max-height: calc(var(--stage-height, 100vh) - 32px);
+  border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+}
+.dock__head { display: flex; align-items: center; gap: 2px; padding: 6px 6px 6px 14px; border-bottom: 1px solid var(--color-border); font-size: 14px; font-weight: 600; }
+.dock__head span { margin-right: auto; }
+.dock__body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; padding: 10px; }
+.dock__body .chat__thread { max-height: none; height: 100%; }
+.dock__resize {
+  position: absolute; top: -10px; left: -10px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
+  border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-base); color: var(--color-muted);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.12); cursor: nwse-resize; touch-action: none;
+}
+.dock__resize:hover, .dock__resize:focus-visible, .dock__resize.is-dragging { border-color: var(--color-accent); color: var(--color-accent-strong); }
+.tip-button { position: relative; }
+.tip-button[data-tip]:hover::after, .tip-button[data-tip]:focus-visible::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + 4px); right: 0; z-index: 5;
+  padding: 2px 6px; border-radius: 6px; background: var(--color-text); color: var(--color-base);
+  font-size: 11px; font-weight: 400; line-height: 1.4; white-space: nowrap; pointer-events: none;
+}
+
+/* ===== 書く欄と仕上がりを左右に並べる編集画面 ===== */
+.editor-frame { container-type: inline-size; container-name: editor; min-width: 0; }
+.editor { display: grid; gap: 8px; }
+.editor__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.editor__status { margin-right: auto; font-size: 13px; color: var(--color-muted); }
+.editor__sides { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-muted); }
+.editor__panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.editor__panes.is-single { grid-template-columns: minmax(0, 1fr); }
+.editor__panes.is-preview-left .editor__preview { order: -1; }
+textarea.editor__text { min-height: 320px; font-size: 14px; }
+.editor__preview { position: sticky; top: 16px; max-height: 420px; overflow: auto; padding: 12px 16px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-base); font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
+.editor__preview h3 { margin: 0 0 0.4em; font-size: 18px; }
+.editor__preview p, .editor__preview ul { margin: 0 0 0.6em; }
+@container editor (max-width: 899px) {
+  .editor__panes { grid-template-columns: minmax(0, 1fr); }
+  .editor__preview { position: static; }
+}
+
+/* ===== 列ごとにカードを積む表示（カンバン） ===== */
+.kanban { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(12rem, 1fr); gap: 10px; padding-bottom: 4px; overflow-x: auto; }
+.kanban__column { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 8px; border-radius: 10px; background: var(--color-base); }
+.kanban__heading { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 600; color: var(--color-muted); }
+.kanban__count { font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.kanban__cards { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.kanban-card { display: grid; gap: 2px; padding: 6px 8px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); font-size: 14px; }
+.kanban-card--warning { border-left: 4px solid var(--color-warning); }
+.kanban-card--danger { border-left: 4px solid var(--color-danger); }
+.kanban-card__title { color: var(--color-text); text-decoration: none; overflow-wrap: anywhere; }
+.kanban-card__title:hover { text-decoration: underline; }
+.kanban-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 12px; color: var(--color-muted); }
+.kanban__more { font-size: 12px; color: var(--color-muted); padding: 0 8px; }
+.kanban__empty { margin: 0; padding: 4px 8px; font-size: 12px; color: var(--color-muted); }
+
+/* ===== 図・画像を拡大して見る表示 ===== */
+.figure-zoomable { position: relative; display: block; max-width: 520px; padding: 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-base); cursor: zoom-in; }
+.figure-zoomable__hint { position: absolute; top: 6px; right: 8px; padding: 0 6px; border-radius: 6px; background: var(--color-surface); color: var(--color-muted); font-size: 12px; opacity: 0; transition: opacity 0.12s; }
+.figure-zoomable:hover .figure-zoomable__hint, .figure-zoomable:focus-visible .figure-zoomable__hint { opacity: 1; }
+@media (hover: none) { .figure-zoomable__hint { opacity: 1; } }
+.diagram { display: block; width: 100%; height: auto; }
+.diagram rect { fill: var(--color-surface); stroke: var(--color-muted); stroke-width: 1.5; }
+.diagram text { fill: var(--color-text); font-size: 14px; font-family: inherit; }
+.diagram path { fill: none; stroke: var(--color-accent-strong); stroke-width: 1.5; }
+.zoom-overlay { position: fixed; inset: 0; z-index: 40; display: grid; padding: 16px; background: rgb(30 25 20 / 0.45); }
+.zoom-dialog { display: grid; grid-template-rows: auto minmax(0, 1fr); width: 100%; height: 100%; overflow: hidden; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-base); box-shadow: 0 10px 40px rgb(0 0 0 / 0.25); }
+.zoom-dialog__bar { display: flex; align-items: center; gap: 6px; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--color-border); }
+.zoom-dialog__title { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.zoom-dialog__button { display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px; border: 0; border-radius: 8px; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 13px; cursor: pointer; }
+.zoom-dialog__button:hover:not(:disabled) { background: var(--color-border); }
+.zoom-dialog__button:disabled { opacity: 0.55; cursor: not-allowed; }
+.zoom-dialog__percent { min-width: 3.5em; font-variant-numeric: tabular-nums; }
+.zoom-dialog__scroll { container-type: size; overflow: auto; cursor: grab; touch-action: none; }
+.zoom-dialog__scroll.is-panning { cursor: grabbing; }
+.zoom-dialog__fit { display: grid; place-items: safe center; min-width: 100cqw; min-height: 100cqh; padding: 16px; user-select: none; }
+.zoom-dialog__fit .diagram { width: calc(min(100cqw - 32px, (100cqh - 32px) * var(--ratio)) * var(--zoom)); }
+
+/* ===== まとめて実行する操作の下見と結果 ===== */
+.batch { display: grid; gap: 12px; }
+.batch__group { display: grid; gap: 6px; }
+.batch__heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0; font-size: 14px; }
+.batch__heading small { font-size: 12px; font-weight: 400; color: var(--color-muted); }
+.batch__rows { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.batch-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding: 6px 10px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-base); font-size: 14px; }
+.batch-row__state { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; }
+.batch-row__state--wait { color: var(--color-muted); }
+.batch-row__state--running { color: var(--color-info); }
+.batch-row__state--done { color: var(--color-success); }
+.batch-row__state--refused { color: var(--color-danger); }
+.batch-row__title { min-width: 0; overflow-wrap: anywhere; }
+.batch-row__change { font-size: 12px; color: var(--color-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.batch__skipped { margin: 0; padding-left: 20px; font-size: 13px; color: var(--color-muted); }
+.batch__refused { margin: 4px 0 0; padding-left: 24px; font-size: 13px; }
+.batch__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.result-band { display: grid; gap: 4px; margin: 0; padding: 8px 12px; border: 1px solid var(--color-success-border); border-left-width: 4px; border-radius: 8px; background: var(--color-success-bg); color: var(--color-success); font-size: 14px; }
+.result-band--warning { border-color: var(--color-warning-border); background: var(--color-warning-bg); color: var(--color-warning); }
+.result-band__title { display: flex; align-items: center; gap: 6px; margin: 0; }
+.result-band .batch__refused { color: var(--color-text); }
+.inline-confirm { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--color-warning-border); border-left-width: 4px; border-radius: 8px; background: var(--color-warning-bg); font-size: 14px; }
+.inline-confirm p { margin: 0; }
+.inline-confirm p:focus { outline: none; }
+.sync-state { font: inherit; display: inline-flex; align-items: center; gap: 6px; margin: -2px -6px; padding: 2px 6px; border: 0; border-radius: 6px; background: transparent; color: var(--color-muted); font-size: 12px; font-variant-numeric: tabular-nums; cursor: pointer; white-space: nowrap; }
+.sync-state:hover { background: var(--color-surface); }
+.sync-state__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-border); flex: none; box-shadow: inset 0 0 0 1px var(--color-muted); }
+.sync-state--done .sync-state__dot { background: var(--color-success); box-shadow: none; }
+.sync-state--failed { color: var(--color-danger); }
+.sync-state--failed .sync-state__dot { background: var(--color-danger); box-shadow: none; }
+@media (max-width: 599px) {
+  .batch-row { grid-template-columns: auto minmax(0, 1fr); }
+  .batch-row__change { grid-column: 2; }
+}
+</style>
+
+<script>
+  (() => {
+    const KEY = "souan.samples.theme";
+    const themes = ["system", "hakushi", "hanshi", "torinoko", "kinari", "washi", "koshi", "sumi", "irogami", "yofukashi", "urushi", "ai", "fukamidori", "keshizumi", "budou"];
+    const read = () => {
+      const fromUrl = new URLSearchParams(location.search).get("theme");
+      if (themes.includes(fromUrl)) return fromUrl;
+      try {
+        const saved = localStorage.getItem(KEY);
+        return themes.includes(saved) ? saved : "system";
+      } catch {
+        return "system";
+      }
+    };
+    const apply = (choice) => {
+      if (choice === "system") delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = choice;
+      document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.themeChoice === choice));
+      });
+      document.dispatchEvent(new CustomEvent("souan:theme"));
+    };
+    // 描く前に当てて、ちらつかないようにする
+    apply(read());
+    document.addEventListener("DOMContentLoaded", () => {
+      apply(read());
+      document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const choice = button.dataset.themeChoice;
+          try { localStorage.setItem(KEY, choice); } catch { /* 保存できなくても今の画面には反映する */ }
+          apply(choice);
+        });
+      });
+    });
+  })();
+</script>
+
+</head>
+<body>
+<!-- @license:lucide 下の SVG のアイコンは Lucide（https://lucide.dev/）。ISC の条件により許諾文を添える（2026-10-23 時点の控え）。最新の条件は https://lucide.dev/license を見ること -->
+<script type="text/plain" data-license="lucide">
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</script>
+<!-- @end:license -->
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true"><symbol id="i-panels-top-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol><symbol id="i-panel-left-close" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></symbol><symbol id="i-panel-left-open" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol><symbol id="i-move-diagonal-2" viewBox="0 0 24 24"><path d="M19 13v6h-6"/><path d="M5 11V5h6"/><path d="m5 5 14 14"/></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol><symbol id="i-minimize-2" viewBox="0 0 24 24"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></symbol><symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol><symbol id="i-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></symbol><symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol><symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-grip-horizontal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="1"/><circle cx="19" cy="9" r="1"/><circle cx="5" cy="9" r="1"/><circle cx="12" cy="15" r="1"/><circle cx="19" cy="15" r="1"/><circle cx="5" cy="15" r="1"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-columns-2" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol></svg>
+<nav class="theme-bar" aria-label="テーマ"><span class="theme-bar__label"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg>テーマ</span><button type="button" data-theme-choice="system" aria-pressed="false">OS に合わせる</button><button type="button" data-theme-choice="hakushi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #fffcf7;"></span>白紙</button><button type="button" data-theme-choice="hanshi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #faf6ef;"></span>半紙</button><button type="button" data-theme-choice="torinoko" aria-pressed="false"><span class="theme-bar__swatch" style="background: #f6f1e7;"></span>鳥の子</button><button type="button" data-theme-choice="kinari" aria-pressed="false"><span class="theme-bar__swatch" style="background: #f1ebdf;"></span>生成り</button><button type="button" data-theme-choice="washi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #ece4d6;"></span>和紙</button><button type="button" data-theme-choice="koshi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #e6ddcd;"></span>古紙</button><button type="button" data-theme-choice="sumi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #fffcf7;"></span>墨</button><button type="button" data-theme-choice="irogami" aria-pressed="false"><span class="theme-bar__swatch" style="background: #fffdf8;"></span>色紙</button><button type="button" data-theme-choice="yofukashi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #2b2621;"></span>夜更かし</button><button type="button" data-theme-choice="urushi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #17130f;"></span>漆</button><button type="button" data-theme-choice="ai" aria-pressed="false"><span class="theme-bar__swatch" style="background: #111722;"></span>藍</button><button type="button" data-theme-choice="fukamidori" aria-pressed="false"><span class="theme-bar__swatch" style="background: #101914;"></span>深緑</button><button type="button" data-theme-choice="keshizumi" aria-pressed="false"><span class="theme-bar__swatch" style="background: #171717;"></span>消し炭</button><button type="button" data-theme-choice="budou" aria-pressed="false"><span class="theme-bar__swatch" style="background: #1b1219;"></span>葡萄</button></nav>
+
+<main class="doc doc--wide">
+  <h1><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-panels-top-left"/></svg>大きな画面の組み立ての見本</h1>
+  <p class="lead">時間軸の予定表・並べ替えのできるダッシュボード・3 ペイン・会話・浮かぶパネル・左右の編集画面・カンバン・拡大表示・まとめて実行。決まりは <code>docs/patterns.md</code>（幅と列は <code>docs/layout.md</code>）。このページだけ本文の幅の上限を外している。</p>
+
+  <h2 class="kit-title">1 日の予定を縦の時間軸に並べる表</h2>
+  <div class="demo-box">
+    <div class="day" id="js-day">
+      <div class="demo-bar">
+        <div class="segmented" role="group" aria-label="刻み">
+          <button type="button" class="segmented__button" aria-pressed="true" data-slot="30">30 分</button>
+          <button type="button" class="segmented__button" aria-pressed="false" data-slot="15">15 分</button>
+          <button type="button" class="segmented__button" aria-pressed="false" data-slot="5">5 分</button>
+        </div>
+        <p class="status-text" id="js-day-status" aria-live="polite"></p>
+      </div>
+      <div class="day__scroller" id="js-day-scroller">
+        <div class="day__grid">
+          <ol class="day__hours" id="js-day-hours" aria-hidden="true"></ol>
+          <div class="day__column" id="js-day-column" role="group" aria-label="2026-11-26 の予定"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note">左に時刻の目盛り（3.4rem、12px の muted）、右に予定の列。1 刻みはどの刻みでも 24px（30 分なら 1 時間 48px）。1 時間の線は border、刻みの線は border を 45% に薄めた色。予定の枠は左の線 4px・角 6px、分類の色があればその色。予定をつかんで動かし、上下の端（6px）で伸び縮みする（どれも 5 分に吸い付き、最短 5 分）。空いた所をドラッグすると破線の下書きが出て、離すと作る（押しただけなら 30 分）。今の時刻は danger の 2px の線と丸。右に 48px の空きを残し、重なる時間帯にも足せるようにする。予定にフォーカスして ↑↓ で 5 分ずつ動かし、Shift+↑↓ で終わりを伸び縮みする。</p>
+
+  <h2 class="kit-title">欄の位置と列の幅を変えられるダッシュボード</h2>
+  <div class="board-frame">
+    <div class="board" id="js-board">
+      <div class="board__columns" id="js-board-columns"></div>
+      <p class="visually-hidden" id="js-board-status" role="status"></p>
+    </div>
+  </div>
+  <p class="note">幅 1200px 以上は 3 列、900px 以上は 2 列（3 : 2、3 列目は 2 列目の下へ続ける）、それより狭いと 1 列。並べ替えと列の幅のつまみは 3 列のときだけ。欄の上の縁の中央に取っ手（40×16px の丸）を置き、なぞる・フォーカスのときだけ出す。取っ手をつかんで動かすと、置く位置に accent の 3px の線。取っ手を押す（Enter・Space）とメニューで「上へ・下へ・左の列へ・右の列へ・半分の幅にする」を選べる（動けない向きは押せない）。半分の幅の欄は 2 つ続いたときだけ左右に並ぶ。列の間のつまみは ←→ で 2% ずつ、ダブルクリックで等分（各列 15〜70%）。</p>
+
+  <h2 class="kit-title">一覧・中身・補助の 3 ペインと、上に残る見出しと操作の帯</h2>
+  <div class="panes-frame">
+    <div class="panes" id="js-panes" data-selected="true" data-tab="detail">
+      <section class="pane pane--list" aria-label="一覧">
+        <div class="pane__head"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-list"/></svg>一覧<button type="button" class="icon-only" id="js-panes-collapse" aria-expanded="true" aria-controls="js-panes-list" aria-label="一覧を畳む" title="一覧を畳む（[）"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-panel-left-close"/></svg></button></div>
+        <div class="pane__strip"><button type="button" class="icon-only" id="js-panes-expand" aria-expanded="false" aria-controls="js-panes-list" aria-label="一覧を開く" title="一覧を開く（[）"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-panel-left-open"/></svg></button><span class="pane__strip-count">5 件</span></div>
+        <div class="pane__body" id="js-panes-list"></div>
+      </section>
+      <section class="pane pane--detail" aria-label="中身" id="js-panes-detail">
+        <div class="detail">
+          <div class="pane__tabs" role="tablist" aria-label="表示する中身" style="margin-top: 12px;">
+            <button type="button" class="pane-tab" role="tab" aria-selected="true" data-pane-tab="detail">中身</button>
+            <button type="button" class="pane-tab" role="tab" aria-selected="false" data-pane-tab="aside">補助</button>
+          </div>
+          <button type="button" class="button ghost small pane__back" id="js-panes-back"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg>一覧へ戻る</button>
+          <div class="sticky-bar" role="group" aria-label="この項目の操作">
+            <h3 class="sticky-bar__heading" id="js-detail-title"><span class="sticky-bar__key">#1201</span>倉庫 B の棚卸し</h3>
+            <span class="badge badge--warning" id="js-detail-state">確認待ち</span>
+            <div class="sticky-bar__actions" role="group" aria-label="操作">
+              <button type="button" class="button primary small" id="js-detail-done"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>済みにする</button>
+              <button type="button" class="button ghost small" id="js-detail-hold"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg>保留にする</button>
+              <button type="button" class="button ghost small" disabled title="まだ下書きが無いので送れません"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-send"/></svg>送る</button>
+              <span class="sticky-bar__move" role="group" aria-label="前後へ移る"><button type="button" class="icon-only" id="js-detail-prev" aria-label="前の項目へ" title="前の項目へ"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-arrow-up"/></svg></button><button type="button" class="icon-only" id="js-detail-next" aria-label="次の項目へ" title="次の項目へ"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-arrow-down"/></svg></button></span>
+            </div>
+            <p class="sticky-bar__message" id="js-detail-message" role="status"></p>
+          </div>
+          <p class="status-text">「送る」は下書きができるまで押せません。</p>
+          <p>棚 1〜3 を数え、合わない品を書き出す。中身を下へ送っても、上の見出しと操作の帯は残る。</p>
+          <p>入口の箱は数が合わないので、明日もう一度数える。倉庫 A の鍵は事務所へ返す。</p>
+          <p>この下は帯が残ることを見せるための文。棚 4 からは来週に回す。棚の札が古いので、書き直す。</p>
+          <p>数えた結果は表にまとめ、前回と比べて増えた品と減った品に印を付ける。</p>
+          <p>終わったら、使った台車を元の場所に戻す。</p>
+          <p>最後の段落。</p>
+        </div>
+      </section>
+      <div class="pane__resizer" id="js-panes-resizer" role="separator" aria-orientation="vertical" aria-label="補助のペインの幅" aria-controls="js-panes-aside" tabindex="0" title="ドラッグか ←→ で幅を変える。ダブルクリックで既定の幅に戻す"></div>
+      <section class="pane pane--aside" aria-label="補助" id="js-panes-aside">
+        <div class="pane__head"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-message-circle"/></svg>補助</div>
+        <div class="pane__body"><p class="status-text" style="padding: 6px;">ここにメモや会話などの補助の中身を置く。左の境目をドラッグすると幅が変わる。</p></div>
+      </section>
+    </div>
+  </div>
+  <p class="note">一覧（22%、14〜20rem）・中身（残り）・つまみ（6px）・補助（既定 320px、280〜720px）。一覧はボタンか「[」キーで 44px の帯に畳む（帯に開くボタンと縦書きの件数）。補助の幅のつまみは role="separator"、← で広く・→ で狭く 24px ずつ、ダブルクリックで既定の幅、幅は保存する。一覧の行は ↑↓ で選び直す。中身の上の見出しと操作の帯は position: sticky で残し、地を base で塗る。押せない操作は隠さず disabled にし、理由を近くの文と title に書く。前後へ移るボタンは端で押せない。899px 以下では 1 ペインにし、選んでいなければ一覧、選んでいれば「中身・補助」のタブと「一覧へ戻る」。</p>
+
+  <h2 class="kit-title">会話の吹き出しの一覧と入力欄</h2>
+  <div class="demo-box">
+    <div class="chat" id="js-chat">
+      <ol class="chat__thread" id="js-chat-thread" role="log" aria-label="会話"></ol>
+      <button type="button" class="chat__latest tip-button" id="js-chat-latest" aria-label="最新へ送る" data-tip="最新へ送る" hidden><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-arrow-down"/></svg></button>
+      <p class="typing" id="js-chat-typing" hidden><span class="typing__dots" aria-hidden="true"><span></span><span></span><span></span></span>相手が書いています</p>
+      <p class="chat__error" id="js-chat-error" role="alert"></p>
+      <div class="chat__form">
+        <label class="visually-hidden" for="js-chat-input">送る文</label>
+        <textarea class="input chat__input" id="js-chat-input" rows="1" enterkeyhint="send" placeholder="Enter で送る" title="Enter で送る。Shift+Enter で改行"></textarea>
+        <button type="button" class="button primary" id="js-chat-send" disabled><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-send"/></svg>送る</button>
+      </div>
+    </div>
+  </div>
+  <p class="note">相手は左（surface）、自分は右（accent を 16% にした地）、どちらも最大 85%・角 10px・14px。下に時刻（12px の muted）。送れなかった吹き出しは枠を danger-border にし、下に danger の文と「もう一度送る」。一覧は role="log"。一番下から 48px 以内を見ているときだけ新しい吹き出しまで送り、上を読んでいる間は動かさずに右下へ「最新へ送る」（32px の丸）を出す。相手が書いている間は 3 つの点と「相手が書いています」（点は 1.2 秒でゆるく明暗し、動きを減らす設定では止まる）。入力欄は 1〜4 行で伸び、Enter で送り、Shift+Enter で改行、変換中の Enter は送らない。空と送信中は送れない。</p>
+
+  <h2 class="kit-title">右下に浮かぶ開け閉めできるパネル</h2>
+  <div class="dock-stage" id="js-dock-stage">
+    <p class="dock-stage__note">この枠を画面に見立てている（アプリでは position: fixed で画面の右下に置く）。右下の丸いボタンで開け閉めし、開いたパネルの左上の丸をつかむと大きさが変わる。</p>
+    <aside class="dock" id="js-dock" aria-label="会話のパネル">
+      <div class="dock__panel" id="js-dock-panel" hidden>
+        <button type="button" class="dock__resize" id="js-dock-resize" aria-label="パネルの大きさを変える" aria-describedby="js-dock-resize-help" title="ドラッグか矢印キーで大きさを変える。ダブルクリックで既定に戻す"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-move-diagonal-2"/></svg></button>
+        <span class="visually-hidden" id="js-dock-resize-help">← → で幅、↑ ↓ で高さを 20px ずつ変える。</span>
+        <div class="dock__head"><span>会話</span><button type="button" class="icon-only tip-button" aria-label="会話を消す" data-tip="会話を消す"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-trash-2"/></svg></button><button type="button" class="icon-only tip-button" id="js-dock-close" aria-label="畳む" data-tip="畳む"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-minimize-2"/></svg></button></div>
+        <div class="dock__body">
+          <ol class="chat__thread" aria-label="会話">
+            <li class="bubble"><p class="bubble__text">倉庫 B の棚卸しは進んでいますか。</p><time class="bubble__time" datetime="2026-11-26T15:02">15:02</time></li>
+            <li class="bubble bubble--me"><p class="bubble__text">棚 3 まで終わりました。</p><time class="bubble__time" datetime="2026-11-26T15:04">15:04</time></li>
+          </ol>
+          <div class="chat__form"><label class="visually-hidden" for="js-dock-input">送る文</label><textarea class="input chat__input" id="js-dock-input" rows="1" placeholder="Enter で送る"></textarea><button type="button" class="button primary" aria-label="送る"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></button></div>
+        </div>
+      </div>
+      <button type="button" class="dock__launcher" id="js-dock-launcher" aria-label="会話のパネルを開く（新しい話があります）" aria-expanded="false" aria-controls="js-dock-panel" title="会話のパネルを開く"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-message-circle"/></svg><span class="unread-dot" aria-hidden="true"></span></button>
+    </aside>
+  </div>
+  <p class="note">畳むと 48px の丸いボタン（新着があれば右上に点、aria-label にも「新しい話があります」）。開くと幅 360px（280〜640px）・高さ 320px（240〜560px）のパネル。角 12px・surface・影はメニューと同じ。重なりは 30（ダイアログの 40 より下）。左上の 24px の丸で大きさを変え、← → で幅、↑ ↓ で高さを 20px ずつ、ダブルクリックで既定に戻す。大きさと開け閉めは保存する。開いたらパネルの入力欄へ、畳んだら丸いボタンへフォーカスを移す。帯のアイコンのボタンは、title が出にくい場所なので「すぐ出るツールチップ」を使う。</p>
+
+  <h2 class="kit-title">書く欄と仕上がりを左右に並べる編集画面</h2>
+  <div class="editor-frame">
+    <div class="editor">
+      <div class="editor__bar">
+        <span class="editor__status" id="js-editor-status" role="status">保存済み（09:12）</span>
+        <span class="editor__sides">仕上がり<span class="segmented" role="group" aria-label="仕上がりを出す場所">
+          <button type="button" class="segmented__button" aria-pressed="false" data-side="left"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-panel-left"/></svg>左</button>
+          <button type="button" class="segmented__button" aria-pressed="true" data-side="right"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-panel-right"/></svg>右</button>
+          <button type="button" class="segmented__button" aria-pressed="false" data-side="none"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-square"/></svg>出さない</button>
+        </span></span>
+        <button type="button" class="button primary small" id="js-editor-save" disabled><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-save"/></svg>保存</button>
+      </div>
+      <div class="editor__panes" id="js-editor-panes">
+        <div><label class="visually-hidden" for="js-editor-text">本文</label><textarea class="input editor__text" id="js-editor-text">### 倉庫 B の棚卸し
+棚 1〜3 を数え終えた。
+
+- 入口の箱は明日もう一度数える
+- 倉庫 A の鍵は事務所へ返す</textarea></div>
+        <section class="editor__preview" id="js-editor-preview" aria-label="仕上がり"></section>
+      </div>
+    </div>
+  </div>
+  <p class="note">左右 2 列（間 12px）。仕上がりを「左・右・出さない」から選び（保存する）、899px 以下では縦に積む（書く欄が上）。仕上がりは上に残し（sticky）、中だけを送る。状態の文は role="status" で「保存していない変更があります（書くのが止まると自動で保存します）」→「保存中…」→「保存済み（HH:MM）」。書くのが 2 秒止まったら自動で保存し、Cmd（Windows は Ctrl）+ S と保存のボタンですぐ保存する。保存が重なったら前の保存を待って最新の中身を送る。変更が無い間は保存のボタンを押せない。</p>
+
+  <h2 class="kit-title">列ごとにカードを積む表示（カンバン）</h2>
+  <div class="demo-box">
+    <div class="kanban" role="group" aria-label="注文の進み具合" tabindex="0">
+      <section class="kanban__column" aria-label="受け付けた 2 件"><h3 class="kanban__heading">受け付けた<span class="kanban__count">2</span></h3><ul class="kanban__cards">
+        <li class="kanban-card"><a class="kanban-card__title" href="#">#1234 棚の札 20 枚</a><span class="kanban-card__meta"><span>2026-11-26</span></span></li>
+        <li class="kanban-card kanban-card--warning"><a class="kanban-card__title" href="#">#1235 台車の車輪</a><span class="kanban-card__meta"><span class="badge badge--warning"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-circle-alert"/></svg>在庫を確認</span></span></li>
+      </ul></section>
+      <section class="kanban__column" aria-label="手配した 1 件"><h3 class="kanban__heading">手配した<span class="kanban__count">1</span></h3><ul class="kanban__cards">
+        <li class="kanban-card kanban-card--danger"><a class="kanban-card__title" href="#">#1229 倉庫 B の鍵の替え</a><span class="kanban-card__meta"><span class="badge badge--danger"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>遅れている</span><span>予定 2026-11-20</span></span></li>
+      </ul></section>
+      <section class="kanban__column" aria-label="届いた 4 件"><h3 class="kanban__heading">届いた<span class="kanban__count">4</span></h3><ul class="kanban__cards">
+        <li class="kanban-card"><a class="kanban-card__title" href="#">#1220 段ボール 50 枚</a></li>
+        <li class="kanban-card"><a class="kanban-card__title" href="#">#1221 ラベルの紙</a></li>
+        <li class="kanban-card"><a class="kanban-card__title" href="#">#1222 軍手</a></li>
+      </ul><span class="kanban__more">ほか 1 件</span></section>
+      <section class="kanban__column" aria-label="返した 0 件"><h3 class="kanban__heading">返した<span class="kanban__count">0</span></h3><p class="kanban__empty">ありません</p></section>
+    </div>
+  </div>
+  <p class="note">列は grid-auto-flow: column・各列 minmax(12rem, 1fr)・間 10px。入りきらなければ並びの中だけ横にスクロールする（ページを横にはみ出させない）。列は base の地・角 10px・余白 8px、見出し 13px の muted と件数。カードは surface・枠 border・角 8px、注意は左の線 4px を warning、危険は danger（色だけでなくバッジの文言でも伝える）。並べ替えはしない（読むだけ）。1 列に多いときは数件で切って「ほか n 件」。列は section に aria-label で名前と件数。</p>
+
+  <h2 class="kit-title">図・画像を拡大して見る表示</h2>
+  <div class="demo-box">
+    <div class="figure-zoomable" id="js-figure" role="button" tabindex="0" aria-label="注文の流れの図（押すと拡大）" data-title="注文の流れ">
+      <svg class="diagram" viewBox="0 0 480 140" aria-hidden="true" focusable="false"><rect x="10" y="45" width="110" height="50" rx="8"/><text x="65" y="75" text-anchor="middle">受け付ける</text><path d="M120 70h50"/><path d="m164 64 6 6-6 6"/><rect x="180" y="45" width="110" height="50" rx="8"/><text x="235" y="75" text-anchor="middle">手配する</text><path d="M290 70h50"/><path d="m334 64 6 6-6 6"/><rect x="350" y="45" width="110" height="50" rx="8"/><text x="405" y="75" text-anchor="middle">届ける</text></svg>
+      <span class="figure-zoomable__hint" aria-hidden="true">押すと拡大</span>
+    </div>
+  </div>
+  <p class="note">図や画像に role="button"・tabindex="0"・「（押すと拡大）」の aria-label を付け、押す・Enter・Space で開く。なぞると右上に「押すと拡大」。開くと画面いっぱい（左右と上下に 16px）のダイアログ。上の帯に題名・−・百分率・＋・閉じる。倍率は 50・75・100・150・200・300・400%、端では −・＋を押せない。100% は画面に収まる大きさで、百分率のボタンを押すと 100% に戻る。つかんで動かす（pointer capture、touch-action: none）。Esc・閉じるボタン・外側で閉じ、開いたボタンにフォーカスを戻す。−・＋のキーでも倍率を変える。</p>
+
+  <h2 class="kit-title">まとめて実行する操作の下見と結果</h2>
+  <div class="demo-box">
+    <div class="demo-bar"><span>今日の記録</span><button type="button" class="sync-state sync-state--done"><span class="sync-state__dot" aria-hidden="true"></span>反映済み 14:05</button><button type="button" class="sync-state"><span class="sync-state__dot" aria-hidden="true"></span>未反映</button><button type="button" class="sync-state sync-state--failed"><span class="sync-state__dot" aria-hidden="true"></span>失敗</button></div>
+    <div class="batch" id="js-batch">
+      <div class="batch__actions" style="justify-content: flex-start;"><button type="button" class="button secondary" id="js-batch-preview"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>下見する</button></div>
+      <p class="status-text" id="js-batch-loading" role="status"></p>
+      <div class="batch" id="js-batch-plan" hidden>
+        <div class="batch__group"><h3 class="batch__heading">作る 2 件<small>まだ向こうに無いもの</small></h3><ul class="batch__rows" id="js-batch-rows">
+          <li class="batch-row" data-result="done"><span class="batch-row__state batch-row__state--wait"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>待ち</span><span class="batch-row__title">#1234 倉庫 B の棚卸し</span><span class="batch-row__change">0:00 → 1:30</span></li>
+          <li class="batch-row" data-result="refused" data-reason="向こうで閉じられている"><span class="batch-row__state batch-row__state--wait"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>待ち</span><span class="batch-row__title">#1235 台車の車輪</span><span class="batch-row__change">0:00 → 0:45</span></li>
+        </ul></div>
+        <div class="batch__group"><h3 class="batch__heading">変える 1 件<small>時間が違うもの</small></h3><ul class="batch__rows">
+          <li class="batch-row" data-result="done"><span class="batch-row__state batch-row__state--wait"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>待ち</span><span class="batch-row__title">#1229 倉庫 B の鍵の替え</span><span class="batch-row__change">0:30 → 1:00</span></li>
+        </ul></div>
+        <div class="batch__group"><h3 class="batch__heading">飛ばす 2 件<small>送らない</small></h3><ul class="batch__skipped">
+          <li>番号の無い記録 1 件（番号を付けると送れます）</li><li>1 分に満たない記録 1 件</li>
+        </ul></div>
+        <div class="inline-confirm" id="js-batch-confirm" hidden><p id="js-batch-confirm-text" tabindex="-1">3 件を送ります。送ったあとは向こうの記録が書き換わります。</p><div class="batch__actions"><button type="button" class="button secondary small" id="js-batch-cancel">やめる</button><button type="button" class="button primary small" id="js-batch-run"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-send"/></svg>3 件を送る</button></div></div>
+        <div class="batch__actions" id="js-batch-actions"><button type="button" class="button primary" id="js-batch-ask"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-send"/></svg>送る…</button></div>
+        <div id="js-batch-result"></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">下見 → 確認 → 実行 → 結果の順。下見は区分ごと（作る・変える・飛ばす）に「区分 n 件」と 12px の補足、0 件の区分は出さない。行の頭に状態（待ち Clock・送っている Spinner・済み CircleCheck・断られた CircleX、文字を添える）。飛ばす項目は理由と、どうすれば送れるかを書く。確認はその場の箱で件数を書く。実行中はすべての操作を押せなくし、行ごとに状態を変える。結果は全部できたら success の帯（role="status"）、一部が断られたら warning の帯に断られたものを「#番号: 理由」で並べる。失敗は danger の帯（role="alert"）と「もう一度実行すると続きから送ります」。上の小さな状態は 8px の点と文で「反映済み HH:mm」「未反映」「失敗」。同じ下見を 2 回送っても結果が変わらないよう、確認を開いたときの下見の ID をサーバーへ送る。</p>
+</main>
+
+<div class="zoom-overlay" id="js-zoom" hidden>
+  <div class="zoom-dialog" role="dialog" aria-modal="true" aria-labelledby="js-zoom-title">
+    <div class="zoom-dialog__bar">
+      <h2 class="zoom-dialog__title" id="js-zoom-title">注文の流れ</h2>
+      <button type="button" class="zoom-dialog__button" id="js-zoom-out" aria-label="縮める"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button>
+      <button type="button" class="zoom-dialog__button zoom-dialog__percent" id="js-zoom-percent" aria-label="倍率 100%。押すと画面に合わせる" title="押すと画面に合わせる">100%</button>
+      <button type="button" class="zoom-dialog__button" id="js-zoom-in" aria-label="広げる"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+      <button type="button" class="zoom-dialog__button" id="js-zoom-close" aria-label="閉じる"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="zoom-dialog__scroll" id="js-zoom-scroll"><div class="zoom-dialog__fit" id="js-zoom-fit"></div></div>
+  </div>
+</div>
+
+<script>
+// 大きな画面の組み立ての見本の動き。アプリでは React と React Aria の部品が行う
+// 中で使うアイコン: #i-grip-horizontal #i-arrow-up #i-arrow-down #i-arrow-left #i-arrow-right #i-columns-2 #i-clock #i-circle-check #i-circle-x #i-triangle-alert #i-rotate-ccw #i-inbox #i-calendar #i-list-checks #i-file-text #i-star #i-circle-alert
+(() => {
+  const icon_svg = (name, size) => `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;
+  const pad = (value) => String(value).padStart(2, "0");
+  const hhmm = (minutes) => `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
+  const escape_html = (text) => text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const mark_resizing = (on) => document.body.classList.toggle("is-resizing", on);
+
+  // ===== 1 日の予定を縦の時間軸に並べる表 =====
+  const day_column = document.getElementById("js-day-column");
+  const day_hours = document.getElementById("js-day-hours");
+  const day_scroller = document.getElementById("js-day-scroller");
+  const day_status = document.getElementById("js-day-status");
+  const SLOT_PX = 24;
+  const SNAP = 5;
+  const MIN_LENGTH = 5;
+  const GUTTER = 48;
+  const NOW = 14 * 60 + 20;
+  let slot = 30;
+  let next_id = 10;
+  const events = [
+    { id: 1, start: 9 * 60, end: 10 * 60, title: "倉庫 B の棚卸し", color: "deep-226" },
+    { id: 2, start: 9 * 60 + 30, end: 10 * 60 + 30, title: "案件エーの打ち合わせ", color: "mid-055" },
+    { id: 3, start: 11 * 60, end: 11 * 60 + 20, title: "電話の折り返し", color: null },
+    { id: 4, start: 13 * 60, end: 15 * 60, title: "見積もりの下書き", color: null },
+  ];
+  const px_per_min = () => SLOT_PX / slot;
+  const layout_columns = () => {
+    const sorted = [...events].sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+    const result = new Map();
+    let group = [];
+    let group_end = -1;
+    const flush = () => {
+      const lanes = [];
+      group.forEach((event) => {
+        let lane = lanes.findIndex((end) => end <= event.start);
+        if (lane === -1) { lane = lanes.length; lanes.push(0); }
+        lanes[lane] = event.end;
+        result.set(event.id, { col: lane });
+      });
+      group.forEach((event) => { result.get(event.id).cols = lanes.length; });
+      group = [];
+    };
+    sorted.forEach((event) => {
+      if (event.start >= group_end && group.length > 0) { flush(); group_end = -1; }
+      group.push(event);
+      group_end = Math.max(group_end, event.end);
+    });
+    flush();
+    return result;
+  };
+  const render_day = () => {
+    const per = px_per_min();
+    day_column.style.setProperty("--slot-height", `${SLOT_PX}px`);
+    day_column.style.setProperty("--hour-height", `${60 * per}px`);
+    day_column.style.height = `${24 * 60 * per}px`;
+    const label_every = { 30: 60, 15: 30, 5: 15 }[slot];
+    day_hours.innerHTML = "";
+    for (let minute = 0; minute < 24 * 60; minute += label_every) {
+      const item = document.createElement("li");
+      item.className = `day__hour${minute % 60 === 0 ? "" : " day__hour--minor"}`;
+      item.style.top = `${minute * per}px`;
+      item.textContent = hhmm(minute);
+      day_hours.append(item);
+    }
+    day_column.querySelectorAll(".event, .day__now").forEach((node) => node.remove());
+    const columns = layout_columns();
+    events.forEach((event) => {
+      const { col, cols } = columns.get(event.id);
+      const node = document.createElement("div");
+      const height = Math.max(16, (event.end - event.start) * per);
+      node.className = `event${height < 30 ? " event--compact" : ""}`;
+      node.dataset.id = String(event.id);
+      if (event.color !== null) node.dataset.extraColor = event.color;
+      node.style.top = `${event.start * per}px`;
+      node.style.height = `${height}px`;
+      node.style.left = `calc((100% - ${GUTTER}px) * ${col} / ${cols} + 2px)`;
+      node.style.width = `calc((100% - ${GUTTER}px) / ${cols} - 4px)`;
+      const time = `${hhmm(event.start)}–${hhmm(event.end)}`;
+      node.innerHTML = `<span class="event__handle event__handle--top" data-edge="start" aria-hidden="true"></span><button type="button" class="event__body" aria-label="${time} ${escape_html(event.title)}"><span class="event__time">${time}</span><span class="event__title">${escape_html(event.title)}</span></button><span class="event__handle event__handle--bottom" data-edge="end" aria-hidden="true"></span>`;
+      day_column.append(node);
+    });
+    const now_line = document.createElement("div");
+    now_line.className = "day__now";
+    now_line.setAttribute("aria-hidden", "true");
+    now_line.style.top = `${NOW * per}px`;
+    day_column.append(now_line);
+  };
+  document.querySelectorAll("[data-slot]").forEach((button) => {
+    button.addEventListener("click", () => {
+      slot = Number(button.dataset.slot);
+      document.querySelectorAll("[data-slot]").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      render_day();
+      day_scroller.scrollTop = (8 * 60) * px_per_min();
+    });
+  });
+  const minute_at = (client_y) => (client_y - day_column.getBoundingClientRect().top) / px_per_min();
+  const snap = (minute, step) => Math.round(minute / step) * step;
+  let drag = null;
+  day_column.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    const node = event.target.closest(".event");
+    const at = minute_at(event.clientY);
+    if (node !== null) {
+      const target = events.find((item) => item.id === Number(node.dataset.id));
+      drag = { kind: event.target.dataset.edge ?? "move", target, node, origin: at, start: target.start, end: target.end, y: event.clientY, moved: false };
+    } else {
+      if (event.pointerType === "touch") return;
+      const step = Math.min(slot, 15);
+      drag = { kind: "create", origin: Math.floor(at / step) * step, step, y: event.clientY, moved: false, draft: null };
+    }
+    day_column.setPointerCapture(event.pointerId);
+  });
+  day_column.addEventListener("pointermove", (event) => {
+    if (drag === null) return;
+    if (!drag.moved && Math.abs(event.clientY - drag.y) < 4) return;
+    drag.moved = true;
+    const at = minute_at(event.clientY);
+    if (drag.kind === "create") {
+      const edge = snap(at, drag.step);
+      const start = Math.max(0, Math.min(drag.origin, edge));
+      const end = Math.min(24 * 60, Math.max(drag.origin + drag.step, edge));
+      if (drag.draft === null) {
+        drag.draft = document.createElement("div");
+        drag.draft.className = "day__draft";
+        drag.draft.setAttribute("aria-hidden", "true");
+        day_column.append(drag.draft);
+      }
+      drag.draft.style.top = `${start * px_per_min()}px`;
+      drag.draft.style.height = `${(end - start) * px_per_min()}px`;
+      drag.draft.textContent = `${hhmm(start)}–${hhmm(end)}`;
+      drag.range = [start, end];
+      return;
+    }
+    const delta = snap(at - drag.origin, SNAP);
+    const length = drag.end - drag.start;
+    if (drag.kind === "move") {
+      drag.target.start = Math.max(0, Math.min(24 * 60 - length, drag.start + delta));
+      drag.target.end = drag.target.start + length;
+    } else if (drag.kind === "start") {
+      drag.target.start = Math.max(0, Math.min(drag.end - MIN_LENGTH, drag.start + delta));
+    } else {
+      drag.target.end = Math.min(24 * 60, Math.max(drag.start + MIN_LENGTH, drag.end + delta));
+    }
+    render_day();
+    day_column.querySelector(`.event[data-id="${drag.target.id}"]`)?.classList.add("is-dragging");
+  });
+  const finish_drag = (event) => {
+    if (drag === null) return;
+    if (day_column.hasPointerCapture(event.pointerId)) day_column.releasePointerCapture(event.pointerId);
+    if (drag.kind === "create") {
+      drag.draft?.remove();
+      const [start, end] = drag.moved ? drag.range : [drag.origin, drag.origin + 30];
+      if (end > start) {
+        events.push({ id: next_id, start, end, title: "新しい予定", color: null });
+        day_status.textContent = `${hhmm(start)}–${hhmm(end)} に予定を作りました`;
+        next_id += 1;
+      }
+    } else if (drag.moved) {
+      day_status.textContent = `「${drag.target.title}」を ${hhmm(drag.target.start)}–${hhmm(drag.target.end)} にしました`;
+    } else {
+      day_status.textContent = `「${drag.target.title}」の編集を開きます（見本では開かない）`;
+    }
+    drag = null;
+    render_day();
+  };
+  day_column.addEventListener("pointerup", finish_drag);
+  day_column.addEventListener("pointercancel", finish_drag);
+  day_column.addEventListener("keydown", (event) => {
+    const node = event.target.closest(".event");
+    if (node === null || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) return;
+    event.preventDefault();
+    const target = events.find((item) => item.id === Number(node.dataset.id));
+    const delta = event.key === "ArrowUp" ? -SNAP : SNAP;
+    if (event.shiftKey) target.end = Math.min(24 * 60, Math.max(target.start + MIN_LENGTH, target.end + delta));
+    else if (target.start + delta >= 0 && target.end + delta <= 24 * 60) { target.start += delta; target.end += delta; }
+    render_day();
+    day_column.querySelector(`.event[data-id="${target.id}"] .event__body`).focus();
+    day_status.textContent = `「${target.title}」を ${hhmm(target.start)}–${hhmm(target.end)} にしました`;
+  });
+  render_day();
+  day_scroller.scrollTop = (8 * 60 + 30) * px_per_min();
+
+  // ===== 欄の位置と列の幅を変えられるダッシュボード =====
+  const board = document.getElementById("js-board");
+  const board_columns = document.getElementById("js-board-columns");
+  const board_status = document.getElementById("js-board-status");
+  const cards = {
+    today: { title: "今日の予定", icon: "calendar", body: "09:00 倉庫 B の棚卸し、13:00 見積もりの下書き" },
+    tasks: { title: "やること", icon: "list-checks", body: "#1234 棚の札を直す、#1235 台車の車輪を頼む" },
+    notes: { title: "メモ", icon: "file-text", body: "入口の箱は明日もう一度数える" },
+    inbox: { title: "届いたもの", icon: "inbox", body: "段ボール 50 枚が届いた", half: true },
+    stars: { title: "よく使う項目", icon: "star", body: "倉庫 B の在庫表", half: true },
+    log: { title: "最近の記録", icon: "clock", body: "14:05 3 件を送った" },
+  };
+  const LEAD = "today";
+  let board_layout = [["today", "tasks"], ["inbox", "stars", "notes"], ["log"]];
+  let widths = [33.3, 33.4, 33.3];
+  let board_mode = "";
+  const mode_of = (width) => (width >= 1200 ? "wide" : (width >= 900 ? "medium" : "narrow"));
+  const view_columns = () => {
+    if (board_mode === "wide") return board_layout.map((ids, index) => ({ ids, index }));
+    if (board_mode === "medium") return [{ ids: board_layout[0], index: 0 }, { ids: [...board_layout[1], ...board_layout[2]], index: 1 }];
+    const all = board_layout.flat();
+    return [{ ids: [LEAD, ...all.filter((id) => id !== LEAD)], index: 0 }];
+  };
+  const half_pairs = (ids) => {
+    const paired = new Set();
+    for (let i = 0; i < ids.length - 1; i += 1) {
+      if (cards[ids[i]].half && cards[ids[i + 1]].half && !paired.has(ids[i])) { paired.add(ids[i]); paired.add(ids[i + 1]); i += 1; }
+    }
+    return paired;
+  };
+  const render_board = (focus_id) => {
+    board.dataset.mode = board_mode;
+    board_columns.innerHTML = "";
+    const views = view_columns();
+    board_columns.style.gridTemplateColumns = board_mode === "wide"
+      ? `minmax(0, ${widths[0]}fr) 16px minmax(0, ${widths[1]}fr) 16px minmax(0, ${widths[2]}fr)`
+      : (board_mode === "medium" ? "minmax(0, 3fr) minmax(0, 2fr)" : "minmax(0, 1fr)");
+    board_columns.style.columnGap = board_mode === "wide" ? "0" : "";
+    views.forEach((view, view_index) => {
+      if (board_mode === "wide" && view_index > 0) {
+        const splitter = document.createElement("div");
+        splitter.className = "board__splitter";
+        splitter.dataset.index = String(view_index - 1);
+        splitter.tabIndex = 0;
+        splitter.setAttribute("role", "separator");
+        splitter.setAttribute("aria-orientation", "vertical");
+        splitter.setAttribute("aria-label", `${view_index} 列目と ${view_index + 1} 列目の境目`);
+        splitter.setAttribute("aria-valuemin", "15");
+        splitter.setAttribute("aria-valuemax", "70");
+        splitter.setAttribute("aria-valuenow", String(widths[view_index - 1]));
+        splitter.setAttribute("aria-valuetext", `${view_index} 列目は ${widths[view_index - 1]}%`);
+        splitter.title = "ドラッグか ←→ で列の幅を変える。ダブルクリックで等分に戻す";
+        board_columns.append(splitter);
+      }
+      const column = document.createElement("div");
+      column.className = "board__column";
+      column.dataset.column = String(view.index);
+      const pairs = half_pairs(view.ids);
+      view.ids.forEach((id) => {
+        const card = cards[id];
+        const wrap = document.createElement("div");
+        wrap.className = `board-card${pairs.has(id) && board_mode !== "narrow" ? " is-half-pair" : ""}`;
+        wrap.dataset.id = id;
+        const movable = board_mode === "wide";
+        wrap.innerHTML = `${movable ? `<button type="button" class="board-card__handle" draggable="true" aria-haspopup="menu" aria-expanded="false" aria-label="「${card.title}」を動かす" title="ドラッグで動かす。押すとメニューで動かせる">${icon_svg("grip-horizontal", 14)}</button>` : ""}<section class="section" aria-label="${card.title}"><div class="section__header"><h3 class="section__heading">${icon_svg(card.icon, 18)}${card.title}</h3></div><p class="section__note">${card.body}</p></section>`;
+        column.append(wrap);
+      });
+      board_columns.append(column);
+    });
+    if (focus_id !== undefined) board_columns.querySelector(`.board-card[data-id="${focus_id}"] .board-card__handle`)?.focus();
+  };
+  const locate = (id) => {
+    const column = board_layout.findIndex((ids) => ids.includes(id));
+    return { column, index: board_layout[column].indexOf(id) };
+  };
+  const move_card = (id, column, index) => {
+    const from = locate(id);
+    board_layout[from.column].splice(from.index, 1);
+    const target = board_layout[column];
+    target.splice(Math.max(0, Math.min(index, target.length)), 0, id);
+    render_board(id);
+    const at = locate(id);
+    board_status.textContent = `「${cards[id].title}」を ${at.column + 1} 列目の ${at.index + 1} 番目に動かしました`;
+  };
+  new ResizeObserver(() => {
+    const next = mode_of(board.getBoundingClientRect().width);
+    if (next !== board_mode) { board_mode = next; render_board(); }
+  }).observe(board);
+
+  // 取っ手のメニュー
+  let board_menu = null;
+  const close_menu = (restore) => {
+    if (board_menu === null) return;
+    const handle = board_menu.parentElement.querySelector(".board-card__handle");
+    handle.setAttribute("aria-expanded", "false");
+    board_menu.remove();
+    board_menu = null;
+    if (restore) handle.focus();
+  };
+  const open_menu = (wrap) => {
+    const id = wrap.dataset.id;
+    const at = locate(id);
+    const items = [
+      { label: "上へ", icon: "arrow-up", ok: at.index > 0, run: () => move_card(id, at.column, at.index - 1) },
+      { label: "下へ", icon: "arrow-down", ok: at.index < board_layout[at.column].length - 1, run: () => move_card(id, at.column, at.index + 1) },
+      { label: "左の列へ", icon: "arrow-left", ok: at.column > 0, run: () => move_card(id, at.column - 1, at.index) },
+      { label: "右の列へ", icon: "arrow-right", ok: at.column < 2, run: () => move_card(id, at.column + 1, at.index) },
+      { label: cards[id].half ? "全幅にする" : "半分の幅にする", icon: "columns-2", ok: true, run: () => { cards[id].half = !cards[id].half; render_board(id); board_status.textContent = `「${cards[id].title}」を${cards[id].half ? "半分の幅" : "全幅"}にしました`; } },
+    ];
+    board_menu = document.createElement("div");
+    board_menu.className = "board-menu";
+    board_menu.setAttribute("role", "menu");
+    board_menu.setAttribute("aria-label", `「${cards[id].title}」を動かす`);
+    items.forEach((item) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "board-menu__item";
+      button.setAttribute("role", "menuitem");
+      button.tabIndex = -1;
+      if (!item.ok) button.setAttribute("aria-disabled", "true");
+      button.innerHTML = `${icon_svg(item.icon, 16)}${item.label}`;
+      button.addEventListener("click", () => { if (!item.ok) return; close_menu(false); item.run(); });
+      board_menu.append(button);
+    });
+    board_menu.addEventListener("keydown", (event) => {
+      const buttons = [...board_menu.querySelectorAll("button")];
+      const index = buttons.indexOf(document.activeElement);
+      const next = { ArrowDown: Math.min(buttons.length - 1, index + 1), ArrowUp: Math.max(0, index - 1), Home: 0, End: buttons.length - 1 }[event.key];
+      if (event.key === "Escape" || event.key === "Tab") { event.preventDefault(); close_menu(true); return; }
+      if (next === undefined) return;
+      event.preventDefault();
+      buttons[next].focus();
+    });
+    wrap.append(board_menu);
+    wrap.querySelector(".board-card__handle").setAttribute("aria-expanded", "true");
+    board_menu.querySelector("button").focus();
+  };
+  board_columns.addEventListener("click", (event) => {
+    const handle = event.target.closest(".board-card__handle");
+    if (handle === null) return;
+    const wrap = handle.closest(".board-card");
+    const was_open = board_menu !== null && board_menu.parentElement === wrap;
+    close_menu(false);
+    if (!was_open) open_menu(wrap);
+  });
+  document.addEventListener("pointerdown", (event) => { if (board_menu !== null && !board_menu.parentElement.contains(event.target)) close_menu(false); });
+
+  // ドラッグで並べ替え（HTML のドラッグ・アンド・ドロップ）
+  let dragging_id = null;
+  let drop_at = null;
+  const clear_line = () => board_columns.querySelectorAll(".board__drop-line").forEach((line) => line.remove());
+  board_columns.addEventListener("dragstart", (event) => {
+    const handle = event.target.closest(".board-card__handle");
+    if (handle === null) return;
+    const wrap = handle.closest(".board-card");
+    dragging_id = wrap.dataset.id;
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", dragging_id);
+    event.dataTransfer.setDragImage(wrap, wrap.offsetWidth / 2, 12);
+    requestAnimationFrame(() => wrap.classList.add("is-dragging"));
+  });
+  board_columns.addEventListener("dragover", (event) => {
+    if (dragging_id === null) return;
+    const column = event.target.closest(".board__column");
+    if (column === null) return;
+    event.preventDefault();
+    const column_index = Number(column.dataset.column);
+    const wraps = [...column.querySelectorAll(".board-card")];
+    let index = wraps.length;
+    for (let i = 0; i < wraps.length; i += 1) {
+      const rect = wraps[i].getBoundingClientRect();
+      const before = wraps[i].classList.contains("is-half-pair")
+        ? (event.clientY < rect.bottom && event.clientX < rect.left + rect.width / 2 && event.clientY > rect.top) || event.clientY < rect.top
+        : event.clientY < rect.top + rect.height / 2;
+      if (before) { index = i; break; }
+    }
+    const from = locate(dragging_id);
+    const same = from.column === column_index && (index === from.index || index === from.index + 1);
+    clear_line();
+    drop_at = same ? null : { column: column_index, index: from.column === column_index && index > from.index ? index - 1 : index };
+    if (same) return;
+    const line = document.createElement("div");
+    line.className = "board__drop-line";
+    line.setAttribute("aria-hidden", "true");
+    if (index < wraps.length) column.insertBefore(line, wraps[index]); else column.append(line);
+  });
+  board_columns.addEventListener("drop", (event) => {
+    event.preventDefault();
+    clear_line();
+    if (dragging_id !== null && drop_at !== null) move_card(dragging_id, drop_at.column, drop_at.index);
+  });
+  board_columns.addEventListener("dragend", () => {
+    clear_line();
+    board_columns.querySelectorAll(".is-dragging").forEach((node) => node.classList.remove("is-dragging"));
+    dragging_id = null;
+    drop_at = null;
+  });
+
+  // 列の境目のつまみ
+  const set_split = (index, left_value) => {
+    const pair = widths[index] + widths[index + 1];
+    const left = Math.round(Math.max(15, Math.min(70, pair - 15, left_value)) * 10) / 10;
+    const right = Math.round((pair - left) * 10) / 10;
+    if (right < 15 || right > 70) return;
+    widths[index] = left;
+    widths[index + 1] = right;
+    board_columns.style.gridTemplateColumns = `minmax(0, ${widths[0]}fr) 16px minmax(0, ${widths[1]}fr) 16px minmax(0, ${widths[2]}fr)`;
+    const splitter = board_columns.querySelector(`.board__splitter[data-index="${index}"]`);
+    splitter.setAttribute("aria-valuenow", String(left));
+    splitter.setAttribute("aria-valuetext", `${index + 1} 列目は ${left}%`);
+  };
+  let split_drag = null;
+  board_columns.addEventListener("pointerdown", (event) => {
+    const splitter = event.target.closest(".board__splitter");
+    if (splitter === null || event.button !== 0) return;
+    const index = Number(splitter.dataset.index);
+    split_drag = { splitter, index, x: event.clientX, start: widths[index], scale: 100 / (board_columns.getBoundingClientRect().width - 32) };
+    splitter.setPointerCapture(event.pointerId);
+    splitter.classList.add("is-dragging");
+    mark_resizing(true);
+  });
+  board_columns.addEventListener("pointermove", (event) => {
+    if (split_drag === null) return;
+    set_split(split_drag.index, split_drag.start + (event.clientX - split_drag.x) * split_drag.scale);
+  });
+  const end_split = () => {
+    if (split_drag === null) return;
+    split_drag.splitter.classList.remove("is-dragging");
+    split_drag = null;
+    mark_resizing(false);
+  };
+  board_columns.addEventListener("pointerup", end_split);
+  board_columns.addEventListener("pointercancel", end_split);
+  board_columns.addEventListener("keydown", (event) => {
+    const splitter = event.target.closest(".board__splitter");
+    if (splitter === null) return;
+    const index = Number(splitter.dataset.index);
+    const delta = { ArrowLeft: -2, ArrowRight: 2 }[event.key];
+    if (delta === undefined) return;
+    event.preventDefault();
+    set_split(index, widths[index] + delta);
+  });
+  board_columns.addEventListener("dblclick", (event) => {
+    if (event.target.closest(".board__splitter") === null) return;
+    widths = [33.3, 33.4, 33.3];
+    render_board();
+    board_status.textContent = "列の幅を等分に戻しました";
+  });
+
+  // ===== 3 ペイン =====
+  const panes = document.getElementById("js-panes");
+  const panes_list = document.getElementById("js-panes-list");
+  const panes_detail = document.getElementById("js-panes-detail");
+  const items = [
+    { key: "#1201", title: "倉庫 B の棚卸し", state: "確認待ち" },
+    { key: "#1202", title: "案件エーの見積もり", state: "調べている" },
+    { key: "#1203", title: "台車の車輪を頼む", state: "未着手" },
+    { key: "#1204", title: "倉庫 A の鍵を返す", state: "済み" },
+    { key: "#1205", title: "棚の札を書き直す", state: "未着手" },
+  ];
+  let current = 0;
+  const render_list = () => {
+    panes_list.innerHTML = "";
+    items.forEach((item, index) => {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "pick-row";
+      row.dataset.index = String(index);
+      if (index === current) row.setAttribute("aria-current", "true");
+      row.innerHTML = `<span>${item.key} ${item.title}</span><span class="pick-row__meta">${item.state}</span>`;
+      panes_list.append(row);
+    });
+  };
+  const select_item = (index, focus_row) => {
+    current = index;
+    const item = items[index];
+    document.getElementById("js-detail-title").innerHTML = `<span class="sticky-bar__key">${item.key}</span>${item.title}`;
+    document.getElementById("js-detail-state").textContent = item.state;
+    document.getElementById("js-detail-prev").disabled = index === 0;
+    document.getElementById("js-detail-next").disabled = index === items.length - 1;
+    document.getElementById("js-detail-message").textContent = "";
+    panes.dataset.selected = "true";
+    render_list();
+    panes_detail.scrollTop = 0;
+    if (focus_row) panes_list.querySelector(`[data-index="${index}"]`)?.focus();
+    panes_list.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
+  };
+  panes_list.addEventListener("click", (event) => {
+    const row = event.target.closest(".pick-row");
+    if (row !== null) select_item(Number(row.dataset.index), true);
+  });
+  panes_list.addEventListener("keydown", (event) => {
+    const next = { ArrowDown: Math.min(items.length - 1, current + 1), ArrowUp: Math.max(0, current - 1) }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    select_item(next, true);
+  });
+  document.getElementById("js-detail-prev").addEventListener("click", () => select_item(current - 1, false));
+  document.getElementById("js-detail-next").addEventListener("click", () => select_item(current + 1, false));
+  document.getElementById("js-detail-done").addEventListener("click", () => { document.getElementById("js-detail-message").textContent = "見本では状態を変えない。失敗や競合のときだけ、ここに文で知らせる"; });
+  const collapse_button = document.getElementById("js-panes-collapse");
+  const expand_button = document.getElementById("js-panes-expand");
+  const set_collapsed = (collapsed) => {
+    panes.classList.toggle("is-collapsed", collapsed);
+    collapse_button.setAttribute("aria-expanded", String(!collapsed));
+    expand_button.setAttribute("aria-expanded", String(!collapsed));
+    (collapsed ? expand_button : collapse_button).focus();
+  };
+  collapse_button.addEventListener("click", () => set_collapsed(true));
+  expand_button.addEventListener("click", () => set_collapsed(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "[" || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target.closest("input, textarea, select, [contenteditable]") !== null) return;
+    if (!panes.contains(document.activeElement)) return;
+    set_collapsed(!panes.classList.contains("is-collapsed"));
+  });
+  // 補助のペインの幅のつまみ
+  const resizer = document.getElementById("js-panes-resizer");
+  const ASIDE = { min: 280, max: 720, default: 320, step: 24 };
+  let aside_width = ASIDE.default;
+  const set_aside = (width) => {
+    aside_width = Math.max(ASIDE.min, Math.min(ASIDE.max, Math.round(width)));
+    panes.style.setProperty("--aside-width", `${aside_width}px`);
+    resizer.setAttribute("aria-valuemin", String(ASIDE.min));
+    resizer.setAttribute("aria-valuemax", String(ASIDE.max));
+    resizer.setAttribute("aria-valuenow", String(aside_width));
+    resizer.setAttribute("aria-valuetext", aside_width === ASIDE.default ? "既定の幅" : `${aside_width}px`);
+  };
+  set_aside(ASIDE.default);
+  let pane_drag = null;
+  resizer.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    pane_drag = { x: event.clientX, start: aside_width };
+    resizer.setPointerCapture(event.pointerId);
+    resizer.classList.add("is-dragging");
+    panes.classList.add("is-resizing");
+    mark_resizing(true);
+  });
+  resizer.addEventListener("pointermove", (event) => { if (pane_drag !== null) set_aside(pane_drag.start - (event.clientX - pane_drag.x)); });
+  const end_pane = () => {
+    if (pane_drag === null) return;
+    pane_drag = null;
+    resizer.classList.remove("is-dragging");
+    panes.classList.remove("is-resizing");
+    mark_resizing(false);
+  };
+  resizer.addEventListener("pointerup", end_pane);
+  resizer.addEventListener("pointercancel", end_pane);
+  resizer.addEventListener("dblclick", () => set_aside(ASIDE.default));
+  resizer.addEventListener("keydown", (event) => {
+    const delta = { ArrowLeft: ASIDE.step, ArrowRight: -ASIDE.step }[event.key];
+    if (event.key === "Home") set_aside(ASIDE.min);
+    else if (event.key === "End") set_aside(ASIDE.max);
+    else if (delta !== undefined) set_aside(aside_width + delta);
+    else return;
+    event.preventDefault();
+  });
+  // 狭い幅のタブと「一覧へ戻る」
+  document.querySelectorAll("[data-pane-tab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      panes.dataset.tab = tab.dataset.paneTab;
+      document.querySelectorAll("[data-pane-tab]").forEach((other) => other.setAttribute("aria-selected", String(other === tab)));
+    });
+  });
+  document.getElementById("js-panes-back").addEventListener("click", () => {
+    panes.dataset.selected = "false";
+    panes_list.querySelector(`[data-index="${current}"]`)?.focus();
+  });
+  select_item(0, false);
+
+  // ===== 会話の吹き出し =====
+  const thread = document.getElementById("js-chat-thread");
+  const latest = document.getElementById("js-chat-latest");
+  const chat_input = document.getElementById("js-chat-input");
+  const chat_send = document.getElementById("js-chat-send");
+  const typing = document.getElementById("js-chat-typing");
+  const chat_error = document.getElementById("js-chat-error");
+  const STICK_PX = 48;
+  let minute = 9 * 60;
+  const near_bottom = () => thread.scrollHeight - thread.scrollTop - thread.clientHeight < STICK_PX;
+  const add_bubble = (text, me, failed) => {
+    const stick = near_bottom();
+    minute += 3;
+    const item = document.createElement("li");
+    item.className = `bubble${me ? " bubble--me" : ""}${failed ? " bubble--failed" : ""}`;
+    const body = document.createElement("p");
+    body.className = "bubble__text";
+    body.textContent = text;
+    item.append(body);
+    item.insertAdjacentHTML("beforeend", `<time class="bubble__time" datetime="2026-11-26T${hhmm(minute)}">${hhmm(minute)}</time>`);
+    if (failed) {
+      item.insertAdjacentHTML("beforeend", `<span class="bubble__failed" role="alert">${icon_svg("circle-alert", 14)}送れませんでした<button type="button" class="button ghost small">${icon_svg("rotate-ccw", 16)}もう一度送る</button></span>`);
+      item.querySelector("button").addEventListener("click", () => {
+        item.classList.remove("bubble--failed");
+        item.querySelector(".bubble__failed").remove();
+        chat_input.focus();
+      });
+    }
+    thread.append(item);
+    if (stick || me) thread.scrollTop = thread.scrollHeight;
+    latest.hidden = near_bottom();
+  };
+  const replies = ["分かりました。棚 4 からは来週にしましょう。", "入口の箱の数は、明日もう一度見てください。", "倉庫 A の鍵は事務所の箱へ。"];
+  ["倉庫 B の棚卸しはどこまで進みましたか。", "棚 3 まで終わりました。", "入口の箱の数が合いません。", "どのくらい違いますか。", "2 箱足りません。", "伝票と照らし合わせます。", "お願いします。", "照らし合わせました。伝票の書き間違いでした。"]
+    .forEach((text, index) => add_bubble(text, index % 2 === 1, false));
+  add_bubble("棚の札も直しておきます。", true, true);
+  thread.addEventListener("scroll", () => { latest.hidden = near_bottom(); });
+  latest.addEventListener("click", () => { thread.scrollTop = thread.scrollHeight; latest.hidden = true; chat_input.focus(); });
+  const fit_input = (input) => {
+    input.rows = Math.min(4, Math.max(1, input.value.split("\n").length));
+  };
+  let sending = false;
+  const send = () => {
+    const text = chat_input.value.trim();
+    if (text === "" || sending) return;
+    sending = true;
+    chat_send.disabled = true;
+    chat_error.textContent = "";
+    add_bubble(text, true, false);
+    chat_input.value = "";
+    fit_input(chat_input);
+    typing.hidden = false;
+    setTimeout(() => {
+      typing.hidden = true;
+      add_bubble(replies[minute % replies.length], false, false);
+      sending = false;
+      chat_send.disabled = chat_input.value.trim() === "";
+    }, 2500);
+  };
+  chat_input.addEventListener("input", () => { fit_input(chat_input); chat_send.disabled = sending || chat_input.value.trim() === ""; });
+  chat_input.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.shiftKey || event.isComposing || event.keyCode === 229) return;
+    event.preventDefault();
+    send();
+  });
+  chat_send.addEventListener("click", send);
+
+  // ===== 右下に浮かぶパネル =====
+  const dock_panel = document.getElementById("js-dock-panel");
+  const dock_launcher = document.getElementById("js-dock-launcher");
+  const dock_resize = document.getElementById("js-dock-resize");
+  const dock = document.getElementById("js-dock");
+  const DOCK = { width: [280, 640, 360], height: [240, 560, 320] };
+  let dock_size = { width: DOCK.width[2], height: DOCK.height[2] };
+  const set_dock = (width, height) => {
+    dock_size = {
+      width: Math.max(DOCK.width[0], Math.min(DOCK.width[1], Math.round(width))),
+      height: Math.max(DOCK.height[0], Math.min(DOCK.height[1], Math.round(height))),
+    };
+    dock.style.setProperty("--dock-width", `${dock_size.width}px`);
+    dock.style.setProperty("--dock-height", `${dock_size.height}px`);
+  };
+  set_dock(dock_size.width, dock_size.height);
+  const set_open = (open) => {
+    dock_panel.hidden = !open;
+    dock.classList.toggle("is-open", open);
+    dock_launcher.hidden = open;
+    dock_launcher.setAttribute("aria-expanded", String(open));
+    if (open) {
+      dock_launcher.querySelector(".unread-dot")?.remove();
+      dock_launcher.setAttribute("aria-label", "会話のパネルを開く");
+      document.getElementById("js-dock-input").focus();
+    } else dock_launcher.focus();
+  };
+  dock_launcher.addEventListener("click", () => set_open(true));
+  document.getElementById("js-dock-close").addEventListener("click", () => set_open(false));
+  let dock_drag = null;
+  dock_resize.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    dock_drag = { x: event.clientX, y: event.clientY, ...dock_size };
+    dock_resize.setPointerCapture(event.pointerId);
+    dock_resize.classList.add("is-dragging");
+    mark_resizing(true);
+  });
+  dock_resize.addEventListener("pointermove", (event) => {
+    if (dock_drag !== null) set_dock(dock_drag.width - (event.clientX - dock_drag.x), dock_drag.height - (event.clientY - dock_drag.y));
+  });
+  const end_dock = () => { if (dock_drag === null) return; dock_drag = null; dock_resize.classList.remove("is-dragging"); mark_resizing(false); };
+  dock_resize.addEventListener("pointerup", end_dock);
+  dock_resize.addEventListener("pointercancel", end_dock);
+  dock_resize.addEventListener("dblclick", () => set_dock(DOCK.width[2], DOCK.height[2]));
+  dock_resize.addEventListener("keydown", (event) => {
+    const moves = { ArrowLeft: [20, 0], ArrowRight: [-20, 0], ArrowUp: [0, 20], ArrowDown: [0, -20] }[event.key];
+    if (moves === undefined) return;
+    event.preventDefault();
+    set_dock(dock_size.width + moves[0], dock_size.height + moves[1]);
+  });
+
+  // ===== 左右の編集画面 =====
+  const editor_text = document.getElementById("js-editor-text");
+  const editor_preview = document.getElementById("js-editor-preview");
+  const editor_status = document.getElementById("js-editor-status");
+  const editor_save = document.getElementById("js-editor-save");
+  const editor_panes = document.getElementById("js-editor-panes");
+  const render_preview = () => {
+    editor_preview.replaceChildren();
+    let list = null;
+    editor_text.value.split("\n").forEach((line) => {
+      if (line.startsWith("- ")) {
+        if (list === null) { list = document.createElement("ul"); editor_preview.append(list); }
+        const li = document.createElement("li");
+        li.textContent = line.slice(2);
+        list.append(li);
+        return;
+      }
+      list = null;
+      if (line.trim() === "") return;
+      const heading = line.match(/^#{1,3} (.*)$/);
+      const block = document.createElement(heading === null ? "p" : "h3");
+      block.textContent = heading === null ? line : heading[1];
+      editor_preview.append(block);
+    });
+  };
+  let saved_text = editor_text.value;
+  let save_timer = 0;
+  let saving = null;
+  const now_hhmm = () => { const date = new Date(); return `${pad(date.getHours())}:${pad(date.getMinutes())}`; };
+  const save_now = async () => {
+    clearTimeout(save_timer);
+    if (saving !== null) await saving;
+    if (editor_text.value === saved_text) return;
+    const text = editor_text.value;
+    editor_status.textContent = "保存中…";
+    editor_save.disabled = true;
+    saving = new Promise((resolve) => setTimeout(resolve, 600));
+    await saving;
+    saving = null;
+    saved_text = text;
+    const dirty = editor_text.value !== saved_text;
+    editor_status.textContent = dirty ? "保存していない変更があります（書くのが止まると自動で保存します）" : `保存済み（${now_hhmm()}）`;
+    editor_save.disabled = !dirty;
+    if (dirty) save_timer = setTimeout(save_now, 2000);
+  };
+  editor_text.addEventListener("input", () => {
+    render_preview();
+    const dirty = editor_text.value !== saved_text;
+    editor_save.disabled = !dirty;
+    if (saving === null) editor_status.textContent = dirty ? "保存していない変更があります（書くのが止まると自動で保存します）" : `保存済み（${now_hhmm()}）`;
+    clearTimeout(save_timer);
+    if (dirty) save_timer = setTimeout(save_now, 2000);
+  });
+  editor_text.addEventListener("keydown", (event) => {
+    if ((event.metaKey || event.ctrlKey) && (event.key === "s" || event.key === "Enter")) { event.preventDefault(); save_now(); }
+  });
+  editor_save.addEventListener("click", save_now);
+  document.querySelectorAll("[data-side]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const side = button.dataset.side;
+      document.querySelectorAll("[data-side]").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      editor_panes.classList.toggle("is-preview-left", side === "left");
+      editor_panes.classList.toggle("is-single", side === "none");
+      editor_preview.hidden = side === "none";
+    });
+  });
+  render_preview();
+
+  // ===== 図の拡大 =====
+  const figure = document.getElementById("js-figure");
+  const zoom = document.getElementById("js-zoom");
+  const zoom_fit = document.getElementById("js-zoom-fit");
+  const zoom_scroll = document.getElementById("js-zoom-scroll");
+  const zoom_percent = document.getElementById("js-zoom-percent");
+  const zoom_out = document.getElementById("js-zoom-out");
+  const zoom_in = document.getElementById("js-zoom-in");
+  const STEPS = [50, 75, 100, 150, 200, 300, 400];
+  let step_index = 2;
+  const apply_zoom = () => {
+    const value = STEPS[step_index];
+    zoom_fit.style.setProperty("--zoom", String(value / 100));
+    zoom_percent.textContent = `${value}%`;
+    zoom_percent.setAttribute("aria-label", `倍率 ${value}%。押すと画面に合わせる`);
+    zoom_out.disabled = step_index === 0;
+    zoom_in.disabled = step_index === STEPS.length - 1;
+  };
+  const open_zoom = () => {
+    const svg = figure.querySelector("svg").cloneNode(true);
+    const box = svg.viewBox.baseVal;
+    zoom_fit.replaceChildren(svg);
+    zoom_fit.style.setProperty("--ratio", String(box.width / box.height));
+    document.getElementById("js-zoom-title").textContent = figure.dataset.title;
+    step_index = 2;
+    apply_zoom();
+    zoom.hidden = false;
+    document.getElementById("js-zoom-close").focus();
+  };
+  const close_zoom = () => { zoom.hidden = true; figure.focus(); };
+  figure.addEventListener("click", open_zoom);
+  figure.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open_zoom(); } });
+  zoom_out.addEventListener("click", () => { step_index = Math.max(0, step_index - 1); apply_zoom(); });
+  zoom_in.addEventListener("click", () => { step_index = Math.min(STEPS.length - 1, step_index + 1); apply_zoom(); });
+  zoom_percent.addEventListener("click", () => { step_index = 2; apply_zoom(); });
+  document.getElementById("js-zoom-close").addEventListener("click", close_zoom);
+  zoom.addEventListener("click", (event) => { if (event.target === zoom) close_zoom(); });
+  zoom.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") { event.preventDefault(); close_zoom(); return; }
+    if (event.key === "+" || event.key === "=") { step_index = Math.min(STEPS.length - 1, step_index + 1); apply_zoom(); return; }
+    if (event.key === "-") { step_index = Math.max(0, step_index - 1); apply_zoom(); return; }
+    if (event.key !== "Tab") return;
+    const focusables = [...zoom.querySelectorAll("button:not(:disabled)")];
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  let pan = null;
+  zoom_scroll.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    pan = { x: event.clientX, y: event.clientY, left: zoom_scroll.scrollLeft, top: zoom_scroll.scrollTop };
+    zoom_scroll.setPointerCapture(event.pointerId);
+    zoom_scroll.classList.add("is-panning");
+  });
+  zoom_scroll.addEventListener("pointermove", (event) => {
+    if (pan === null) return;
+    zoom_scroll.scrollLeft = pan.left - (event.clientX - pan.x);
+    zoom_scroll.scrollTop = pan.top - (event.clientY - pan.y);
+  });
+  const end_pan = () => { pan = null; zoom_scroll.classList.remove("is-panning"); };
+  zoom_scroll.addEventListener("pointerup", end_pan);
+  zoom_scroll.addEventListener("pointercancel", end_pan);
+
+  // ===== まとめて実行 =====
+  const batch_preview = document.getElementById("js-batch-preview");
+  const batch_loading = document.getElementById("js-batch-loading");
+  const batch_plan = document.getElementById("js-batch-plan");
+  const batch_confirm = document.getElementById("js-batch-confirm");
+  const batch_ask = document.getElementById("js-batch-ask");
+  const batch_actions = document.getElementById("js-batch-actions");
+  const batch_result = document.getElementById("js-batch-result");
+  const STATES = {
+    wait: { icon: "clock", text: "待ち" },
+    running: { icon: null, text: "送っている" },
+    done: { icon: "circle-check", text: "済み" },
+    refused: { icon: "circle-x", text: "断られた" },
+  };
+  const set_row_state = (row, state) => {
+    const cell = row.querySelector(".batch-row__state");
+    cell.className = `batch-row__state batch-row__state--${state}`;
+    cell.innerHTML = `${STATES[state].icon === null ? '<span class="spinner" aria-hidden="true"></span>' : icon_svg(STATES[state].icon, 14)}${STATES[state].text}`;
+  };
+  batch_preview.addEventListener("click", () => {
+    batch_preview.disabled = true;
+    batch_loading.textContent = "下見を作っています…";
+    setTimeout(() => {
+      batch_loading.textContent = "";
+      batch_preview.disabled = false;
+      batch_plan.hidden = false;
+      batch_result.replaceChildren();
+      batch_actions.hidden = false;
+      batch_plan.querySelectorAll(".batch-row").forEach((row) => set_row_state(row, "wait"));
+    }, 500);
+  });
+  batch_ask.addEventListener("click", () => {
+    batch_actions.hidden = true;
+    batch_confirm.hidden = false;
+    document.getElementById("js-batch-confirm-text").focus();
+  });
+  document.getElementById("js-batch-cancel").addEventListener("click", () => {
+    batch_confirm.hidden = true;
+    batch_actions.hidden = false;
+    batch_ask.focus();
+  });
+  document.getElementById("js-batch-run").addEventListener("click", async () => {
+    batch_confirm.hidden = true;
+    batch_preview.disabled = true;
+    const rows = [...batch_plan.querySelectorAll(".batch-row")];
+    const refused = [];
+    for (const row of rows) {
+      set_row_state(row, "running");
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      set_row_state(row, row.dataset.result);
+      if (row.dataset.result === "refused") refused.push(`${row.querySelector(".batch-row__title").textContent.split(" ")[0]}: ${row.dataset.reason}`);
+    }
+    batch_preview.disabled = false;
+    const band = document.createElement("div");
+    band.className = `result-band${refused.length > 0 ? " result-band--warning" : ""}`;
+    band.setAttribute("role", "status");
+    band.innerHTML = `<p class="result-band__title">${icon_svg(refused.length > 0 ? "triangle-alert" : "circle-check", 16)}${rows.length} 件のうち ${rows.length - refused.length} 件を送りました${refused.length > 0 ? `。${refused.length} 件は断られました` : ""}</p>`;
+    if (refused.length > 0) {
+      const list = document.createElement("ul");
+      list.className = "batch__refused";
+      refused.forEach((text) => { const li = document.createElement("li"); li.textContent = text; list.append(li); });
+      band.append(list);
+    }
+    batch_result.replaceChildren(band);
+  });
+})();
+</script>
+</body>
+</html>
