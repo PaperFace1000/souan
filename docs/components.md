@@ -57,6 +57,7 @@ React Aria の `TextField` でラベル・説明・エラーを入力欄と結�
 - 色は CodeMirror の `EditorView.theme` に CSS 変数で渡す（CodeMirror と Vim の部品の既定の色は固定の値で、暗いテーマで読めなくなるため）
   - 選んでいる範囲: `color-mix(in srgb, var(--color-accent) 28%, transparent)`（一覧の「開いているページ」と同じ）
   - ノーマルモードの四角いカーソル: 地 `accent`、上の字 `on-accent-strong`。欄からフォーカスが外れたら地を消して `accent` の 1px の線だけにする
+  - インサートモードの細いカーソル（`.cm-cursor`）: `text` の 2px の線。CodeMirror の既定は黒の 1.2px で、暗いテーマで見えなくなる。`accent` は淡いテーマで地との差が 3 に届かないので、細い線には使わない
   - 下のモードの表示（`--INSERT--`）と `:` のコマンドの欄: 地 `surface`、上の線 `border`、13px。`vim({ status: true })` で出す
 - `:w` は保存（自動保存を待たずに送る）。閉じる先が無いときは `:wq` と `:x` も保存だけにする
 - 欄の `aria-label` は、ふつうの欄と同じ名前にする（`EditorView.contentAttributes`）

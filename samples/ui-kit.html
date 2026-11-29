@@ -847,6 +847,7 @@ textarea.input { min-height: 96px; resize: vertical; line-height: 1.7; }
 .vim-field__selection { background: color-mix(in srgb, var(--color-accent) 28%, transparent); }
 .vim-field__cursor { background: var(--color-accent); color: var(--color-on-accent-strong); }
 .vim-field:not(.is-focused) .vim-field__cursor { background: none; color: inherit; outline: 1px solid var(--color-accent); }
+.vim-field__caret { display: inline-block; width: 0; height: 1.2em; margin-left: -1px; border-left: 2px solid var(--color-text); vertical-align: text-bottom; }
 .vim-field__status { padding: 0 10px; border-top: 1px solid var(--color-border); background: var(--color-surface); font-family: monospace; font-size: 13px; line-height: 1.9; }
 
 .dialog-stage {
@@ -1499,10 +1500,10 @@ SOFTWARE.
   <div class="demo-grid">
     <div class="field"><span class="field__label">ノーマルモード（フォーカス中）</span><div class="vim-field is-focused" role="img" aria-label="ノーマルモードの欄の見本"><div class="vim-field__body">雨の匂いが<span class="vim-field__cursor">し</span>た。</div><div class="vim-field__status">&nbsp;</div></div></div>
     <div class="field"><span class="field__label">ビジュアルモードで選んでいる</span><div class="vim-field is-focused" role="img" aria-label="範囲を選んでいる欄の見本"><div class="vim-field__body">雨の<span class="vim-field__selection">匂いが</span><span class="vim-field__cursor">し</span>た。</div><div class="vim-field__status">--VISUAL--</div></div></div>
-    <div class="field"><span class="field__label">インサートモード</span><div class="vim-field is-focused" role="img" aria-label="インサートモードの欄の見本"><div class="vim-field__body">雨の匂いがした。</div><div class="vim-field__status">--INSERT--</div></div></div>
+    <div class="field"><span class="field__label">インサートモード</span><div class="vim-field is-focused" role="img" aria-label="インサートモードの欄の見本"><div class="vim-field__body">雨の匂いが<span class="vim-field__caret"></span>した。</div><div class="vim-field__status">--INSERT--</div></div></div>
     <div class="field"><span class="field__label">フォーカスが外れている</span><div class="vim-field" role="img" aria-label="フォーカスが外れた欄の見本"><div class="vim-field__body">雨の匂いが<span class="vim-field__cursor">し</span>た。</div><div class="vim-field__status">&nbsp;</div></div></div>
   </div>
-  <p class="note">ふつうの複数行の欄と切り替えて使う。選んでいる範囲は accent を 28% 混ぜた地、ノーマルモードのカーソルは accent の地に on-accent-strong の字。下の帯は surface の地に border の上の線で、モードと : のコマンドを出す。</p>
+  <p class="note">ふつうの複数行の欄と切り替えて使う。選んでいる範囲は accent を 28% 混ぜた地、ノーマルモードのカーソルは accent の地に on-accent-strong の字。インサートモードの細いカーソルは text の 2px の線（暗いテーマでも見える）。下の帯は surface の地に border の上の線で、モードと : のコマンドを出す。</p>
 
   <h2 class="kit-title">チェックボックス・ラジオボタン</h2>
   <div class="demo-grid">
