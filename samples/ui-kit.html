@@ -840,6 +840,14 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em;
 /* 切り替えのボタン。押すたびに文言とアイコンが次の状態に変わる薄いボタン */
 .button.toggle-button { color: var(--color-muted); }
 textarea.input { min-height: 96px; resize: vertical; line-height: 1.7; }
+/* Vim のキー操作で書ける欄（CodeMirror の見た目を静的に写した見本） */
+.vim-field { border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-base); color: var(--color-text); overflow: hidden; }
+.vim-field.is-focused { outline: 2px solid var(--color-accent); border-color: var(--color-accent); }
+.vim-field__body { padding: 12px 18px; font-size: 17px; line-height: 1.9; white-space: pre-wrap; }
+.vim-field__selection { background: color-mix(in srgb, var(--color-accent) 28%, transparent); }
+.vim-field__cursor { background: var(--color-accent); color: var(--color-on-accent-strong); }
+.vim-field:not(.is-focused) .vim-field__cursor { background: none; color: inherit; outline: 1px solid var(--color-accent); }
+.vim-field__status { padding: 0 10px; border-top: 1px solid var(--color-border); background: var(--color-surface); font-family: monospace; font-size: 13px; line-height: 1.9; }
 
 .dialog-stage {
   position: relative; display: grid; place-items: center; padding: 32px 16px;
@@ -1486,6 +1494,15 @@ SOFTWARE.
     <div class="field"><label class="field__label" for="f4">ボタンと並べる（action）</label><div class="field__row"><input id="f4" class="input" value="https://example.com/"><button type="button" class="button secondary">確かめる</button></div></div>
     <div class="field demo-span"><label class="field__label" for="f5">メモ（複数行）</label><textarea id="f5" class="input">複数行の入力欄。縦にだけ広げられる。</textarea></div>
   </div>
+
+  <h2 class="kit-title">Vim のキー操作で書ける欄（静的な見本）</h2>
+  <div class="demo-grid">
+    <div class="field"><span class="field__label">ノーマルモード（フォーカス中）</span><div class="vim-field is-focused" role="img" aria-label="ノーマルモードの欄の見本"><div class="vim-field__body">雨の匂いが<span class="vim-field__cursor">し</span>た。</div><div class="vim-field__status">&nbsp;</div></div></div>
+    <div class="field"><span class="field__label">ビジュアルモードで選んでいる</span><div class="vim-field is-focused" role="img" aria-label="範囲を選んでいる欄の見本"><div class="vim-field__body">雨の<span class="vim-field__selection">匂いが</span><span class="vim-field__cursor">し</span>た。</div><div class="vim-field__status">--VISUAL--</div></div></div>
+    <div class="field"><span class="field__label">インサートモード</span><div class="vim-field is-focused" role="img" aria-label="インサートモードの欄の見本"><div class="vim-field__body">雨の匂いがした。</div><div class="vim-field__status">--INSERT--</div></div></div>
+    <div class="field"><span class="field__label">フォーカスが外れている</span><div class="vim-field" role="img" aria-label="フォーカスが外れた欄の見本"><div class="vim-field__body">雨の匂いが<span class="vim-field__cursor">し</span>た。</div><div class="vim-field__status">&nbsp;</div></div></div>
+  </div>
+  <p class="note">ふつうの複数行の欄と切り替えて使う。選んでいる範囲は accent を 28% 混ぜた地、ノーマルモードのカーソルは accent の地に on-accent-strong の字。下の帯は surface の地に border の上の線で、モードと : のコマンドを出す。</p>
 
   <h2 class="kit-title">チェックボックス・ラジオボタン</h2>
   <div class="demo-grid">
