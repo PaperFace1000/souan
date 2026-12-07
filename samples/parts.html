@@ -1321,6 +1321,18 @@ textarea.input { min-height: 96px; resize: vertical; line-height: 1.7; }
 
 /* ダイアログの 3 つの幅 */
 .modal--medium { width: min(560px, 100%); }
+
+/* 幅の狭いダイアログの中の一覧。情報の側に 16em を取れないときだけ、ボタンを下の行へ回す */
+.narrow-list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--color-border); border-radius: 10px; }
+.narrow-list__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--color-border); font-size: 14px; }
+.narrow-list__row:first-child { border-top: none; }
+.narrow-list__row.is-over { background: var(--color-danger-bg); }
+.narrow-list__info { display: grid; gap: 2px; flex: 1 1 16em; min-width: 0; }
+.narrow-list__title { font-weight: 600; overflow-wrap: anywhere; }
+.narrow-list__meta { display: flex; gap: 8px; min-width: 0; font-size: 12px; color: var(--color-muted); white-space: nowrap; }
+.narrow-list__row.is-over .narrow-list__meta { color: var(--color-danger); }
+.narrow-list__snippet { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.narrow-list__buttons { display: flex; flex: none; flex-wrap: wrap; gap: 4px; margin-left: auto; }
 .dialog-widths { display: grid; gap: 8px; }
 .date-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 @media (max-width: 599px) { .date-pair { grid-template-columns: minmax(0, 1fr); } }
@@ -1741,6 +1753,25 @@ SOFTWARE.
     </div>
   </div>
   <p class="note">中くらいの幅（medium、560px）。入力欄が 3〜6 個で、日時の組を 2 列に並べたいもの。確認や 1〜2 項目は narrow（440px）、本文を並べて比べるものは wide（880px）。</p>
+
+  <h2 class="kit-title">幅の狭いダイアログの中の一覧</h2>
+  <div class="dialog-stage">
+    <div class="modal" role="dialog" aria-labelledby="js-narrow-list-title">
+      <div class="modal__body">
+        <h3 class="modal__heading" id="js-narrow-list-title"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>取り込む内容を確かめる</h3>
+        <div class="modal__form">
+          <p class="modal__text">3 つの表に分けて取り込みます。上限を超えた表は、名前を変えるか前とまとめてください。</p>
+          <ul class="narrow-list" aria-label="取り込む表">
+          <li class="narrow-list__row"><span class="narrow-list__info"><span class="narrow-list__title">1. 11 月の記録</span><span class="narrow-list__meta"><span>1,200 件</span><span class="narrow-list__snippet">最初の行: 倉庫 A の棚卸しと入口の箱の数</span></span></span><span class="narrow-list__buttons"><button type="button" class="button ghost small" aria-label="1. 11 月の記録 の名前を変える">名前を変える</button><button type="button" class="button ghost small" aria-label="1. 11 月の記録 を前とまとめる">前とまとめる</button></span></li>
+          <li class="narrow-list__row is-over"><span class="narrow-list__info"><span class="narrow-list__title">2. 12 月の記録</span><span class="narrow-list__meta"><span>4,800 件（上限 4,000 件を超えています）</span><span class="narrow-list__snippet">最初の行: 冬物の服を出して棚を空ける</span></span></span><span class="narrow-list__buttons"><button type="button" class="button ghost small" aria-label="2. 12 月の記録 の名前を変える">名前を変える</button><button type="button" class="button ghost small" aria-label="2. 12 月の記録 を前とまとめる">前とまとめる</button></span></li>
+          <li class="narrow-list__row"><span class="narrow-list__info"><span class="narrow-list__title">3. 1 月の記録</span><span class="narrow-list__meta"><span>2,300 件</span><span class="narrow-list__snippet">最初の行: 図書館の本を返す</span></span></span><span class="narrow-list__buttons"><button type="button" class="button ghost small" aria-label="3. 1 月の記録 の名前を変える">名前を変える</button><button type="button" class="button ghost small" aria-label="3. 1 月の記録 を前とまとめる">前とまとめる</button></span></li>
+          </ul>
+        </div>
+        <div class="modal__actions" style="margin-top: 16px;"><button type="button" class="button secondary">やめる</button><button type="button" class="button primary">この形で取り込む</button></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">行は flex-wrap。情報の側を flex: 1 1 16em; min-width: 0、ボタンの並びを flex: none; margin-left: auto にする。情報の側に 16em を取れないときだけ、ボタンが下の行へ回る（右寄せのまま）。画面の幅（@media）ではなく行の中の幅で決まるので、広い画面の narrow のダイアログでもスマホでも同じ決まりで崩れる。ダイアログの中に別のスクロールする枠は作らない。</p>
 
   <h2 class="kit-title">すぐ出るツールチップ（title が出ない場面だけ）</h2>
   <div class="demo-box">
