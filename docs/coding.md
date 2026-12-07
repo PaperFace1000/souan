@@ -4,7 +4,7 @@
 
 ## 🎨 CSS
 
-- **CSS Modules + CSS 変数**。部品ごとに `Button.module.css` のようなファイルを置き、色は `var(--color-*)` だけを使う。色の値（`#fff` や `rgb()`）を直接書かない（例外は影と幕の黒の透明度だけ）
+- **CSS Modules + CSS 変数**。部品ごとに `Button.module.css` のようなファイルを置き、色は `var(--color-*)` だけを使う。色の値（`#fff` や `rgb()`）を直接書かない（例外は影と幕の黒の透明度と、印刷のときに使うシステムの色 `CanvasText`・`GrayText` だけ。`docs/patterns.md` の「印刷のページ」）
 - テーマの色は `tokens/themes.css` から写した `styles/themes.css`、全体の土台は `styles/base.css`。入口でこの順に読み込む
 - カスタムの CSS は最小限にする。同じ見た目は共通の部品（Button・TextField・ModalDialog など）を使い、画面ごとに作り直さない
 - CSS のフレームワーク（Bootstrap・Tailwind など）は使わない。独自の配色と部品の見本があるため
